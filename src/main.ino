@@ -12,7 +12,7 @@
 //   - LiPo Battery + USB-C Boost Converter
 //
 // Based on ESP32-DIV HaleHound Edition by Jesse (JesseCHale)
-// GitHub: github.com/JesseCHale/ESP32-DIV
+// GitHub: github.com/JesseCHale/HaleHound-CYD
 //
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -30,7 +30,6 @@
 #include "ui/touch_routing.h"
 #include "ui/settings_screens.h"
 #include "ui/device_info.h"
-#include "ui/hidden_page.h"
 #include "utils.h"
 #include "touch_buttons.h"
 #include "spi_manager.h"

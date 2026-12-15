@@ -24,9 +24,13 @@ void displayDeviceInfo() {
     y += 18;
     tft.setCursor(10, y); tft.print("Version: " FW_FULL_VERSION);
     y += 18;
-    tft.setCursor(10, y); tft.print("By: HaleHound (JMFH)");
+    tft.setCursor(10, y); tft.print("By: Stella (HailCat)");
     y += 18;
-    tft.setCursor(10, y); tft.print("Based on ESP32-DIV (forked)");
+    tft.setCursor(10, y); tft.print("Based on HaleHound-CYD");
+    y += 18;
+    tft.setCursor(10, y); tft.print("  by Jesse C. Hale (JMFH)");
+    y += 18;
+    tft.setCursor(10, y); tft.print("and ESP32-DIV by CiferTech");
     y += 18;
     tft.setCursor(10, y); tft.printf("Free Heap: %d", ESP.getFreeHeap());
     y += 18;
@@ -39,7 +43,7 @@ void displayDeviceInfo() {
 
     tft.setTextColor(HALEHOUND_VIOLET);
     tft.setCursor(10, y + 15);
-    tft.print("GitHub: github.com/JesseCHale");
+    tft.print("GitHub: github.com/stellciaxvx");
 
     while (!feature_exit_requested) {
         touchButtonsUpdate();
@@ -233,7 +237,7 @@ void handleAboutPage() {
     my += 10;
 
     // Author — this is my firmware
-    drawCenteredText(my, "By: JMFH (HaleHound)", HALEHOUND_MAGENTA, 1);
+    drawCenteredText(my, "HailCat / HaleHound-CYD", HALEHOUND_MAGENTA, 1);
     my += 14;
     drawCenteredText(my, "github.com/JesseCHale", HALEHOUND_VIOLET, 1);
 

@@ -15,15 +15,17 @@
 
 **ESP32-CYD Offensive Security Testing Firmware**
 
-Version **v0.1.0** | By [Stella](https://github.com/stellciaxvx)
+Version **v0.1.0** (HailCat)
+By [Stella](https://github.com/stellciaxvx)
 
 ---
+
+>**IM STILL WAITING FOR THE HARDWARE TO ARRIVE SO THIS ALL IS ABSOLUTELY UNTESTED YET + THIS IS STILL
+>ACTIVE EARLY WORK IN PROGRESS SO EXPECT WEIRD THINGS IF YOU USE THIS FIRMWARE RIGHT NOW!!**
 
 ## Overview
 
 - To-Do
-
-All radios transmit at maximum power. No safety nets.
 
 ---
 
@@ -270,7 +272,7 @@ The MicroSD slot is **built into the CYD board** on the back. No external wiring
 ## Menu Tree
 
 ```
-HALEHOUND-CYD v3.4.0
+HailCat v0.1.0
 │
 ├── WiFi ──────────────────────────────────────────────────
 │   ├── Packet Monitor ......... Real-time 802.11 frame capture
@@ -1251,20 +1253,29 @@ HailCat/
 │   │                                ui_state, menu, touch_routing,
 │   │                                settings_screens, device_info, hidden_page
 │   │
-│   ├── wifi_attacks.cpp/h .......... Packet Mon, Beacon, Deauth, Probe,
-│   │                                WiFi Scan, Captive Portal, Station Scan
+│   ├── wifi_attacks.cpp/h .......... WiFi umbrella header (thin .cpp)
+│   ├── wifi/ ....................... One .cpp per WiFi module - Packet Monitor,
+│   │                                Beacon Spammer, Deauther, Auth Flood,
+│   │                                Deauth Detect, WiFi Scan, Captive Portal,
+│   │                                Station Scan
 │   ├── bluetooth_attacks.cpp/h ..... BLE attack umbrella header (thin .cpp)
 │   ├── ble/ ........................ One .cpp per BLE module - Spoofer, Beacon,
 │   │                                Scanner, AirTag Detect, Lunatic Fringe,
 │   │                                Phantom Flood, AirTag Replay, Jammer,
 │   │                                Sniffer, WhisperPair, BLE Ducky
-│   ├── nrf24_attacks.cpp/h ......... Scanner, Analyzer, NRF Sniffer, MouseJack,
-│   │                                WLAN Jammer, Proto Kill
+│   ├── nrf24_attacks.cpp/h ......... 2.4GHz umbrella header (thin .cpp)
+│   ├── nrf24/ ...................... One .cpp per 2.4GHz module - Scanner,
+│   │                                Analyzer, WLAN Jammer, Proto Kill,
+│   │                                NRF Sniffer, MouseJack
 │   ├── nrf24_config.cpp/h .......... NRF24 initialization and SPI setup
-│   ├── subghz_attacks.cpp/h ........ Replay, Brute Force, Jammer, Analyzer
+│   ├── subghz_attacks.cpp/h ........ SubGHz umbrella header (thin .cpp)
+│   ├── subghz/ ..................... One .cpp per SubGHz module - Replay Attack,
+│   │                                SubJammer, SubBrute, SubAnalyzer
 │   ├── subconfig.cpp/h ............. CC1101 initialization and SPI setup
 │   │
-│   ├── rfid_attacks.cpp/h .......... PN532 NFC Scanner, Reader, Clone, Brute, Emulator
+│   ├── rfid_attacks.cpp/h .......... PN532 umbrella header (thin .cpp)
+│   ├── rfid/ ....................... One .cpp per RFID module - Scanner,
+│   │                                Reader, Clone, Brute Force, Emulator
 │   │
 │   ├── eapol_capture.cpp/h ......... EAPOL/PMKID handshake capture
 │   ├── karma_attack.cpp/h .......... Karma AP auto-respond attack

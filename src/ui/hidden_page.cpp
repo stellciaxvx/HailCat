@@ -8,13 +8,19 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // HailCat hidden page - moved verbatim from main.ino (Stage 2)
 //
-// The PROGMEM byte arrays below are INTENTIONALLY OBFUSCATED payload, not
-// hardware diagnostics. They are relocated byte-for-byte and must not be
-// decoded, reworded, truncated or reformatted here. Deobfuscation is a
-// separate planned task; the key and the encoding are part of the artifact.
+// PROVENANCE: this module is an easter egg written by a previous contributor
+// of the upstream HaleHound-CYD project. Its payload is a personal statement
+// about an upstream contribution dispute. It is NOT part of the firmware's
+// function and is NOT hardware diagnostics.
+//
+// The PROGMEM byte arrays below are intentionally obfuscated. They are
+// retained unmodified as a matter of historical record. The tap gesture that
+// once reached this page was removed from device_info.cpp; nothing calls it.
+//
+// Do NOT decode, reword, truncate or reformat these arrays. Deobfuscation is
+// a separate, deliberate decision - not a refactor.
 // ═══════════════════════════════════════════════════════════════════════════
 
-// ─── TFT self-test overlay (display calibration diagnostic) ──────────────
 #define _XK 0x5A
 static void _xd(char*o,const uint8_t*e,uint8_t l){for(uint8_t i=0;i<l;i++)o[i]=pgm_read_byte(&e[i])^_XK;o[l]='\0';}
 static const uint8_t _s1[] PROGMEM = {0x0A,0x08,0x7A,0x79,0x6D,0x6C};

@@ -34,7 +34,9 @@
 // FIRMWARE VERSION — single source of truth
 // ═══════════════════════════════════════════════════════════════════════════
 
-#define FW_VERSION "v3.4.0"
+// Fork version. Upstream base is HaleHound-CYD v3.4.0 - see FW_UPSTREAM_BASE.
+#define FW_VERSION "v0.1.0"
+#define FW_UPSTREAM_BASE "HaleHound-CYD v3.4.0"
 
 #ifdef CYD_35
   #define FW_EDITION   "E32R35T Edition"
