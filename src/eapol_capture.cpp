@@ -1,11 +1,11 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD EAPOL/PMKID Capture Module
+// HailCat EAPOL/PMKID Capture Module
 // 4-way handshake capture with on-device PMKID extraction
 // Outputs: hashcat .hc22000 + standard PCAP to SD card
 // Created: 2026-02-16
 //
 // PMKID extraction from EAPOL msg1 RSN IE — on-device extraction.
-// HaleHound extracts the PMKID on-device and writes hashcat-ready .hc22000.
+// HailCat extracts the PMKID on-device and writes hashcat-ready .hc22000.
 // ═══════════════════════════════════════════════════════════════════════════
 
 #include "eapol_capture.h"
@@ -107,7 +107,7 @@ static bool savedHandshake = false;
 static bool notifiedCapture = false;  // Alert + auto-save fired for this capture
 static unsigned long scanReturnTime = 0;  // Timestamp when we returned to scan from capture
 
-// Deauth spinner — skull loading animation with HaleHound gradient
+// Deauth spinner — skull loading animation with HailCat gradient
 static int deauthAnimFrame = 0;
 static const unsigned char* skullFrames[] = {
     bitmap_icon_skull_loading_1,  bitmap_icon_skull_loading_2,
@@ -1052,7 +1052,7 @@ static void updateCaptureDisplay() {
         tft.setCursor(10, SCALE_Y(234));
         tft.print("Tap SAVE for hashcat file");
     } else if (deauthRunning) {
-        // Animated skull spinner with HaleHound gradient
+        // Animated skull spinner with HailCat gradient
         uint16_t color = gradientColors[deauthAnimFrame % GRADIENT_COUNT];
         tft.drawBitmap(10, SCALE_Y(205), skullFrames[deauthAnimFrame % SKULL_FRAME_COUNT], 16, 16, color);
         tft.setTextSize(2);

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD WiFi Attack Modules Implementation
+// HailCat WiFi Attack Modules Implementation
 // Packet Monitor & Beacon Spammer - Adapted for CYD Touch Interface
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════

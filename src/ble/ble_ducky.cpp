@@ -167,7 +167,7 @@ static void injectPayload() {
             break;
 
         default:
-            payload = "echo HaleHound";
+            payload = "echo HailCat";
             break;
     }
 
@@ -217,7 +217,7 @@ static void drawBdDisplay() {
     // Device name
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
     tft.setCursor(10, y);
-    tft.print("Name: HaleHound KB");
+    tft.print("Name: HailCat KB");
     y += 14;
 
     tft.drawLine(10, y, SCREEN_WIDTH - 10, y, HALEHOUND_HOTPINK);
@@ -323,7 +323,7 @@ void setup() {
     // Initialize BLE Keyboard
     // ESP32-BLE-Keyboard calls BLEDevice::init() internally in begin()
     if (bleKb) { delete bleKb; bleKb = nullptr; }
-    bleKb = new BleKeyboard("HaleHound KB", "HaleHound", 100);
+    bleKb = new BleKeyboard("HailCat KB", "HailCat", 100);
     bleKb->begin();
     delay(150);  // Settle time before TX power set
 
@@ -336,7 +336,7 @@ void setup() {
     bdUiDrawn = true;
 
     #if CYD_DEBUG
-    Serial.println("[BLE_DUCKY] Setup complete, advertising as 'HaleHound KB'");
+    Serial.println("[BLE_DUCKY] Setup complete, advertising as 'HailCat KB'");
     Serial.printf("[BLE_DUCKY] Free heap: %u\n", ESP.getFreeHeap());
     #endif
 }

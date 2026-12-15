@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD SPI Bus Manager Implementation
+// HailCat SPI Bus Manager Implementation
 // Manages shared VSPI bus between SD Card, CC1101, NRF24L01, and PN532
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════

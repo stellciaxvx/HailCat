@@ -166,7 +166,7 @@ static uint8_t rssiToLevel(int rssi) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// HEAT MAP PALETTE — HALEHOUND CYBERPUNK
+// HEAT MAP PALETTE — HAILCAT CYBERPUNK
 // Black → Deep Purple → Electric Blue → Hot Pink → White
 // Same color progression as PacketMonitor FFT waterfall
 // ═══════════════════════════════════════════════════════════════════════════

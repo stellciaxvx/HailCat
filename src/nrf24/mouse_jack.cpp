@@ -190,7 +190,7 @@ static void mjTxTask(void* param) {
             payload = st->customString;
             break;
         default:
-            payload = "echo HaleHound";
+            payload = "echo HailCat";
             break;
     }
 

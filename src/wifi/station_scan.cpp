@@ -23,7 +23,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // STATION SCANNER IMPLEMENTATION
 // Discovers WiFi clients/stations via Probe Request sniffing
-// HaleHound station discovery implementation
+// HailCat station discovery implementation
 // ═══════════════════════════════════════════════════════════════════════════
 
 namespace StationScan {
@@ -296,7 +296,7 @@ static void channelHopIfNeeded() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 static void drawIconBar() {
-    // Icon bar background - HALEHOUND DARK
+    // Icon bar background - HAILCAT DARK
     tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_DARK);
 
     // Back icon at x=10

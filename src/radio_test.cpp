@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Radio Test Tool
+// HailCat Radio Test Tool
 // Interactive SPI radio hardware verification (NRF24L01+ and CC1101)
 // Tap a radio name to run its test. Results show inline as PASS/FAIL.
 // Includes wiring reference diagrams.
@@ -18,7 +18,7 @@
 
 extern TFT_eSPI tft;
 
-// Forward declarations for functions defined in HaleHound-CYD.ino
+// Forward declarations for functions defined in main.ino
 extern void drawStatusBar();
 extern void drawInoIconBar();
 

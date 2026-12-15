@@ -10,7 +10,7 @@
 #include "cyd_config.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
-// HALEHOUND COLOR PALETTE
+// HAILCAT COLOR PALETTE
 // Jesse's Custom: Red/Purple/Pink theme (no yellow/orange)
 // Theme colors are extern — runtime-adjustable for colorblind modes
 // ═══════════════════════════════════════════════════════════════════════════

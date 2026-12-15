@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// BLE DATABASE - Bluetooth Numbers Database for HaleHound
+// BLE DATABASE - Bluetooth Numbers Database for HailCat
 // ═══════════════════════════════════════════════════════════════════════════════
 // Source: Nordic Semiconductor bluetooth-numbers-database (v1.0.4, Feb 2026)
 // https://github.com/NordicSemiconductor/bluetooth-numbers-database

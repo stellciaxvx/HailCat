@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Jamming Detection Module
+// HailCat Jamming Detection Module
 // Defensive RF spectrum monitoring — WiFi + CC1101 + NRF24
 // Created: 2026-03-02
 // ═══════════════════════════════════════════════════════════════════════════
@@ -152,7 +152,7 @@ static bool isJdBackTapped() {
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CALIBRATION PROGRESS BAR — Teal→Hotpink gradient fill
-// Matches HaleHound gradient bar style with magenta border
+// Matches HailCat gradient bar style with magenta border
 // ═══════════════════════════════════════════════════════════════════════════
 
 static void drawCalibrationBar(int y, int percent) {

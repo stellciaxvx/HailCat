@@ -206,7 +206,7 @@
 // IMPORTANT: GDO0/GDO2 naming is confusing!
 // - GDO0 (GPIO22) = Data going TO the CC1101 (for TX)
 // - GDO2 (GPIO35) = Data coming FROM the CC1101 (for RX)
-// This matches the HaleHound fix for CiferTech's swapped pins.
+// This matches the HailCat fix for CiferTech's swapped pins.
 //
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -227,7 +227,7 @@
 #define CC1101_MOSI     RADIO_SPI_MOSI
 #define CC1101_MISO     RADIO_SPI_MISO
 
-// RCSwitch compatibility (HaleHound pin naming)
+// RCSwitch compatibility (HailCat pin naming)
 // REMEMBER: CiferTech had TX/RX swapped - we fixed it!
 #define TX_PIN          CC1101_GDO0   // GPIO22 - enableTransmit()
 #define RX_PIN          CC1101_GDO2   // GPIO35 - enableReceive()

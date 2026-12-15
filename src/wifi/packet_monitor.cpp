@@ -89,7 +89,7 @@ static void IRAM_ATTR wifiPromiscuousCB(void* buf, wifi_promiscuous_pkt_type_t t
     rssiSum += ctrl.rssi;
 }
 
-// Initialize color palette - HALEHOUND CYBERPUNK (black → purple → blue → pink → white)
+// Initialize color palette - HAILCAT CYBERPUNK (black → purple → blue → pink → white)
 static void initPalette() {
     // Stage 1 (0-31): Black → Deep Purple (emerging from darkness)
     for (int i = 0; i < 32; i++) {
@@ -449,7 +449,7 @@ static void doSamplingFFT() {
     delay(10);
 }
 
-// Draw UI elements - HALEHOUND EDITION with skull watermark
+// Draw UI elements - HAILCAT EDITION with skull watermark
 static void drawUI() {
 #define PM_ICON_SIZE 16
 #define PM_ICON_NUM 3
@@ -508,7 +508,7 @@ void setup() {
     initPalette();
 
     // Load saved channel
-    preferences.begin("halehound_pm", false);
+    preferences.begin("hailcat_pm", false);
     currentChannel = preferences.getUInt("channel", 1);
     preferences.end();
 
@@ -661,7 +661,7 @@ void setChannel(int channel) {
     }
 
     // Save to preferences
-    preferences.begin("halehound_pm", false);
+    preferences.begin("hailcat_pm", false);
     preferences.putUInt("channel", currentChannel);
     preferences.end();
 

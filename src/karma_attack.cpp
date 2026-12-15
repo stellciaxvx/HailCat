@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Karma Attack Module
+// HailCat Karma Attack Module
 // Probe request listener + rogue AP responder
-// HaleHound Karma implementation
+// HailCat Karma implementation
 // Created: 2026-02-16
 //
 // Phase 1: COLLECT — sniff probe requests, build SSID pool

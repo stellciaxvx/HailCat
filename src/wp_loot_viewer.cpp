@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD WhisperPair Loot Viewer
+// HailCat WhisperPair Loot Viewer
 // SD card browser for /wp_loot/ directory (CVE-2025-36911 attack reports)
 // Created: 2026-03-10
 //
@@ -419,7 +419,7 @@ static void dumpToSerial(int idx) {
 
     Serial.println();
     Serial.println("════════════════════════════════════════════");
-    Serial.printf("  HALEHOUND WP LOOT DUMP: %s\n", fe.name);
+    Serial.printf("  HAILCAT WP LOOT DUMP: %s\n", fe.name);
     Serial.println("════════════════════════════════════════════");
 
     File f = SD.open(fullPath, FILE_READ);

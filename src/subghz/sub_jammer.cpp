@@ -91,7 +91,7 @@ static const unsigned char* sjSkulls[] = {
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
-// ICON BAR - 5 icons matching HaleHound style
+// ICON BAR - 5 icons matching HailCat style
 // ═══════════════════════════════════════════════════════════════════════════
 #define SJ_ICON_SIZE 16
 #define SJ_ICON_NUM 6

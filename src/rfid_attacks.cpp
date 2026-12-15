@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD RFID/NFC Attack Module Implementation
+// HailCat RFID/NFC Attack Module Implementation
 // PN532 13.56 MHz — Scanner, Reader, Clone, Brute Force, Emulation
 // Created: 2026-03-02
 // ═══════════════════════════════════════════════════════════════════════════

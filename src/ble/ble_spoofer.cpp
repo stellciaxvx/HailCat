@@ -622,7 +622,7 @@ static void getSwiftPairPayload(BLEAdvertisementData& advData, int idx) {
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// UI DRAWING FUNCTIONS — Enhanced HaleHound Visual Suite
+// UI DRAWING FUNCTIONS — Enhanced HailCat Visual Suite
 // FreeFont titles, double-border frames, skull watermark, gradient bars,
 // pulsing status, activity EQ, broadcast flash effects
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1232,7 +1232,7 @@ void setup() {
 
     // Initialize BLE — must wait for controller to be fully ready before setting TX power
     releaseClassicBtMemory();
-    BLEDevice::init("HaleHound");
+    BLEDevice::init("HailCat");
     delay(150);  // BLE controller needs time to finish internal init
 
     esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT, ESP_PWR_LVL_P9);

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Utility Functions Implementation
+// HailCat Utility Functions Implementation
 // Button handling, display helpers, common utilities
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════
@@ -335,7 +335,7 @@ String getElapsedTimeString(uint32_t startMillis) {
 #define EEPROM_SIZE 512
 #define EEPROM_MAGIC 0xCD09   // Bumped from 0xCD08 — added VALHALLA protocol + disclaimer
 
-// Globals defined in HaleHound-CYD.ino
+// Globals defined in main.ino
 extern int brightness_level;
 extern int screen_timeout_seconds;
 extern bool color_order_rgb;
@@ -582,7 +582,7 @@ void printHeapStatus() {
 void printSystemInfo() {
     #if CYD_DEBUG
     Serial.println("═══════════════════════════════════════════════════════════");
-    Serial.println("              HALEHOUND-CYD SYSTEM INFO");
+    Serial.println("              HAILCAT SYSTEM INFO");
     Serial.println("═══════════════════════════════════════════════════════════");
     Serial.println("Board:      " + String(CYD_BOARD_NAME));
     Serial.println("Screen:     " + String(SCREEN_WIDTH) + "x" + String(SCREEN_HEIGHT));

@@ -26,7 +26,7 @@
 
 namespace WifiScan {
 // ═══════════════════════════════════════════════════════════════════════════
-// WIFI SCANNER v2.0 - HaleHound Edition
+// WIFI SCANNER v2.0 - HailCat Edition
 // Tap-to-Attack, Sort, Filter, Signal Bars
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -197,7 +197,7 @@ static void showAttackPopup(int index) {
     int popupW = SCREEN_WIDTH - 20;
     int popupH = SCALE_H(150);
 
-    // Background with double border (HaleHound style)
+    // Background with double border (HailCat style)
     tft.fillRect(popupX, popupY, popupW, popupH, HALEHOUND_BLACK);
     tft.drawRect(popupX, popupY, popupW, popupH, HALEHOUND_HOTPINK);
     tft.drawRect(popupX + 2, popupY + 2, popupW - 4, popupH - 4, HALEHOUND_MAGENTA);

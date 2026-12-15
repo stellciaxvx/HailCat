@@ -37,7 +37,7 @@ static const char* ssidList[] = {
     "LookMaNoCables", "Router?IHardlyKnewHer", "ShutUpAndConnect", "Mom_UseThisOne",
     "Not_for_You", "OopsAllSSID", "ItsOver9000", "Bob's_Wifi_Burgers",
     "Overclocked_Toaster", "Pikachu_Used_WiFi", "Cheese_Bandit", "Quantum_Tunnel",
-    "Meme_LANd", "HaleHound_Was_Here", "Fenrir_Network", "DRAUGR_AP"
+    "Meme_LANd", "HailCat_Was_Here", "Fenrir_Network", "DRAUGR_AP"
 };
 static const int ssidCount = sizeof(ssidList) / sizeof(ssidList[0]);
 
@@ -438,7 +438,7 @@ static void drawStatusHeader() {
     tft.drawLine(0, statusY + 10, SCREEN_WIDTH, statusY + 10, HALEHOUND_VIOLET);
 }
 
-// Draw UI - HaleHound Matrix Edition
+// Draw UI - HailCat Matrix Edition
 static void drawUI() {
 #define BS_ICON_SIZE 16
 #define BS_ICON_NUM 5

@@ -141,7 +141,7 @@ static bool afInitAttackMode(uint8_t targetChannel) {
 
         // Configure hidden AP — required for esp_wifi_80211_tx(WIFI_IF_AP, ...)
         wifi_config_t ap_config = {};
-        strncpy((char*)ap_config.ap.ssid, "HaleHound", sizeof(ap_config.ap.ssid));
+        strncpy((char*)ap_config.ap.ssid, "HailCat", sizeof(ap_config.ap.ssid));
         ap_config.ap.ssid_len = 9;
         ap_config.ap.ssid_hidden = 1;
         ap_config.ap.max_connection = 0;
@@ -378,7 +378,7 @@ static void drawScanScreen() {
     tft.printf("Page %d/%d  SELECT=Attack  L/R=Page", afCurrentPage + 1, totalPages);
 }
 
-// Draw START/STOP button — HaleHound themed, touchable
+// Draw START/STOP button — HailCat themed, touchable
 static void drawActionButton(bool running) {
     const int btnX = 10;
     const int btnY = SCALE_Y(100);

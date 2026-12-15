@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Saved Captures Browser
+// HailCat Saved Captures Browser
 // SD card file browser for /eapol/ directory (.hc22000, .pcap)
 // Created: 2026-02-16
 //
@@ -521,7 +521,7 @@ static void dumpToSerial(int idx) {
 
     Serial.println();
     Serial.println("════════════════════════════════════════════");
-    Serial.printf("  HALEHOUND CAPTURE DUMP: %s\n", fe.name);
+    Serial.printf("  HAILCAT CAPTURE DUMP: %s\n", fe.name);
     Serial.println("════════════════════════════════════════════");
 
     File f = SD.open(fullPath, FILE_READ);

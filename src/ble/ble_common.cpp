@@ -10,7 +10,7 @@
 
 // ── Classic BT memory release ───────────────────────────────────────────
 // ESP32 Bluedroid reserves ~28KB for Classic BT by default.
-// HaleHound only uses BLE — release that memory once, permanently.
+// HailCat only uses BLE — release that memory once, permanently.
 // Must be called BEFORE BLEDevice::init() triggers esp_bt_controller_init().
 bool g_classicBtReleased = false;
 void releaseClassicBtMemory() {
@@ -32,7 +32,7 @@ void releaseClassicBtMemory() {
 
 void bleInit() {
     releaseClassicBtMemory();
-    BLEDevice::init("HaleHound");
+    BLEDevice::init("HailCat");
 }
 
 void bleCleanup() {

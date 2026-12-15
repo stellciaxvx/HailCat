@@ -972,7 +972,7 @@ static void wpSaveLoot() {
     f.println("========================================");
     f.println("  WHISPERPAIR ATTACK REPORT");
     f.println("  CVE-2025-36911 Exploit Chain");
-    f.println("  HaleHound Edition");
+    f.println("  HailCat Edition");
     f.println("========================================");
     f.println();
     f.printf("Target:  %s\n", d.name);

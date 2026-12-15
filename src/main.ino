@@ -22,7 +22,7 @@
 #include <BLEDevice.h>
 #include <SD.h>
 
-// HaleHound-CYD modules
+// HailCat modules
 #include "cyd_config.h"
 #include "shared.h"
 #include "ui/ui_state.h"
@@ -131,7 +131,7 @@ void showPinLockScreen() {
         // Skull watermark — very dark, subtle
         tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x1841);
 
-        // Double border — HaleHound signature
+        // Double border — HailCat signature
         tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_VIOLET);
         tft.drawRect(4, 4, SCREEN_WIDTH - 8, SCREEN_HEIGHT - 8, HALEHOUND_MAGENTA);
 
@@ -1126,7 +1126,7 @@ void showSplash() {
 
 #ifdef CYD_35
     // Title — glitch effect (scaled for 480px height)
-    drawGlitchTitle(120, "HALEHOUND");
+    drawGlitchTitle(120, "HAILCAT");
 
     // Subtitle — shows CYD or CYD-HAT so user knows which firmware they flashed
     drawGlitchStatus(170, FW_EDITION, HALEHOUND_MAGENTA);
@@ -1139,7 +1139,7 @@ void showSplash() {
     drawCenteredText(215, CYD_BOARD_NAME, HALEHOUND_HOTPINK, 1);
 #else
     // Title — glitch effect
-    drawGlitchTitle(80, "HALEHOUND");
+    drawGlitchTitle(80, "HAILCAT");
 
     // Subtitle — shows CYD or CYD-HAT so user knows which firmware they flashed
     drawGlitchStatus(110, FW_EDITION, HALEHOUND_MAGENTA);
@@ -1151,10 +1151,6 @@ void showSplash() {
     // Board info
     drawCenteredText(140, CYD_BOARD_NAME, HALEHOUND_HOTPINK, 1);
 #endif
-
-    // Credits
-    drawCenteredText(SCREEN_HEIGHT - 40, "by JesseCHale", HALEHOUND_VIOLET, 1);
-    drawCenteredText(SCREEN_HEIGHT - 25, "github.com/JesseCHale", HALEHOUND_VIOLET, 1);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1467,15 +1463,15 @@ void setup() {
             drawCenteredText(160, "Flash the correct binary:", HALEHOUND_HOTPINK, 1);
 
             #ifdef NMRF_HAT
-            drawCenteredText(180, "HaleHound-CYD.bin", HALEHOUND_BRIGHT, 1);
+            drawCenteredText(180, "HailCat-CYD.bin", HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(standard CYD without hat)", HALEHOUND_MAGENTA, 1);
             #elif defined(CYD_E32R28T)
-            drawCenteredText(180, "HaleHound-CYD.bin", HALEHOUND_BRIGHT, 1);
+            drawCenteredText(180, "HailCat-CYD.bin", HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(if you have a standard CYD)", HALEHOUND_MAGENTA, 1);
             #else
-            drawCenteredText(180, "HaleHound-E32R28T.bin", HALEHOUND_BRIGHT, 1);
+            drawCenteredText(180, "HailCat-E32R28T.bin", HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(if you have a QDtech E32R28T)", HALEHOUND_MAGENTA, 1);
-            drawCenteredText(215, "HaleHound-CYD-HAT.bin", HALEHOUND_BRIGHT, 1);
+            drawCenteredText(215, "HailCat-CYD-HAT.bin", HALEHOUND_BRIGHT, 1);
             drawCenteredText(230, "(if you have the NM-RF-Hat)", HALEHOUND_MAGENTA, 1);
             #endif
 

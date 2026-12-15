@@ -24,6 +24,9 @@ void displayDeviceInfo() {
     y += 18;
     tft.setCursor(10, y); tft.print("Version: " FW_FULL_VERSION);
     y += 18;
+    // LAYOUT NOTE: this screen's lines run y=75..278 on a 240x320 display.
+    // Only ~42px of headroom remains. If you add a line or increase the text
+    // size, verify the last line still fits above y=320.
     tft.setCursor(10, y); tft.print("By: Stella (HailCat)");
     y += 18;
     tft.setCursor(10, y); tft.print("Based on HaleHound-CYD");
@@ -161,7 +164,7 @@ void handleAboutPage() {
     // Skull watermark — dark cyan, same as my splash screen
     tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x2945);
 
-    // My double border — HaleHound signature
+    // My double border — HailCat signature
     tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_VIOLET);
     tft.drawRect(4, 4, SCREEN_WIDTH - 8, SCREEN_HEIGHT - 8, HALEHOUND_MAGENTA);
 
@@ -172,7 +175,7 @@ void handleAboutPage() {
     tft.drawLine(0, 36, SCREEN_WIDTH, 36, HALEHOUND_HOTPINK);
 
     // Glitch title — chromatic aberration effect
-    drawGlitchTitle(58, "HALEHOUND");
+    drawGlitchTitle(58, "HAILCAT");
 
     // Subtitle — shows CYD or CYD-HAT
     drawGlitchStatus(80, FW_EDITION, HALEHOUND_MAGENTA);

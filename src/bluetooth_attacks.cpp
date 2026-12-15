@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD Bluetooth Attack Modules Implementation
+// HailCat Bluetooth Attack Modules Implementation
 // BLE Spoofer - Apple Device Popup Spam
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════

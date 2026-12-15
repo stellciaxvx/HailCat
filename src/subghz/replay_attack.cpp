@@ -162,7 +162,7 @@ static double attenuation_sub = 10;
 static unsigned int epoch_sub = 0;
 static bool paletteInitialized = false;
 
-// Initialize color palette - HALEHOUND CYBERPUNK (matches packet monitor)
+// Initialize color palette - HAILCAT CYBERPUNK (matches packet monitor)
 static void initPalette() {
     if (paletteInitialized) return;
 

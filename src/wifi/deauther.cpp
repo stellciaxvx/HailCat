@@ -94,7 +94,7 @@ static void initAttackMode() {
     // Configure hidden AP so WIFI_IF_AP is actually active for raw frame TX
     // Without this, esp_wifi_80211_tx(WIFI_IF_AP, ...) silently fails
     wifi_config_t ap_config = {};
-    strncpy((char*)ap_config.ap.ssid, "HaleHound", sizeof(ap_config.ap.ssid));
+    strncpy((char*)ap_config.ap.ssid, "HailCat", sizeof(ap_config.ap.ssid));
     ap_config.ap.ssid_len = 9;
     ap_config.ap.ssid_hidden = 1;
     ap_config.ap.max_connection = 0;
@@ -258,7 +258,7 @@ static int compareAp(const void* a, const void* b) {
     return ap2->rssi - ap1->rssi;  // Descending order
 }
 
-// Draw button - HALEHOUND THEME (cyan text on dark bg)
+// Draw button - HAILCAT THEME (cyan text on dark bg)
 static void drawButton(int x, int y, int w, int h, const char* label, bool highlight, bool disabled) {
     uint16_t bgColor = disabled ? HALEHOUND_GUNMETAL : HALEHOUND_DARK;
     uint16_t borderColor = highlight ? HALEHOUND_HOTPINK : HALEHOUND_MAGENTA;
@@ -298,7 +298,7 @@ static void drawDeautherUI() {
 #define DT_ICON_SIZE 16
     static int iconY = ICON_BAR_Y;
 
-    // Icon bar background - HALEHOUND DARK
+    // Icon bar background - HAILCAT DARK
     tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_DARK);
 
     // Draw bitmap icons
@@ -547,7 +547,7 @@ static void drawAttackScreen() {
     tft.setCursor(10, statsBaseY + lineH * 3);
     tft.println(buf);
 
-    // Packet burst selector: [-] count [+] - HALEHOUND THEME
+    // Packet burst selector: [-] count [+] - HAILCAT THEME
     const int burstY = SCALE_Y(177);
     tft.setCursor(10, burstY + 5);
     tft.setTextColor(HALEHOUND_MAGENTA);

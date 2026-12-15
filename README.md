@@ -1000,14 +1000,18 @@ Insert a MicroSD card (FAT32 formatted) for data capture and OTA updates.
 ├── wardriving/        ← GPS-tagged AP logs
 │   └── wardrive_20260215.csv
 └── firmware/          ← OTA update binaries
-    └── halehound-cyd.bin
+    └── hailcat-cyd.bin
 ```
 
 ---
 
 ## Pre-Compiled Binaries
 
-Pre-compiled firmware binaries are available in the `flash_package/` folder for users who don't want to build from source.
+Pre-built firmware binaries are produced into the `flash_package/` folder.
+
+> **Note:** `flash_package/` is not tracked in this repository (see `.gitignore`).
+> Build the binaries yourself with `pio run`, or generate them with the release
+> procedure described below.
 
 ### Single Binary — All Boards
 
@@ -1015,8 +1019,8 @@ One firmware binary works on every CYD board regardless of LCD panel orientation
 
 | File | Flash Address | Description |
 |------|---------------|-------------|
-| `HaleHound-CYD-FULL.bin` | `0x0` | Complete image — single file, easiest method |
-| `HaleHound-CYD.bin` | `0x10000` | Firmware only — requires 3 shared boot files |
+| `HailCat-CYD-FULL.bin` | `0x0` | Complete image — single file, easiest method |
+| `HailCat-CYD.bin` | `0x10000` | Firmware only — requires 3 shared boot files |
 
 If your display is upside-down or sideways after flashing, go to **Settings > Rotation** and select the correct orientation. Touch recalibrates automatically. No reflashing needed.
 
@@ -1026,19 +1030,19 @@ Two flash methods are available. If one doesn't work, try the other.
 
 | Method | Files | Notes |
 |--------|-------|-------|
-| **Single File** | `HaleHound-CYD-FULL.bin` at `0x0` | One file, works for most boards |
-| **Four File** | `bootloader.bin` + `partitions.bin` + `boot_app0.bin` + `HaleHound-CYD.bin` | Works on ALL boards including DIO/QIO incompatible ones |
+| **Single File** | `HailCat-CYD-FULL.bin` at `0x0` | One file, works for most boards |
+| **Four File** | `bootloader.bin` + `partitions.bin` + `boot_app0.bin` + `HailCat-CYD.bin` | Works on ALL boards including DIO/QIO incompatible ones |
 
 ### Flash with ESP Web Flasher (No Install)
 
 1. Open [esp.huhn.me](https://esp.huhn.me) in **Chrome**, **Edge**, or **Opera** (Firefox/Safari not supported)
 2. Click **Connect** and select your CYD's serial port
-3. **Single file method:** Set address `0x0`, select `HaleHound-CYD-FULL.bin`
+3. **Single file method:** Set address `0x0`, select `HailCat-CYD-FULL.bin`
 4. **Four file method:** Add all four entries:
    - `0x1000` → `bootloader.bin`
    - `0x8000` → `partitions.bin`
    - `0xe000` → `boot_app0.bin`
-   - `0x10000` → `HaleHound-CYD.bin`
+   - `0x10000` → `HailCat-CYD.bin`
 5. Click **Program** and wait for completion
 6. Power cycle the CYD (unplug and replug USB)
 
@@ -1046,14 +1050,14 @@ Two flash methods are available. If one doesn't work, try the other.
 
 ```bash
 # Single file method
-esptool.py --chip esp32 --baud 115200 write_flash 0x0 HaleHound-CYD-FULL.bin
+esptool.py --chip esp32 --baud 115200 write_flash 0x0 HailCat-CYD-FULL.bin
 
 # Four file method
 esptool.py --chip esp32 --baud 115200 write_flash \
   0x1000 bootloader.bin \
   0x8000 partitions.bin \
   0xe000 boot_app0.bin \
-  0x10000 HaleHound-CYD.bin
+  0x10000 HailCat-CYD.bin
 ```
 
 ### First Boot
@@ -1387,3 +1391,17 @@ Changes made in this fork are documented in the git history
 This fork uses the name **HailCat**. That is a rename, not a claim of authorship.
 HaleHound-CYD is Jesse C. Hale's work and is credited as such throughout this
 repository. Nothing here is intended to obscure where the code came from.
+
+### Identifier names vs branding
+
+Some `HaleHound` strings remain in the source. None are user-visible branding:
+
+- **`HALEHOUND_*` color macros** (`src/shared.h`) — theme variable identifiers.
+  Renaming them would touch hundreds of call sites for no visible benefit.
+- **`bitmap_halehound_splash`** — a bitmap array name (`src/icon.h`).
+- **Upstream attribution** — file headers, `FW_UPSTREAM_BASE`, the About screen's
+  "Based on HaleHound-CYD" line, and the LICENSE. These credit the origin of the
+  code and are intentional.
+
+Everything user-visible — device names, BLE identity, NVS namespaces, log
+filenames, fake AP SSIDs, serial labels — uses the HailCat name.

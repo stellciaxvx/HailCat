@@ -2,7 +2,7 @@
 #define SUBCONFIG_H
 
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD SubGHz Configuration
+// HailCat SubGHz Configuration
 // CC1101 Radio + RCSwitch for SubGHz attacks
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════
@@ -112,11 +112,11 @@ inline void initCC1101() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// RCSWITCH PIN SETUP (HaleHound Fix Applied)
+// RCSWITCH PIN SETUP (HailCat Fix Applied)
 // ═══════════════════════════════════════════════════════════════════════════
 //
 // IMPORTANT: CiferTech had TX/RX pins SWAPPED in original ESP32-DIV!
-// HaleHound Edition FIXED this. The naming is confusing but correct:
+// HailCat Edition FIXED this. The naming is confusing but correct:
 //
 //   TX_PIN (GPIO 22 = GDO0) → Used for TRANSMIT (enableTransmit)
 //   RX_PIN (GPIO 35 = GDO2) → Used for RECEIVE (enableReceive)

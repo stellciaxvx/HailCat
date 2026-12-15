@@ -30,7 +30,7 @@ namespace DeauthDetect {
 // Shows what SSIDs devices are probing for (recon gold!)
 // ═══════════════════════════════════════════════════════════════════════════
 //
-// HaleHound v2.7.0 UPGRADE - February 2026
+// HailCat v0.1.0 UPGRADE
 // - Tap to Spawn Evil Twin (tap SSID → launch Captive Portal with that name)
 // - Filter View (ALL/SSID/NEW toggle)
 // - Save Targets (Preferences-based)
@@ -153,7 +153,7 @@ static void addProbeToLog(const char* mac, const char* ssid, bool newDevice) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 static void saveTarget(const char* mac, const char* ssid) {
-    targetPrefs.begin("hh_targets", false);
+    targetPrefs.begin("hc_targets", false);
     int count = targetPrefs.getUInt("count", 0);
     if (count >= MAX_SAVED_TARGETS) {
         targetPrefs.end();
@@ -170,7 +170,7 @@ static void saveTarget(const char* mac, const char* ssid) {
 }
 
 static int getSavedTargetCount() {
-    targetPrefs.begin("hh_targets", true);
+    targetPrefs.begin("hc_targets", true);
     int count = targetPrefs.getUInt("count", 0);
     targetPrefs.end();
     return count;

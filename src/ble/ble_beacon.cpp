@@ -731,7 +731,7 @@ void setup() {
 
     // Initialize BLE — wait for controller ready before TX power
     releaseClassicBtMemory();
-    BLEDevice::init("HaleHound");
+    BLEDevice::init("HailCat");
     delay(150);  // BLE controller needs time to finish internal init
 
     esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_DEFAULT, ESP_PWR_LVL_P9);

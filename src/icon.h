@@ -133,14 +133,14 @@ extern const unsigned char bitmap_icon_skull_loading_10[];
 extern const unsigned char bitmap_icon_skull_loading_9[];
 
 
-// ========== HALEHOUND SPLASH SCREEN ==========
+// ========== HAILCAT SPLASH SCREEN ==========
 // Skull Stack - 240x320 monochrome (aspect ratio preserved)
 #define HALEHOUND_SPLASH_WIDTH 240
 #define HALEHOUND_SPLASH_HEIGHT 320
 extern const unsigned char bitmap_halehound_splash[];
 
 
-// ========== HALEHOUND SKULL MENU ICONS ==========
+// ========== HAILCAT SKULL MENU ICONS ==========
 extern const unsigned char bitmap_icon_skull_wifi[];
 extern const unsigned char bitmap_icon_skull_bluetooth[];
 extern const unsigned char bitmap_icon_skull_jammer[];
