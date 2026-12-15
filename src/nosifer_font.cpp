@@ -1,16 +1,10 @@
-#ifndef NOSIFER_FONT_H
-#define NOSIFER_FONT_H
+#include "nosifer_font.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Nosifer Font — Dripping Horror Display Font
-// Converted from Nosifer-Regular.ttf using Adafruit fontconvert
-// I use this for all my glitch titles — way better than FreeSerif
-// 18pt for big titles, 12pt for subtitles/status text
+// HailCat Nosifer font tables - definitions for nosifer_font.h (Stage 3 bitmap hoist).
+// Previously header definitions, so every including translation unit emitted
+// its own private copy in flash. Now defined once here, declared extern.
 // ═══════════════════════════════════════════════════════════════════════════
-
-#include <TFT_eSPI.h>
-
-// ── 18pt Nosifer (titles) ────────────────────────────────────────────────
 
 const uint8_t Nosifer_Regular18pt7bBitmaps[] PROGMEM = {
   0x00, 0x00, 0x7F, 0xFF, 0xEF, 0xE7, 0xF3, 0xF9, 0xFC, 0xFE, 0x3E, 0x1F,
@@ -890,10 +884,6 @@ const GFXfont Nosifer_Regular18pt7b PROGMEM = {
   (GFXglyph *)Nosifer_Regular18pt7bGlyphs,
   0x20, 0x7E, 61 };
 
-// Approx. 9956 bytes
-
-// ── 12pt Nosifer (subtitles/status) ──────────────────────────────────────
-
 const uint8_t Nosifer_Regular12pt7bBitmaps[] PROGMEM = {
   0x00, 0x7D, 0xF7, 0xDE, 0x78, 0xE3, 0x8E, 0x30, 0x00, 0x1E, 0x79, 0xE7,
   0x80, 0xE6, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xC6, 0x07, 0x87, 0x81, 0xE1,
@@ -1338,10 +1328,6 @@ const GFXfont Nosifer_Regular12pt7b PROGMEM = {
   (GFXglyph *)Nosifer_Regular12pt7bGlyphs,
   0x20, 0x7E, 41 };
 
-// Approx. 4741 bytes
-
-// ── 10pt Nosifer (module screen titles) ──────────────────────────────────
-
 const uint8_t Nosifer_Regular10pt7bBitmaps[] PROGMEM = {
   0x00, 0x7B, 0xDE, 0xF7, 0x18, 0xC6, 0x00, 0x1E, 0xF7, 0x80, 0xCF, 0x3C,
   0xF3, 0xCC, 0x0E, 0x1C, 0x1C, 0x38, 0x38, 0xF3, 0xFF, 0xF7, 0xFF, 0xEF,
@@ -1673,8 +1659,3 @@ const GFXfont Nosifer_Regular10pt7b PROGMEM = {
   (uint8_t  *)Nosifer_Regular10pt7bBitmaps,
   (GFXglyph *)Nosifer_Regular10pt7bGlyphs,
   0x20, 0x7E, 34 };
-
-// Approx. 3402 bytes
-
-
-#endif // NOSIFER_FONT_H

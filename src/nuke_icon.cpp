@@ -1,20 +1,10 @@
-#ifndef NUKE_ICON_H
-#define NUKE_ICON_H
+#include "nuke_icon.h"
 
-// =============================================================================
-// Mushroom Cloud Icon — Nuclear Explosion Silhouette
-// I use this as a watermark in NUKE mode (beacon spammer)
-// Big 200x200 fills the screen, drawn in dark red behind the blood rain
-// =============================================================================
-
-#include <Arduino.h>
-
-#define NUKE_CLOUD_WIDTH     64
-#define NUKE_CLOUD_HEIGHT    64
-#define NUKE_CLOUD_LG_WIDTH  128
-#define NUKE_CLOUD_LG_HEIGHT 128
-#define NUKE_CLOUD_XL_WIDTH  200
-#define NUKE_CLOUD_XL_HEIGHT 200
+// ═══════════════════════════════════════════════════════════════════════════
+// HailCat mushroom cloud icons - definitions for nuke_icon.h (Stage 3 bitmap hoist).
+// Previously header definitions, so every including translation unit emitted
+// its own private copy in flash. Now defined once here, declared extern.
+// ═══════════════════════════════════════════════════════════════════════════
 
 const unsigned char bitmap_nuke_cloud_xl[] PROGMEM = {
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -497,5 +487,3 @@ const unsigned char bitmap_nuke_cloud_lg[] PROGMEM = {
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-
-#endif // NUKE_ICON_H

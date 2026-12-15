@@ -2,16 +2,15 @@
 .pio/
 .vscode/
 
+#local files (notes, mockups etc)
+Local/
+
 # Backup files
 *.bak
 *.bak2
 *.bak3
 *.orig
 *.tmp
-
-# Development notes (not for release)
-FIRMWARE_PORT_PLAN.md
-PROGRESS_*.md
 
 # Find You private keys (NEVER commit — contains location retrieval keys)
 findyou_keys.json
@@ -24,3 +23,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# built binaries
+flash_package/

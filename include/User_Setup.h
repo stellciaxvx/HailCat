@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// HaleHound-CYD User_Setup.h
+// HailCat User_Setup.h
 // TFT_eSPI Configuration for Cheap Yellow Display Boards
 // Created: 2026-02-06
 // ═══════════════════════════════════════════════════════════════════════════
@@ -30,7 +30,7 @@
 // USER DEFINED SETTINGS - TFT_eSPI Library Configuration
 // ═══════════════════════════════════════════════════════════════════════════
 
-#define USER_SETUP_INFO "HaleHound-CYD"
+#define USER_SETUP_INFO "HailCat"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // SECTION 1: DISPLAY DRIVER SELECTION

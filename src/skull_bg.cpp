@@ -1,13 +1,14 @@
-#ifndef SKULL_BG_H
-#define SKULL_BG_H
+#include "skull_bg.h"
 
-#include <pgmspace.h>
-#include "cyd_config.h"
+// ═══════════════════════════════════════════════════════════════════════════
+// HailCat skull watermark bitmaps - definitions for skull_bg.h (Stage 3
+// bitmap hoist). The header previously defined all three variants, so every
+// including translation unit emitted its own 9,600 / 19,200 byte copy.
+// The same board conditionals are kept so exactly one variant is compiled.
+// ═══════════════════════════════════════════════════════════════════════════
 
 #ifndef CYD_35
 // ═══ 2.8" Watermark - 240x320 monochrome ═══
-#define SKULL_BG_WIDTH 240
-#define SKULL_BG_HEIGHT 320
 
 #ifdef CYD_E32R28T
 // ═══ E32R28T: Flaming Skull Pile — Jesse's custom art (converted 2026-03-07) ═══
@@ -661,9 +662,6 @@ const unsigned char skull_bg_bitmap[] PROGMEM = {
 
 #else
 // ═══ 3.5" CYD: Wolf Skull Watermark - 320x480 monochrome (exclusive) ═══
-#define SKULL_BG_WIDTH 320
-#define SKULL_BG_HEIGHT 480
-
 const unsigned char skull_bg_bitmap[] PROGMEM = {
 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -1867,5 +1865,3 @@ const unsigned char skull_bg_bitmap[] PROGMEM = {
   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 #endif // CYD_35 / CYD_28
-
-#endif // SKULL_BG_H

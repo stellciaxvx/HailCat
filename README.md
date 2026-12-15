@@ -1,58 +1,27 @@
 ```
-              _                                                   _
-         .k$$$$$g,                                           ,g$$$$$k.
-      .k$$$$$$$$$$$a.                                     .a$$$$$$$$$$$k.
-    .J$$$$$?'   `?$?^?,                                 ,?^?$?`   `?$$$$$L.
-   JS$$SI!a,  _.JS$   ?,                               ,?   $SL._  ,a$!IS$$SL
-  k$$$SI!:?$$$$$$$$$xu$$j                              j$$ux$$$$$$$$$?:!IS$$$k
- :I$$SI:J$$?*"$$$$4^?*?:                               :?*?^4$$$$"*?$$L:iIS$$I:
- :IS$$SiJ?`  _.'$?`/'   ':                           :'    '/'?$'._  `?LiS$$SI:
-  ?ISSik? _        ',    `                              .    ,'       _ ?kiSSI?
-    ?i$?` _   k$        .                               :.        $k   _ `?$i?
-      '?I:-?z$$I   _._.'                                  ._._   I$$z?-:I?'
-     '*?- '?$$a louSxuS?                               ?xuSxuol a$$?' -?*'
-           i$$$$$$$$$$$S                               S$$$$$$$$$$$i
-              ?$$$?-                                       -?$$$?
-
-     ██░ ██  ▄▄▄       ██▓    ▓█████  ██░ ██  ▒█████   █    ██  ███▄    █ ▓█████▄
-    ▓██░ ██▒▒████▄    ▓██▒    ▓█   ▀ ▓██░ ██▒▒██▒  ██▒ ██  ▓██▒ ██ ▀█   █ ▒██▀ ██▌
-    ▒██▀▀██░▒██  ▀█▄  ▒██░    ▒███   ▒██▀▀██░▒██░  ██▒▓██  ▒██░▓██  ▀█ ██▒░██   █▌
-    ░▓█ ░██ ░██▄▄▄▄██ ▒██░    ▒▓█  ▄ ░▓█ ░██ ▒██   ██░▓▓█  ░██░▓██▒  ▐▌██▒░▓█▄   ▌
-    ░▓█▒░██▓ ▓█   ▓██▒░██████▒░▒████▒░▓█▒░██▓░ ████▓▒░▒▒█████▓ ▒██░   ▓██░░▒████▓
-     ▒ ░░▒░▒ ▒▒   ▓▒█░░ ▒░▓  ░░░ ▒░ ░ ▒ ░░▒░▒░ ▒░▒░▒░ ░▒▓▒ ▒ ▒ ░ ▒░   ▒ ▒  ▒▒▓  ▒
-     ▒ ░▒░ ░  ▒   ▒▒ ░░ ░ ▒  ░ ░ ░  ░ ▒ ░▒░ ░  ░ ▒ ▒░ ░░▒░ ░ ░ ░ ░░   ░ ▒░ ░ ▒  ▒
-     ░  ░░ ░  ░   ▒     ░ ░      ░    ░  ░░ ░░ ░ ░ ▒   ░░░ ░ ░    ░   ░ ░  ░ ░  ░
-     ░  ░  ░      ░  ░    ░  ░   ░  ░ ░  ░  ░    ░ ░     ░              ░    ░
-
-              _                                                   _
-         .k$$$$$g,                                           ,g$$$$$k.
-      .k$$$$$$$$$$$a.                                     .a$$$$$$$$$$$k.
-    .J$$$$$?'   `?$?^?,                                 ,?^?$?`   `?$$$$$L.
-   JS$$SI!a,  _.JS$   ?,                               ,?   $SL._  ,a$!IS$$SL
-  k$$$SI!:?$$$$$$$$$xu$$j                              j$$ux$$$$$$$$$?:!IS$$$k
- :I$$SI:J$$?*"$$$$4^?*?:                              :?*?^4$$$$"*?$$L:iIS$$I:
- :IS$$SiJ?`  _.'$?`/'  ':                            :'    '/'?$'._  `?LiS$$SI:
-  ?ISSik? _        ',  .                                .    ,'       _ ?kiSSI?
-    ?i$?` _  k$        .:                              :.        $k   _ `?$i?
-      '?I:-?z$$I   _._.'                                  ._._   I$$z?-:I?'
-     '*?- '?$$a louSxuS?                               ?xuSxuol a$$?' -?*'
-           i$$$$$$$$$$$S                               S$$$$$$$$$$$i
-              ?$$$?-                                       -?$$$?
+ ▄▄▄▄ ▄▄▄▄   ▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄  ▄▄▄▄        ▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄   ▄▄▄▄▄▄▄▄▄▄
+█████ █████ █▄███████▄█ █████ █████       █▄█████████ █▄███████▄█ ███████████
+█▓▓▓█ █▓▓▓█ █▓▓▓▓▓▓▓▓▓█ █▓▓▓█ █▓▓▓█       █▓▓▓▓▓▓▓▓▓█ █▓▓▓▓▓▓▓▓▓█ █▓▓▓▓▓▓▓▓▓█
+█▒▒▒█ █▒▒▒█ █▒▒▒█▀█▒▒▒█ █▒▒▒█ █▒▒▒█       █▒▒▒█▀█▒▒▒█ █▒▒▒█▀█▒▒▒█ █▒▒▒█▀█▒▒▒█
+█░░░█▄█░░░█ █░░░█▄█░░░█ █░░░█ █░░░█       █░░░█ ▀▀▀▀▀ █░░░█▄█░░░█ █░░░█ ▀▀▀▀▀
+█░░░░░░░░░█ █░░░░░░░░░█ █░░░█ █░░░█ ▄▄▄▄▄ █░░░█ ▄▄▄▄▄ █░░░░░░░░░█ █░░░█      
+█▒▒▒▒▒▒▒▒▒█ █▒▒▒▒▒▒▒▒▒█ █▒▒▒█ █▒▒▒█▄█▒▒▒█ █▒▒▒█▄█▒▒▒█ █▒▒▒▒▒▒▒▒▒█ █▒▒▒█      
+█▓▓▓█▀█▓▓▓█ █▓▓▓█▀█▓▓▓█ █▓▓▓█ █▓▓▓▓▓▓▓▓▓█ █▓▓▓▓▓▓▓▓▓█ █▓▓▓█▀█▓▓▓█ █▓▓▓█      
+█████ █████ █████ █████ █████ ███████████ ███████████ █████ █████ █████      
+▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀ ▀▀▀▀▀      
 ```
 
-# HaleHound-CYD
+<h1 align="center">HailCat </h1>
 
-**ESP32-DIV HaleHound Edition for Cheap Yellow Display**
+**ESP32-CYD Offensive Security Testing Firmware**
 
-Version **v3.4.0 CYD Edition** | By [JesseCHale](https://github.com/JesseCHale) | [HaleHound.com](https://halehound.com)
+Version **v0.1.0** | By [Stella](https://github.com/stellciaxvx)
 
 ---
 
 ## Overview
 
-HaleHound-CYD is a multi-protocol offensive security toolkit built for the ESP32 "Cheap Yellow Display" (CYD) platform. Supports the 2.8" (ESP32-2432S028), QDtech E32R28T (2.8"), and QDtech E32R35T (3.5") boards. External CC1101 SubGHz, NRF24L01+PA+LNA 2.4GHz, PN532 NFC/RFID, and GPS modules connect via the CYD's breakout pins.
-
-Every attack module from the original ESP32-DIV is present, plus CYD-exclusive features: full touchscreen navigation, EAPOL/PMKID capture, Karma attacks, wardriving with GPS logging, PN532 RFID card scanning/cloning/brute force, defensive jam detection, NRF24 promiscuous sniffer with MouseJack keystroke injection, AirTag attack suite (Phantom Flood, AirTag Replay, Find You), BLE HID keyboard injection (BLE Ducky), UART serial monitor for hardware hacking, and OTA firmware updates from SD card.
+- To-Do
 
 All radios transmit at maximum power. No safety nets.
 
@@ -1116,7 +1085,7 @@ See `flash_package/FLASH_INSTRUCTIONS.txt` for complete step-by-step instruction
 ### Prerequisites
 
 - [PlatformIO](https://platformio.org/) (CLI or IDE)
-- Python 3.10-3.13 (3.14 requires platform.py patch)
+- Python 3.13 (required for PlatformIO; 3.14 removes distutils/pkg_resources and breaks the espressif32 platform)
 - USB cable connected to CYD
 
 ### Build
@@ -1256,7 +1225,7 @@ Three devices share the VSPI bus (GPIO 18/19/23). The `spi_manager` module handl
 | RGB LED unavailable | By design | Pins repurposed for NRF24 CE/CSN and PN532 CS |
 | Speaker unavailable (2.8") | By design | GPIO 26 repurposed for serial monitor RX |
 | Speaker unavailable (E32R28T/E32R35T) | By design | GPIO 26 = NRF24 CSN on E32R28T/E32R35T |
-| Python 3.14 breaks PlatformIO build | Platform bug | Patch `platform.py` or use Python 3.10-3.13 |
+| Python 3.14 breaks PlatformIO build | Platform bug | Reinstall PlatformIO Core against Python 3.13 (`pipx install --python /usr/bin/python3.13 platformio`) |
 | NRF24+PA+LNA random resets | Power issue | Add 10uF capacitor between VCC/GND at module |
 | CYD boards have different LCD panel orientations | Hardware variance | Use Settings > Rotation to select the correct portrait orientation |
 | Touch mapping varies between 2.8" CYD boards | Hardware variance | Auto-calibrates on first boot; recalibrate via Tools → Touch Calibrate |
@@ -1267,52 +1236,76 @@ Three devices share the VSPI bus (GPIO 18/19/23). The `spi_manager` module handl
 ## Project Structure
 
 ```
-HaleHound-CYD/
-├── HaleHound-CYD.ino ......... Main firmware, menus, setup/loop
-├── cyd_config.h ............... Master pin configuration
-├── shared.h ................... Color palette, state variables
-├── platformio.ini ............. Build configuration
-├── User_Setup.h ............... TFT_eSPI display driver config
+HailCat/
+├── platformio.ini .............. Build configuration
+├── README.md ................... Documentation
+├── LICENSE ..................... License (see Credits)
+├── idf_component.yml ........... ESP-IDF component manifest
 │
-├── wifi_attacks.cpp/h ......... Packet Mon, Beacon, Deauth, Probe,
-│                                WiFi Scan, Captive Portal, Station Scan
-├── bluetooth_attacks.cpp/h .... BLE Jammer, Spoofer, Beacon, Sniffer, Scanner,
-│                                WhisperPair, AirTag Hub, Phantom Flood, AirTag
-│                                Replay, Find You, BLE Ducky
-├── nrf24_attacks.cpp/h ........ Scanner, Analyzer, NRF Sniffer, MouseJack,
-│                                WLAN Jammer, Proto Kill
-├── nrf24_config.cpp/h ......... NRF24 initialization and SPI setup
-├── subghz_attacks.cpp/h ....... Replay, Brute Force, Jammer, Analyzer
-├── subconfig.cpp/h ............ CC1101 initialization and SPI setup
+├── src/ ........................ Firmware sources (all .cpp/.h plus main.ino)
+│   ├── main.ino .................... Main firmware, setup/loop
+│   ├── cyd_config.h ................ Master pin configuration
+│   ├── shared.h .................... Color palette, state variables
+│   │
+│   ├── ui/ ......................... UI layer extracted from main.ino:
+│   │                                ui_state, menu, touch_routing,
+│   │                                settings_screens, device_info, hidden_page
+│   │
+│   ├── wifi_attacks.cpp/h .......... Packet Mon, Beacon, Deauth, Probe,
+│   │                                WiFi Scan, Captive Portal, Station Scan
+│   ├── bluetooth_attacks.cpp/h ..... BLE attack umbrella header (thin .cpp)
+│   ├── ble/ ........................ One .cpp per BLE module - Spoofer, Beacon,
+│   │                                Scanner, AirTag Detect, Lunatic Fringe,
+│   │                                Phantom Flood, AirTag Replay, Jammer,
+│   │                                Sniffer, WhisperPair, BLE Ducky
+│   ├── nrf24_attacks.cpp/h ......... Scanner, Analyzer, NRF Sniffer, MouseJack,
+│   │                                WLAN Jammer, Proto Kill
+│   ├── nrf24_config.cpp/h .......... NRF24 initialization and SPI setup
+│   ├── subghz_attacks.cpp/h ........ Replay, Brute Force, Jammer, Analyzer
+│   ├── subconfig.cpp/h ............. CC1101 initialization and SPI setup
+│   │
+│   ├── rfid_attacks.cpp/h .......... PN532 NFC Scanner, Reader, Clone, Brute, Emulator
+│   │
+│   ├── eapol_capture.cpp/h ......... EAPOL/PMKID handshake capture
+│   ├── karma_attack.cpp/h .......... Karma AP auto-respond attack
+│   ├── wardriving.cpp/h ............ GPS-tagged AP scan engine
+│   ├── wardriving_screen.cpp/h ..... Wardriving display and UI
+│   ├── saved_captures.cpp/h ........ Browse saved handshakes on SD
+│   ├── jam_detect.cpp/h ............ WiFi/BLE/SubGHz jam detection
+│   ├── iot_recon.cpp/h ............. LAN attack suite (subnet scan + cred brute force)
+│   ├── loot_manager.cpp/h .......... Unified loot hub for SD card attack loot
+│   ├── wp_loot_viewer.cpp/h ........ WhisperPair loot viewer (/wp_loot/)
+│   │
+│   ├── radio_test.cpp/h ............ SPI radio diagnostics + wiring diagrams
+│   ├── gps_module.cpp/h ............ GPS setup, NMEA parsing, display
+│   ├── gps.h ....................... GPS type definitions
+│   ├── serial_monitor.cpp/h ........ UART passthrough terminal
+│   ├── firmware_update.cpp/h ....... OTA update from SD card
+│   │
+│   ├── touch_buttons.cpp/h ......... Touch input, zones, calibration
+│   ├── CYD28_TouchscreenR.cpp/h .... Custom XPT2046 driver (polling mode)
+│   ├── spi_manager.cpp/h ........... VSPI bus arbitration
+│   ├── utils.cpp/h ................. Glitch text, centered text, helpers
+│   │
+│   ├── icon.h/.cpp ................. Menu and module icon bitmaps
+│   ├── skull_bg.h/.cpp ............. Skull watermark background bitmap
+│   ├── nuke_icon.h/.cpp ............ NUKE cloud animation icon
+│   ├── nosifer_font.h/.cpp ......... Custom Nosifer font (3 sizes)
+│   ├── portal_pages.h .............. Captive portal HTML pages
+│   ├── ble_database.h .............. BLE device name database (PROGMEM)
+│   ├── findyou_keys.h .............. Find You P-224 public keys (PROGMEM)
 │
-├── rfid_attacks.cpp/h ......... PN532 NFC Scanner, Reader, Clone, Brute, Emulator
+├── include/
+│   └── User_Setup.h ................ TFT_eSPI display driver config
 │
-├── eapol_capture.cpp/h ........ EAPOL/PMKID handshake capture
-├── karma_attack.cpp/h ......... Karma AP auto-respond attack
-├── wardriving.cpp/h ........... GPS-tagged AP scan engine
-├── wardriving_screen.cpp/h .... Wardriving display and UI
-├── saved_captures.cpp/h ....... Browse saved handshakes on SD
-├── jam_detect.cpp/h ........... WiFi/BLE/SubGHz jam detection
-│
-├── radio_test.cpp/h ........... SPI radio diagnostics + wiring diagrams
-├── gps_module.cpp/h ........... GPS setup, NMEA parsing, display
-├── gps.h ...................... GPS type definitions
-├── serial_monitor.cpp/h ....... UART passthrough terminal
-├── firmware_update.cpp/h ...... OTA update from SD card
-│
-├── touch_buttons.cpp/h ........ Touch input, zones, calibration
-├── CYD28_TouchscreenR.cpp/h ... Custom XPT2046 driver (polling mode)
-├── spi_manager.cpp/h .......... VSPI bus arbitration
-├── utils.cpp/h ................ Glitch text, centered text, helpers
-│
-├── icon.h ..................... Menu and module icon bitmaps
-├── skull_bg.h ................. Skull watermark background bitmap
-├── nuke_icon.h ................ NUKE cloud animation icon
-├── nosifer_font.h ............. Custom Nosifer font (3 sizes)
-├── portal_pages.h ............. Captive portal HTML pages
-│
-└── .pio/ ...................... PlatformIO build artifacts
-    └── libdeps/esp32-cyd/ ..... Auto-downloaded libraries
+├── assets/
+│   └── banner.svg .................. README banner
+├── docs/
+├── tools/
+├── Local/
+├── flash_package/ .............. Pre-built firmware binaries
+└── .pio/ ....................... PlatformIO build artifacts
+    └── libdeps/esp32-cyd/ .......... Auto-downloaded libraries
 ```
 
 ---
@@ -1339,16 +1332,47 @@ Managed by PlatformIO (`lib_deps` in `platformio.ini`):
 
 ## Credits
 
+HailCat is a fork, and it carries three layers of authorship. All three are
+acknowledged here in full.
+
+### Lineage
+
+```
+cifertech/ESP32-DIV                    MIT, 2023 — original upstream
+        │
+        └── JesseCHale/HaleHound-CYD   HaleHound-CYD Edition, Feb 2026
+                    │                  (source later withdrawn)
+                    └── HonestLocksmith/HaleHound-CYD   public snapshot, Mar 2026
+                                │                       v2.5.0 → v3.4.0 history
+                                └── stellciaxvx/HailCat  ← this project
+```
+
+### Direct parent
+
+**HailCat is forked from [HonestLocksmith/HaleHound-CYD](https://github.com/HonestLocksmith/HaleHound-CYD)**,
+not from JesseCHale's repository directly. That fork preserved the full pre-closure
+development history (v2.5.0 through v3.4.0, ~95 commits) of HaleHound-CYD, and it is
+the source this project was built from
+
+### Upstream Authors and Repos
+
+**HonestLocksmith** — [github.com/HonestLocksmith](https://github.com/HonestLocksmith)
+GitHub: [github.com/HonestLocksmith/HaleHound-CYD](https://github.com/HonestLocksmith/HaleHound-CYD)
+
 **HaleHound-CYD** by [JesseCHale](https://github.com/JesseCHale)
-
-Based on the ESP32-DIV project. HaleHound-CYD is a ground-up rewrite with 30+ attack modules, hardware pin corrections (CC1101 TX/RX swap fix), full touchscreen support, SIGINT suite, NRF24 promiscuous sniffer, MouseJack keystroke injection, AirTag attack suite, BLE HID injection, PN532 RFID/NFC, jam detection, and the CYD hardware port.
-
 GitHub: [github.com/JesseCHale/HaleHound-CYD](https://github.com/JesseCHale/HaleHound-CYD)
 
-### Community Contributors
+**ESP32-DIV** by [CiferTech](https://github.com/cifertech)
+GitHub: [github.com/cifertech/esp32-div](https://github.com/cifertech/esp32-div)
 
-**Duggie** — Lunatic Fringe concept, EAPOL back button bug report
+### This fork
 
----
+**HailCat** by Stella — [github.com/stellciaxvx](https://github.com/stellciaxvx)
 
-*I built this.*
+Changes made in this fork are documented in the git history
+
+### On the rebrand
+
+This fork uses the name **HailCat**. That is a rename, not a claim of authorship.
+HaleHound-CYD is Jesse C. Hale's work and is credited as such throughout this
+repository. Nothing here is intended to obscure where the code came from.
