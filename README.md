@@ -1271,7 +1271,6 @@ HailCat/
 │   ├── nrf24/ ...................... One .cpp per 2.4GHz module - Scanner,
 │   │                                Analyzer, WLAN Jammer, Proto Kill,
 │   │                                NRF Sniffer, MouseJack
-│   ├── nrf24_config.cpp/h .......... NRF24 initialization and SPI setup
 │   ├── subghz_attacks.cpp/h ........ SubGHz umbrella header (thin .cpp)
 │   ├── subghz/ ..................... One .cpp per SubGHz module - Replay Attack,
 │   │                                SubJammer, SubBrute, SubAnalyzer
@@ -1281,25 +1280,29 @@ HailCat/
 │   ├── rfid/ ....................... One .cpp per RFID module - Scanner,
 │   │                                Reader, Clone, Brute Force, Emulator
 │   │
-│   ├── eapol_capture.cpp/h ......... EAPOL/PMKID handshake capture
-│   ├── karma_attack.cpp/h .......... Karma AP auto-respond attack
-│   ├── wardriving.cpp/h ............ GPS-tagged AP scan engine
-│   ├── wardriving_screen.cpp/h ..... Wardriving display and UI
-│   ├── saved_captures.cpp/h ........ Browse saved handshakes on SD
-│   ├── jam_detect.cpp/h ............ WiFi/BLE/SubGHz jam detection
-│   ├── iot_recon.cpp/h ............. LAN attack suite (subnet scan + cred brute force)
-│   ├── loot_manager.cpp/h .......... Unified loot hub for SD card attack loot
-│   ├── wp_loot_viewer.cpp/h ........ WhisperPair loot viewer (/wp_loot/)
-│   │
-│   ├── radio_test.cpp/h ............ SPI radio diagnostics + wiring diagrams
-│   ├── gps_module.cpp/h ............ GPS setup, NMEA parsing, display
-│   ├── gps.h ....................... GPS type definitions
-│   ├── serial_monitor.cpp/h ........ UART passthrough terminal
-│   ├── firmware_update.cpp/h ....... OTA update from SD card
+│   ├── attacks/ .................... Single-file attack modules - eapol_capture
+│   │                                (EAPOL/PMKID handshake capture), karma_attack
+│   │                                (Karma AP auto-respond), jam_detect
+│   │                                (WiFi/BLE/SubGHz jam detection)
+│   ├── recon/ ...................... GPS-tagged scanning and network recon - iot_recon
+│   │                                (LAN attack suite: subnet scan + cred brute force),
+│   │                                wardriving (GPS-tagged AP scan engine),
+│   │                                wardriving_screen (wardriving display and UI),
+│   │                                gps_module (GPS setup, NMEA parsing, display),
+│   │                                gps.h (GPS type definitions)
+│   ├── storage/ .................... SD card loot and capture browsing - loot_manager
+│   │                                (unified loot hub for SD card attack loot),
+│   │                                saved_captures (browse saved handshakes on SD),
+│   │                                wp_loot_viewer (WhisperPair loot viewer, /wp_loot/)
+│   ├── system/ ..................... Hardware lifecycle and tooling - firmware_update
+│   │                                (OTA update from SD card), serial_monitor (UART
+│   │                                passthrough terminal), radio_test (SPI radio
+│   │                                diagnostics + wiring diagrams), spi_manager (VSPI bus
+│   │                                arbitration), subconfig (CC1101 init and SPI setup),
+│   │                                nrf24_config (NRF24 init and SPI setup)
 │   │
 │   ├── touch_buttons.cpp/h ......... Touch input, zones, calibration
 │   ├── CYD28_TouchscreenR.cpp/h .... Custom XPT2046 driver (polling mode)
-│   ├── spi_manager.cpp/h ........... VSPI bus arbitration
 │   ├── utils.cpp/h ................. Glitch text, centered text, helpers
 │   │
 │   ├── icon.h/.cpp ................. Menu and module icon bitmaps
