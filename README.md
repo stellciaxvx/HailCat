@@ -886,8 +886,9 @@ approximately 72% of a 4 MB flash.
 | `tools/make_flash_package.py` | Post-build hook — writes `flash_package/` |
 | `tools/all_target.py` | Registers the `pio run -t all` target |
 | `tools/bump_version.py` | Updates the version string everywhere it appears |
+| `tools/verify_release.py` | Verifies a release before publishing |
 
-Both are wired in through `extra_scripts` in `platformio.ini`. The packaging hook
+The first two are wired in through `extra_scripts` in `platformio.ini`. The packaging hook
 registers itself with `AddPostAction` on the firmware binary target; it must **not**
 be called at import time, because PlatformIO executes `extra_scripts` during SCons
 configuration — before compilation — which would package the *previous* build's
