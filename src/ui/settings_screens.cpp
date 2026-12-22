@@ -511,3 +511,77 @@ void rotationControlLoop() {
         delay(50);
     }
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BATTERY DIVIDER CONTROL (ADC ratio for the on-board LiPo sense)
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Ratios ×10 — same 1.0 .. 10.0 range the battery driver accepts
+static const uint16_t battery_divider_presets[] = {10, 15, 20, 25, 30, 40, 50, 100};
+#define BATTERY_DIVIDER_PRESET_COUNT (sizeof(battery_divider_presets) / sizeof(battery_divider_presets[0]))
+
+void displayBatteryDivider() {
+    tft.fillScreen(TFT_BLACK);
+    drawStatusBar();
+    drawInoIconBar();
+
+    // The 12pt glitch font needs 283px for "BATTERY DIVIDER" — split it for 240px panels
+    drawGlitchTitle(48, "BATTERY");
+    drawGlitchStatus(72, "DIVIDER", HALEHOUND_VIOLET);
+
+    // Current ratio
+    tft.drawRoundRect(20, 95, 200, 50, 6, HALEHOUND_MAGENTA);
+    char buf[12];
+    snprintf(buf, sizeof(buf), "%u.%u:1",
+             (unsigned)(batteryDividerX10 / 10), (unsigned)(batteryDividerX10 % 10));
+    tft.setTextSize(2);
+    tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
+    tft.setCursor((CYD_SCREEN_WIDTH - (int)strlen(buf) * 12) / 2, 108);
+    tft.print(buf);
+
+    // Description
+    tft.setTextSize(1);
+    tft.setTextColor(HALEHOUND_GUNMETAL);
+    tft.setCursor(20, 160);
+    tft.print("Divider between cell and GPIO 34.");
+    tft.setCursor(20, 172);
+    tft.print("Default 2.0:1 (E32R28T).");
+    tft.setCursor(20, 188);
+    tft.print("Measure ADC vs cell voltage if wrong");
+
+    // NEXT button
+    tft.fillRect(50, 225, 140, 45, HALEHOUND_DARK);
+    tft.drawRect(50, 225, 140, 45, HALEHOUND_MAGENTA);
+    tft.setTextSize(2);
+    tft.setTextColor(HALEHOUND_MAGENTA);
+    tft.setCursor(96, 238);
+    tft.print("NEXT");
+}
+
+void batteryDividerLoop() {
+    displayBatteryDivider();
+
+    while (!feature_exit_requested) {
+        touchButtonsUpdate();
+
+        if (isInoBackTapped() || buttonPressed(BTN_BACK) || buttonPressed(BTN_BOOT)) {
+            feature_exit_requested = true;
+            saveSettings();
+            break;
+        }
+
+        // NEXT button — cycle the presets, persist immediately
+        if (isTouchInArea(50, 225, 140, 45)) {
+            int idx = 0;   // fallback start if the stored ratio is not a preset
+            for (int i = 0; i < BATTERY_DIVIDER_PRESET_COUNT; i++) {
+                if (battery_divider_presets[i] == batteryDividerX10) { idx = i; break; }
+            }
+            batteryDividerX10 = battery_divider_presets[(idx + 1) % BATTERY_DIVIDER_PRESET_COUNT];
+            saveSettings();
+            displayBatteryDivider();
+            delay(300);
+        }
+
+        delay(50);
+    }
+}

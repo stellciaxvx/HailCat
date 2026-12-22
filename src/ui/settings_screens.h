@@ -20,6 +20,7 @@ void displayColorSwap();
 void displayInvertScreen();
 void colorModeScreen();
 void displayRotationScreen();
+void displayBatteryDivider();
 
 // ── Per-screen input loops ──
 void brightnessControlLoop();
@@ -28,6 +29,7 @@ void colorSwapLoop();
 void invertDisplayLoop();
 void colorModeLoop();
 void rotationControlLoop();
+void batteryDividerLoop();
 
 // ── Helpers ──
 int getTimeoutOptionIndex();

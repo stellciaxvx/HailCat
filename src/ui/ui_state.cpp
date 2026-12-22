@@ -28,6 +28,7 @@ bool color_order_rgb = false;  // false = BGR (default), true = RGB (swapped pan
 bool display_inverted = false; // false = normal, true = inverted (for 2USB/inverted panels)
 uint8_t color_mode = 0;       // 0 = Default, 1 = Colorblind, 2 = High Contrast
 uint8_t screen_rotation = 0;  // 0 = Standard (USB down), 2 = Flipped 180 (USB up)
+uint16_t batteryDividerX10 = 20;  // Battery sense divider ratio ×10 (2.0:1, measured on E32R28T)
 
 // PIN lock
 uint16_t device_pin = 0;       // 4-digit PIN (0-9999), stored as number
