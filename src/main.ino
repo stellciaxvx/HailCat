@@ -996,16 +996,24 @@ void setup() {
 
             drawCenteredText(160, "Flash the correct binary:", HALEHOUND_HOTPINK, 1);
 
+            // Artifact names carry the firmware version, so build them from FW_VERSION
+            // rather than repeating a filename that drifts on every bump.
+            char binName[32];
+
             #ifdef NMRF_HAT
-            drawCenteredText(180, "HailCat-CYD.bin", HALEHOUND_BRIGHT, 1);
+            snprintf(binName, sizeof(binName), "HailCat-CYD-%s.bin", FW_VERSION);
+            drawCenteredText(180, binName, HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(standard CYD without hat)", HALEHOUND_MAGENTA, 1);
             #elif defined(CYD_E32R28T)
-            drawCenteredText(180, "HailCat-CYD.bin", HALEHOUND_BRIGHT, 1);
+            snprintf(binName, sizeof(binName), "HailCat-CYD-%s.bin", FW_VERSION);
+            drawCenteredText(180, binName, HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(if you have a standard CYD)", HALEHOUND_MAGENTA, 1);
             #else
-            drawCenteredText(180, "HailCat-E32R28T.bin", HALEHOUND_BRIGHT, 1);
+            snprintf(binName, sizeof(binName), "HailCat-E32R28T-%s.bin", FW_VERSION);
+            drawCenteredText(180, binName, HALEHOUND_BRIGHT, 1);
             drawCenteredText(195, "(if you have a QDtech E32R28T)", HALEHOUND_MAGENTA, 1);
-            drawCenteredText(215, "HailCat-CYD-HAT.bin", HALEHOUND_BRIGHT, 1);
+            snprintf(binName, sizeof(binName), "HailCat-CYD-HAT-%s.bin", FW_VERSION);
+            drawCenteredText(215, binName, HALEHOUND_BRIGHT, 1);
             drawCenteredText(230, "(if you have the NM-RF-Hat)", HALEHOUND_MAGENTA, 1);
             #endif
 

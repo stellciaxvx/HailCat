@@ -650,11 +650,17 @@
 #define MENU_TEXT_OFFSET_Y  SCALE_H(30)
 
 // Submenu layout
+// Gap between items. Tuned so 11 rows fit on a 320px panel (last row at y=300).
+// Adding a 12th row requires a smaller pitch or submenu scrolling -- see README.
 #define SUBMENU_Y_START     SCALE_Y(30)     // First item Y
-#define SUBMENU_Y_SPACING   SCALE_Y(26)     // Gap between items (fits 11 rows on 320px)
+#define SUBMENU_Y_SPACING   SCALE_Y(26)     // Gap between items
 #define SUBMENU_LAST_GAP    SCALE_Y(10)     // Extra gap before "Back" item
 #define SUBMENU_TOUCH_W     (CYD_SCREEN_WIDTH - 20)  // Touch hit area width
 #define SUBMENU_TOUCH_H     SCALE_Y(25)     // Touch hit area height
+
+// Rows the fixed layout can show: the last row's 16px icon has to stay on-panel.
+// Submenus render every row at once (no scrolling), so no submenu may exceed this.
+#define SUBMENU_MAX_ROWS    ((CYD_SCREEN_HEIGHT - SUBMENU_Y_START - SUBMENU_LAST_GAP - 16) / SUBMENU_Y_SPACING + 1)
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TEXT SIZE — Scaled for display physical size

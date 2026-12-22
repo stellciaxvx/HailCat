@@ -47,6 +47,8 @@ const char *submenu_items[NUM_SUBMENU_ITEMS] = {
     "Captive Portal",
     "Station Scanner",
     "Auth Flood",
+    "EAPOL Capture",
+    "Karma Attack",
     "Back to Main Menu"
 };
 
@@ -59,6 +61,8 @@ const unsigned char *wifi_submenu_icons[NUM_SUBMENU_ITEMS] = {
     bitmap_icon_bash,
     bitmap_icon_graph,
     bitmap_icon_nuke,
+    bitmap_icon_key,
+    bitmap_icon_spoofer,
     bitmap_icon_go_back
 };
 
@@ -175,8 +179,6 @@ const unsigned char *jamdetect_submenu_icons[jamdetect_NUM_SUBMENU_ITEMS] = {
 };
 
 const char *sigint_submenu_items[sigint_NUM_SUBMENU_ITEMS] = {
-    "EAPOL Capture",
-    "Karma Attack",
     "Wardriving",
     "Saved Captures",
     "IoT Recon",
@@ -185,8 +187,6 @@ const char *sigint_submenu_items[sigint_NUM_SUBMENU_ITEMS] = {
 };
 
 const unsigned char *sigint_submenu_icons[sigint_NUM_SUBMENU_ITEMS] = {
-    bitmap_icon_key,
-    bitmap_icon_spoofer,
     bitmap_icon_follow,
     bitmap_icon_floppy2,
     bitmap_icon_scanner,

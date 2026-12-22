@@ -86,6 +86,8 @@ HailCat v0.1.0
 │   ├── Captive Portal ......... GARMR Evil Twin credential harvest
 │   ├── Station Scanner ........ Enumerate connected clients
 │   ├── Auth Flood ............. 802.11 auth frame flood attack
+│   ├── EAPOL Capture .......... WPA handshake/PMKID capture
+│   ├── Karma Attack ........... Auto-respond to probe requests
 │   └── Back to Main Menu
 │
 ├── Bluetooth ─────────────────────────────────────────────
@@ -136,10 +138,10 @@ HailCat v0.1.0
 │   └── Back to Main Menu
 │
 ├── SIGINT ────────────────────────────────────────────────
-│   ├── EAPOL Capture .......... WPA handshake/PMKID capture
-│   ├── Karma Attack ........... Auto-respond to probe requests
 │   ├── Wardriving ............. GPS-tagged AP scanning
 │   ├── Saved Captures ......... Browse captured handshakes
+│   ├── IoT Recon .............. Automated LAN attack suite
+│   ├── Loot ................... SD-card loot hub (5 categories)
 │   └── Back to Main Menu
 │
 ├── Tools ─────────────────────────────────────────────────
@@ -179,7 +181,7 @@ Insert a MicroSD card (FAT32 formatted) for data capture and OTA updates.
 │   └── hailcat_wardrive_20260215.csv
 ├── wp_loot/            ← WhisperPair attack reports
 └── firmware/           ← OTA update binaries
-    └── HailCat-CYD.bin
+    └── HailCat-CYD-v<version>.bin
 ```
 </details>
 <details>
@@ -221,7 +223,7 @@ HailCat/
 │   ├── wifi/ ....................... One .cpp per WiFi module - Packet Monitor,
 │   │                                Beacon Spammer, Deauther, Auth Flood,
 │   │                                Deauth Detect, WiFi Scan, Captive Portal,
-│   │                                Station Scan
+│   │                                Station Scan, EAPOL Capture, Karma Attack
 │   ├── bluetooth_attacks.cpp/h ..... BLE attack umbrella header (thin .cpp)
 │   ├── ble/ ........................ One .cpp per BLE module - Spoofer, Beacon,
 │   │                                Scanner, AirTag Detect, Lunatic Fringe,
@@ -240,9 +242,7 @@ HailCat/
 │   ├── rfid/ ....................... One .cpp per RFID module - Scanner,
 │   │                                Reader, Clone, Brute Force, Emulator
 │   │
-│   ├── attacks/ .................... Single-file attack modules - eapol_capture
-│   │                                (EAPOL/PMKID handshake capture), karma_attack
-│   │                                (Karma AP auto-respond), jam_detect
+│   ├── attacks/ .................... Single-file attack modules - jam_detect
 │   │                                (WiFi/BLE/SubGHz jam detection)
 │   ├── recon/ ...................... GPS-tagged scanning and network recon - iot_recon
 │   │                                (LAN attack suite: subnet scan + cred brute force),
@@ -481,13 +481,25 @@ The main menu displays 10 categories in a 2x5 grid with snowflake icons. **Tap a
 
 Submenus display as vertical lists. **Tap any item** to launch that module.
 
+### Menu Capacity
+
+Submenus render **every row at once**: there is no submenu scrolling. The row pitch
+(`SUBMENU_Y_SPACING` in `cyd_config.h`) is tuned so **11 rows** fit on the shortest
+panel (320 px tall), with the last row at y=300 and its 16 px icon ending at y=316. The
+UP/DOWN zones described below scroll content *inside* modules, not submenus.
+
+A 12th row needs either a smaller pitch, which would make the 25 px touch hitboxes
+overlap, or an implemented scrolling mechanism. `src/ui/menu.h` carries a
+`static_assert` against `SUBMENU_MAX_ROWS`, so a submenu that grows past the limit
+fails the build instead of silently drawing rows off-panel.
+
 ### Inside Modules
 
 | Action | Method |
 |--------|--------|
 | **Exit module** | Tap BACK icon (top-left, below status bar) |
 | **Exit module** | Press BOOT button (GPIO 0) |
-| **Scroll** | Tap UP zone (top-left) or DOWN zone (bottom-left) |
+| **Scroll** | Tap UP zone (top-left) or DOWN zone (bottom-left). List-based modules only; submenus render all rows, see Menu Capacity |
 | **Select** | Tap center of screen |
 | **Wake from sleep** | Tap anywhere or press BOOT |
 
@@ -508,6 +520,11 @@ Submenus display as vertical lists. **Tap any item** to launch that module.
 │  (0-80)    │                │            │
 └────────────┴────────────────┴────────────┘
 ```
+
+These are the virtual button zones defined in `cyd_config.h` (`TOUCH_BTN_*`) and wired
+up in `touch_buttons.cpp`, so `buttonPressed(BTN_UP)`, `BTN_DOWN`, `BTN_SELECT` and
+`BTN_BACK` fire when the matching zone is tapped. Modules with lists use UP/DOWN to page
+through their own content; they do not scroll submenus.
 
 ### Battery Indicator
 
@@ -712,7 +729,7 @@ for how they are produced.
 **Single-file method** (easiest — works on most boards):
 
 ```bash
-esptool.py --chip esp32 --baud 115200 write_flash 0x0 HailCat-CYD-FULL.bin
+esptool.py --chip esp32 --baud 115200 write_flash 0x0 HailCat-CYD-v<version>-FULL.bin
 ```
 
 **Four-file method** (works on all boards, including DIO/QIO-incompatible ones):
@@ -722,7 +739,7 @@ esptool.py --chip esp32 --baud 115200 write_flash \
   0x1000  bootloader.bin \
   0x8000  partitions.bin \
   0xe000  boot_app0.bin \
-  0x10000 HailCat-CYD.bin
+  0x10000 HailCat-CYD-v<version>.bin
 ```
 
 Substitute the filename for your board — `CYD`, `CYD-HAT`, `E32R28T`, or `E32R35T`.
@@ -738,7 +755,7 @@ esptool.py --chip esp32 erase_flash
 1. Open [esp.huhn.me](https://esp.huhn.me) in **Chrome**, **Edge**, or **Opera**
    (Firefox and Safari are not supported — they lack Web Serial)
 2. Click **Connect** and select the board's serial port
-3. **Single-file:** set address `0x0`, select `HailCat-<BOARD>-FULL.bin`
+3. **Single-file:** set address `0x0`, select `HailCat-<BOARD>-v<version>-FULL.bin`
 4. **Four-file:** add all four entries at the addresses listed above
 5. Click **Program**, wait for completion
 6. Power cycle the board (unplug and replug USB)
@@ -834,12 +851,14 @@ ready-to-flash artifacts into `flash_package/`:
 
 | File | Flash address | Purpose |
 |---|---|---|
-| `HailCat-<BOARD>-FULL.bin` | `0x0` | Merged image — single file, easiest method |
-| `HailCat-<BOARD>.bin` | `0x10000` | Application only — needs the 3 shared boot files |
+| `HailCat-<BOARD>-v<version>-FULL.bin` | `0x0` | Merged image — single file, easiest method |
+| `HailCat-<BOARD>-v<version>.bin` | `0x10000` | Application only — needs the 3 shared boot files |
 | `bootloader.bin` | `0x1000` | Shared bootloader (identical across boards) |
 | `partitions.bin` | `0x8000` | Shared partition table |
 
-`<BOARD>` is one of `CYD`, `CYD-HAT`, `E32R28T`, `E32R35T`.
+`<BOARD>` is one of `CYD`, `CYD-HAT`, `E32R28T`, `E32R35T`. `<version>` is the
+firmware version from `FW_VERSION` in `src/cyd_config.h`; the packaging hook appends it
+to every artifact name, so it tracks `tools/bump_version.py`.
 
 The `-FULL.bin` images are produced with `esptool merge_bin` against the
 `huge_app.csv` partition layout, so the flash offsets are already baked in.
@@ -866,6 +885,7 @@ approximately 72% of a 4 MB flash.
 |---|---|
 | `tools/make_flash_package.py` | Post-build hook — writes `flash_package/` |
 | `tools/all_target.py` | Registers the `pio run -t all` target |
+| `tools/bump_version.py` | Updates the version string everywhere it appears |
 
 Both are wired in through `extra_scripts` in `platformio.ini`. The packaging hook
 registers itself with `AddPostAction` on the firmware binary target; it must **not**

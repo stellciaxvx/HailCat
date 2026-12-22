@@ -33,8 +33,8 @@ const int Y_SPACING = (SCREEN_HEIGHT - CONTENT_Y_START - BUTTON_BAR_H) / 5;
 // ═══════════════════════════════════════════════════════════════════════════
 
 const int NUM_MENU_ITEMS = 10;
-// WiFi Submenu - 9 items
-const int NUM_SUBMENU_ITEMS = 9;
+// WiFi Submenu - 11 items
+const int NUM_SUBMENU_ITEMS = 11;
 // Bluetooth Submenu - 10 items
 const int bluetooth_NUM_SUBMENU_ITEMS = 10;
 // AirTag Hub Submenu - 4 items (const * const → .rodata/flash, saves DRAM)
@@ -47,14 +47,33 @@ const int subghz_NUM_SUBMENU_ITEMS = 6;
 const int rfid_NUM_SUBMENU_ITEMS = 6;
 // Jam Detect Submenu - 5 items
 const int jamdetect_NUM_SUBMENU_ITEMS = 5;
-// SIGINT Submenu - 7 items
-const int sigint_NUM_SUBMENU_ITEMS = 7;
+// SIGINT Submenu - 5 items
+const int sigint_NUM_SUBMENU_ITEMS = 5;
 // Tools Submenu - 6 items
 const int tools_NUM_SUBMENU_ITEMS = 6;
 // Settings Submenu - 11 items
 const int settings_NUM_SUBMENU_ITEMS = 11;
 // About Submenu - 1 item
 const int about_NUM_SUBMENU_ITEMS = 1;
+
+// ── Layout limit ──
+// displaySubmenu() renders every row at once (there is no submenu scrolling), so a
+// submenu longer than the fixed layout can show would draw rows off-panel silently.
+// SUBMENU_MAX_ROWS derives the ceiling from SUBMENU_Y_* in cyd_config.h (11 on both
+// panels today). Reducing the pitch makes the 25px touch hitboxes overlap, so going
+// past this needs the scrolling mechanism described in the README.
+static_assert(NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              bluetooth_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              airtag_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              nrf_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              subghz_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              rfid_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              jamdetect_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              sigint_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              tools_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              settings_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS &&
+              about_NUM_SUBMENU_ITEMS <= SUBMENU_MAX_ROWS,
+              "A submenu has more rows than the fixed layout can render: see SUBMENU_Y_SPACING / SUBMENU_MAX_ROWS in cyd_config.h");
 
 // ── Table definitions live in menu.cpp ──
 extern const char * menu_items[NUM_MENU_ITEMS];

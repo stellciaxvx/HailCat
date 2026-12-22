@@ -55,7 +55,7 @@ void handleWiFiSubmenuTouch() {
             delay(200);
 
             // Execute selected item
-            if (current_submenu_index == 8) { // Back
+            if (current_submenu_index == 10) { // Back
                 returnToMainMenu();
                 return;
             }
@@ -221,6 +221,28 @@ void handleWiFiSubmenuTouch() {
                         if (IS_BOOT_PRESSED()) { delay(200); feature_exit_requested = true; }
                     }
                     AuthFlood::cleanup();
+                    break;
+                case 8: // EAPOL Capture
+                    EapolCapture::setup();
+                    while (!feature_exit_requested) {
+                        EapolCapture::loop();
+                        if (EapolCapture::isExitRequested()) feature_exit_requested = true;
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                        // No external isBackButtonTapped() — EAPOL handles its own
+                        // back navigation internally (CAPTURE→SCAN→EXIT)
+                    }
+                    EapolCapture::cleanup();
+                    break;
+                case 9: // Karma Attack
+                    KarmaAttack::setup();
+                    while (!feature_exit_requested) {
+                        KarmaAttack::loop();
+                        if (KarmaAttack::isExitRequested()) feature_exit_requested = true;
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (isBackButtonTapped()) feature_exit_requested = true;
+                    }
+                    KarmaAttack::cleanup();
                     break;
             }
 
@@ -876,7 +898,7 @@ void handleSIGINTSubmenuTouch() {
             displaySubmenu();
             delay(200);
 
-            if (current_submenu_index == 6) { // Back
+            if (current_submenu_index == 4) { // Back
                 returnToMainMenu();
                 return;
             }
@@ -886,32 +908,10 @@ void handleSIGINTSubmenuTouch() {
             waitForTouchRelease();
 
             switch (current_submenu_index) {
-                case 0: // EAPOL Capture
-                    EapolCapture::setup();
-                    while (!feature_exit_requested) {
-                        EapolCapture::loop();
-                        if (EapolCapture::isExitRequested()) feature_exit_requested = true;
-                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
-                        // No external isBackButtonTapped() — EAPOL handles its own
-                        // back navigation internally (CAPTURE→SCAN→EXIT)
-                    }
-                    EapolCapture::cleanup();
-                    break;
-                case 1: // Karma Attack
-                    KarmaAttack::setup();
-                    while (!feature_exit_requested) {
-                        KarmaAttack::loop();
-                        if (KarmaAttack::isExitRequested()) feature_exit_requested = true;
-                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
-                        touchButtonsUpdate();
-                        if (isBackButtonTapped()) feature_exit_requested = true;
-                    }
-                    KarmaAttack::cleanup();
-                    break;
-                case 2: // Wardriving
+                case 0: // Wardriving
                     wardrivingScreen();
                     break;
-                case 3: // Saved Captures
+                case 1: // Saved Captures
                     SavedCaptures::setup();
                     while (!feature_exit_requested) {
                         SavedCaptures::loop();
@@ -922,7 +922,7 @@ void handleSIGINTSubmenuTouch() {
                     }
                     SavedCaptures::cleanup();
                     break;
-                case 4: // IoT Recon
+                case 2: // IoT Recon
                     IotRecon::setup();
                     while (!feature_exit_requested) {
                         IotRecon::loop();
@@ -931,7 +931,7 @@ void handleSIGINTSubmenuTouch() {
                     }
                     IotRecon::cleanup();
                     break;
-                case 5: // Loot
+                case 3: // Loot
                     LootManager::setup();
                     while (!feature_exit_requested) {
                         LootManager::loop();
