@@ -1,0 +1,3 @@
+# FLASH_INSTRUCTIONS.txt is generated with LF endings by tools/make_flash_package.py.
+# Pin it so a Windows checkout does not rewrite every line on the next build.
+FLASH_INSTRUCTIONS.txt text eol=lf
