@@ -12,11 +12,6 @@
 // translation unit can size loops and the array declarations below.
 // ═══════════════════════════════════════════════════════════════════════════
 
-// VALHALLA Protocol accent colors — screen-local, NOT changing global theme
-// (used by both main.ino and the UI layer, so the defines live here)
-#define VALHALLA_BLUE  0x541F
-#define VALHALLA_PURPLE 0x780F
-
 // ═══════════════════════════════════════════════════════════════════════════
 // MENU LAYOUT CONSTANTS - MATCHES ORIGINAL
 // ═══════════════════════════════════════════════════════════════════════════
@@ -56,8 +51,8 @@ const int jamdetect_NUM_SUBMENU_ITEMS = 5;
 const int sigint_NUM_SUBMENU_ITEMS = 7;
 // Tools Submenu - 6 items
 const int tools_NUM_SUBMENU_ITEMS = 6;
-// Settings Submenu - 10 items
-const int settings_NUM_SUBMENU_ITEMS = 10;
+// Settings Submenu - 11 items
+const int settings_NUM_SUBMENU_ITEMS = 11;
 // About Submenu - 1 item
 const int about_NUM_SUBMENU_ITEMS = 1;
 

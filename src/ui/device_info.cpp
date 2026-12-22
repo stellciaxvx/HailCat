@@ -24,14 +24,10 @@ void displayDeviceInfo() {
     y += 18;
     tft.setCursor(10, y); tft.print("Version: " FW_FULL_VERSION);
     y += 18;
-    // LAYOUT NOTE: this screen's lines run y=75..278 on a 240x320 display.
-    // Only ~42px of headroom remains. If you add a line or increase the text
-    // size, verify the last line still fits above y=320.
-    tft.setCursor(10, y); tft.print("By: Stella (HailCat)");
-    y += 18;
+    // LAYOUT NOTE: this screen's lines run y=75..242 on a 240x320 display
+    // (last line: GitHub at y=234). ~78px of headroom remains. If you add a
+    // line or increase the text size, verify the last line still fits above y=320.
     tft.setCursor(10, y); tft.print("Based on HaleHound-CYD");
-    y += 18;
-    tft.setCursor(10, y); tft.print("  by Jesse C. Hale (JMFH)");
     y += 18;
     tft.setCursor(10, y); tft.print("and ESP32-DIV by CiferTech");
     y += 18;
@@ -242,10 +238,7 @@ void handleAboutPage() {
     // Author — this is my firmware
     drawCenteredText(my, "HailCat / HaleHound-CYD", HALEHOUND_MAGENTA, 1);
     my += 14;
-    drawCenteredText(my, "github.com/JesseCHale", HALEHOUND_VIOLET, 1);
-
-    // Tagline at the bottom
-    drawCenteredText(SCREEN_HEIGHT - 18, "I built this.", HALEHOUND_GUNMETAL, 1);
+    drawCenteredText(my, "github.com/stellciaxvx", HALEHOUND_VIOLET, 1);
 
     // My own event loop — I stay here until back is pressed
     while (true) {

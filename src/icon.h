@@ -156,16 +156,4 @@ extern const unsigned char bitmap_icon_skull_rfid[];
 // RFID submenu icon — contactless card waves (16x16)
 extern const unsigned char bitmap_icon_rfid[];
 
-// ═══════════════════════════════════════════════════════════════════════════
-// VALHALLA PROTOCOL — Disclaimer skull (120x160px) + panic button icon (24x24px)
-// Converted from Jesse's custom flaming skull PNGs
-// ═══════════════════════════════════════════════════════════════════════════
-
-// 'bitmap_disclaimer_skull', 120x160px — single flaming skull (Jesse's art)
-extern const unsigned char bitmap_disclaimer_skull[];
-
-
-// 'bitmap_valhalla_skull', 20x24px — skull vector for VALHALLA panic bar
-extern const unsigned char bitmap_valhalla_skull[];
-
 #endif // ICON_H

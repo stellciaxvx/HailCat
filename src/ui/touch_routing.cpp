@@ -76,11 +76,6 @@ void handleWiFiSubmenuTouch() {
                     PacketMonitor::cleanup();
                     break;
                 case 1: // Beacon Spammer
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     BeaconSpammer::setup();
                     while (!feature_exit_requested) {
                         BeaconSpammer::loop();
@@ -90,11 +85,6 @@ void handleWiFiSubmenuTouch() {
                     BeaconSpammer::cleanup();
                     break;
                 case 2: // Deauther
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     Deauther::setup();
                     while (!feature_exit_requested) {
                         Deauther::loop();
@@ -184,11 +174,6 @@ void handleWiFiSubmenuTouch() {
                     }
                     break;
                 case 5: // Captive Portal (GARMR Evil Twin)
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     CaptivePortal::setup();
                     while (!feature_exit_requested) {
                         CaptivePortal::loop();
@@ -227,11 +212,6 @@ void handleWiFiSubmenuTouch() {
                     }
                     break;
                 case 7: // Auth Flood
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     AuthFlood::setup();
                     while (!feature_exit_requested) {
                         AuthFlood::loop();
@@ -283,11 +263,6 @@ void handleBluetoothSubmenuTouch() {
 
             switch (current_submenu_index) {
                 case 0: // BLE Jammer
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     BleJammer::setup();
                     while (!feature_exit_requested) {
                         BleJammer::loop();
@@ -299,11 +274,6 @@ void handleBluetoothSubmenuTouch() {
                     BleJammer::cleanup();
                     break;
                 case 1: // BLE Spoofer
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     BleSpoofer::setup();
                     while (!feature_exit_requested) {
                         BleSpoofer::loop();
@@ -348,11 +318,6 @@ void handleBluetoothSubmenuTouch() {
                     BleScan::cleanup();
                     break;
                 case 5: // WhisperPair (CVE-2025-36911)
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     WhisperPair::setup();
                     while (!feature_exit_requested) {
                         WhisperPair::loop();
@@ -376,11 +341,6 @@ void handleBluetoothSubmenuTouch() {
                     LunaticFringe::cleanup();
                     break;
                 case 8: // BLE Ducky
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     BleDucky::setup();
                     while (!feature_exit_requested) {
                         BleDucky::loop();
@@ -454,11 +414,6 @@ void handleAirTagHubTouch() {
                         AirTagDetect::cleanup();
                         break;
                     case 1: // Phantom Flood (FindMy BLE Flood)
-                        if (!isOffensiveAllowed()) {
-                            if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                            else if (!showDisclaimerScreen()) break;
-                            if (!isOffensiveAllowed()) break;
-                        }
                         PhantomFlood::setup();
                         while (!feature_exit_requested) {
                             PhantomFlood::loop();
@@ -470,11 +425,6 @@ void handleAirTagHubTouch() {
                         PhantomFlood::cleanup();
                         break;
                     case 2: // AirTag Replay (Sniff + Replay)
-                        if (!isOffensiveAllowed()) {
-                            if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                            else if (!showDisclaimerScreen()) break;
-                            if (!isOffensiveAllowed()) break;
-                        }
                         AirTagReplay::setup();
                         while (!feature_exit_requested) {
                             AirTagReplay::loop();
@@ -573,11 +523,6 @@ void handleNRFSubmenuTouch() {
                     NrfSniffer::cleanup();
                     break;
                 case 3: // MouseJack
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     MouseJack::setup();
                     while (!feature_exit_requested) {
                         MouseJack::loop();
@@ -588,11 +533,6 @@ void handleNRFSubmenuTouch() {
                     MouseJack::cleanup();
                     break;
                 case 4: // WLAN Jammer
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     WLANJammer::wlanjammerSetup();
                     while (!feature_exit_requested) {
                         WLANJammer::wlanjammerLoop();
@@ -603,11 +543,6 @@ void handleNRFSubmenuTouch() {
                     WLANJammer::cleanup();
                     break;
                 case 5: // Proto Kill
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     ProtoKill::prokillSetup();
                     while (!feature_exit_requested) {
                         ProtoKill::prokillLoop();
@@ -658,11 +593,6 @@ void handleSubGHzSubmenuTouch() {
 
             switch (current_submenu_index) {
                 case 0: // Replay Attack
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     ReplayAttack::setup();
                     while (!feature_exit_requested) {
                         ReplayAttack::loop();
@@ -673,11 +603,6 @@ void handleSubGHzSubmenuTouch() {
                     ReplayAttack::cleanup();
                     break;
                 case 1: // Brute Force
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     SubBrute::setup();
                     while (!feature_exit_requested) {
                         SubBrute::loop();
@@ -689,11 +614,6 @@ void handleSubGHzSubmenuTouch() {
                     SubBrute::cleanup();
                     break;
                 case 2: // SubGHz Jammer
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     SubJammer::setup();
                     while (!feature_exit_requested) {
                         SubJammer::loop();
@@ -807,11 +727,6 @@ void handleRFIDSubmenuTouch() {
                     RFIDReader::cleanup();
                     break;
                 case 2: // Card Clone
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     RFIDClone::setup();
                     while (!feature_exit_requested) {
                         RFIDClone::loop();
@@ -824,11 +739,6 @@ void handleRFIDSubmenuTouch() {
                     RFIDClone::cleanup();
                     break;
                 case 3: // Key Brute Force
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     RFIDBrute::setup();
                     while (!feature_exit_requested) {
                         RFIDBrute::loop();
@@ -841,11 +751,6 @@ void handleRFIDSubmenuTouch() {
                     RFIDBrute::cleanup();
                     break;
                 case 4: // Card Emulate
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     RFIDEmulate::setup();
                     while (!feature_exit_requested) {
                         RFIDEmulate::loop();
@@ -982,11 +887,6 @@ void handleSIGINTSubmenuTouch() {
 
             switch (current_submenu_index) {
                 case 0: // EAPOL Capture
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     EapolCapture::setup();
                     while (!feature_exit_requested) {
                         EapolCapture::loop();
@@ -998,11 +898,6 @@ void handleSIGINTSubmenuTouch() {
                     EapolCapture::cleanup();
                     break;
                 case 1: // Karma Attack
-                    if (!isOffensiveAllowed()) {
-                        if (blue_team_mode) { showBlueTeamBlockedScreen(); if (!showDisclaimerScreen()) break; }
-                        else if (!showDisclaimerScreen()) break;
-                        if (!isOffensiveAllowed()) break;
-                    }
                     KarmaAttack::setup();
                     while (!feature_exit_requested) {
                         KarmaAttack::loop();
@@ -1137,7 +1032,7 @@ void handleSettingsSubmenuTouch() {
             displaySubmenu();
             delay(200);
 
-            if (current_submenu_index == 9) { // Back
+            if (current_submenu_index == 10) { // Back
                 returnToMainMenu();
                 return;
             }
@@ -1173,6 +1068,9 @@ void handleSettingsSubmenuTouch() {
                     break;
                 case 8: // CC1101 Module Type
                     cc1101ModuleLoop();
+                    break;
+                case 9: // Battery Divider
+                    batteryDividerLoop();
                     break;
             }
 

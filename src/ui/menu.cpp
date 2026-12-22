@@ -222,6 +222,7 @@ const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
     "Device Info",
     "Set PIN",
     "CC1101 Module",
+    "Battery Divider",
     "Back to Main Menu"
 };
 
@@ -235,6 +236,7 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_stat,
     bitmap_icon_eye2,
     bitmap_icon_antenna,
+    bitmap_icon_led,
     bitmap_icon_go_back
 };
 
@@ -471,44 +473,6 @@ void displayMenu() {
         tft.print(menu_items[current_menu_index]);
 
         last_menu_index = current_menu_index;
-    }
-
-    // VALHALLA / BLUE TEAM banner — bottom of home screen
-    {
-        int barY = SCREEN_HEIGHT - 22;
-        int barH = 20;
-        bool btm = blue_team_mode;
-        uint16_t borderOuter = btm ? VALHALLA_BLUE : HALEHOUND_MAGENTA;
-        uint16_t borderInner = btm ? VALHALLA_BLUE : HALEHOUND_VIOLET;
-
-        // Bar background + double border
-        tft.fillRect(2, barY, SCREEN_WIDTH - 4, barH, HALEHOUND_DARK);
-        tft.drawRect(2, barY, SCREEN_WIDTH - 4, barH, borderOuter);
-        tft.drawRect(4, barY + 2, SCREEN_WIDTH - 8, barH - 4, borderInner);
-
-        // Nosifer 10pt glitch text centered
-        const char* label = btm ? "BLUE TEAM" : "VALHALLA";
-        tft.setFreeFont(&Nosifer_Regular10pt7b);
-        int tw = tft.textWidth(label);
-        int tx = (SCREEN_WIDTH - tw) / 2;
-        int ty = barY + 16;
-
-        // Glitch pass 1
-        tft.setTextColor(btm ? VALHALLA_BLUE : HALEHOUND_MAGENTA);
-        tft.setCursor(tx - 1, ty - 1);
-        tft.print(label);
-
-        // Glitch pass 2
-        tft.setTextColor(btm ? VALHALLA_PURPLE : HALEHOUND_HOTPINK);
-        tft.setCursor(tx + 1, ty + 1);
-        tft.print(label);
-
-        // Glitch pass 3: main text
-        tft.setTextColor(TFT_WHITE);
-        tft.setCursor(tx, ty);
-        tft.print(label);
-
-        tft.setFreeFont(NULL);
     }
 
     // Lock icon — top-right corner, only when PIN is enabled

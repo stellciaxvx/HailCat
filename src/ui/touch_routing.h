@@ -25,9 +25,6 @@ void handleToolsSubmenuTouch();
 void handleSettingsSubmenuTouch();
 
 // ── Declared here because they stay in main.ino but are called from the UI layer ──
-bool isOffensiveAllowed();
 void pinSetupLoop();
-void showBlueTeamBlockedScreen();
-bool showDisclaimerScreen();
 
 #endif // TOUCH_ROUTING_H

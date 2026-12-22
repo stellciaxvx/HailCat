@@ -76,12 +76,11 @@ extern bool feature_exit_requested;
 extern bool gps_enabled;
 extern bool gps_has_fix;
 
-// VALHALLA PROTOCOL STATE
-extern bool disclaimer_accepted;    // Legal disclaimer accepted (persisted in EEPROM)
-extern bool blue_team_mode;         // VALHALLA blue team mode active (persisted in EEPROM)
-
 // CC1101 PA MODULE STATE
 extern bool cc1101_pa_module;       // E07-433M20S PA module active (persisted in EEPROM)
+
+// BATTERY SENSE STATE
+extern uint16_t batteryDividerX10;  // Battery divider ratio × 10 (20 = 2.0:1)
 
 // ═══════════════════════════════════════════════════════════════════════════
 // FUNCTION DECLARATIONS

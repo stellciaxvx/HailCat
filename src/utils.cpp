@@ -7,6 +7,7 @@
 #include "utils.h"
 #include "shared.h"
 #include "gps_module.h"
+#include "battery.h"
 #include <EEPROM.h>
 #include <SPI.h>
 
@@ -87,6 +88,12 @@ void drawStatusBar() {
     // GPS indicator draws directly on screen background — no bar, no wasted space
     #if CYD_HAS_GPS
     drawGPSIndicator(5, 0);
+    #endif
+
+    // Widest reading is "4.5V/100%" = 9 chars at 6px/char (text size 1) = 54px.
+    // Right-align so it ends 4px left of the PIN lock icon at SCREEN_WIDTH-20.
+    #if CYD_HAS_BATTERY
+    drawBatteryIndicator(SCREEN_WIDTH - 20 - 54 - 4, 4);
     #endif
 }
 
@@ -333,7 +340,7 @@ String getElapsedTimeString(uint32_t startMillis) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 #define EEPROM_SIZE 512
-#define EEPROM_MAGIC 0xCD09   // Bumped from 0xCD08 — added VALHALLA protocol + disclaimer
+#define EEPROM_MAGIC 0xCD0A   // Bumped from 0xCD09 — Settings gained batteryDividerX10
 
 // Globals defined in main.ino
 extern int brightness_level;
@@ -343,8 +350,6 @@ extern bool display_inverted;
 extern uint8_t color_mode;
 extern uint16_t device_pin;
 extern bool pin_enabled;
-extern bool disclaimer_accepted;
-extern bool blue_team_mode;
 extern TFT_eSPI tft;
 
 struct Settings {
@@ -365,9 +370,10 @@ struct Settings {
     uint8_t colorMode;         // 0 = Default, 1 = Colorblind, 2 = High Contrast
     uint8_t pinEnabled;        // 0 = disabled, 1 = PIN lock active
     uint16_t devicePin;        // 4-digit PIN stored as 0-9999
-    uint8_t disclaimerAccepted; // 0 = not accepted, 1 = accepted (VALHALLA protocol)
-    uint8_t blueTeamMode;      // 0 = normal, 1 = blue team (defensive only)
+    uint8_t disclaimerAccepted; // unused, kept so the EEPROM layout stays put
+    uint8_t blueTeamMode;       // unused, kept so the EEPROM layout stays put
     uint8_t cc1101PaModule;    // 0 = standard HW-863, 1 = E07-433M20S PA module
+    uint16_t batteryDividerX10;  // Battery divider ratio × 10 (e.g. 20 = 2.0:1)
 };
 
 static Settings settings;
@@ -396,9 +402,8 @@ void saveSettings() {
     settings.colorMode = color_mode;
     settings.pinEnabled = pin_enabled ? 1 : 0;
     settings.devicePin = device_pin;
-    settings.disclaimerAccepted = disclaimer_accepted ? 1 : 0;
-    settings.blueTeamMode = blue_team_mode ? 1 : 0;
     settings.cc1101PaModule = cc1101_pa_module ? 1 : 0;
+    settings.batteryDividerX10 = batteryDividerX10;
 
     EEPROM.begin(EEPROM_SIZE);
     EEPROM.put(0, settings);
@@ -435,18 +440,16 @@ void loadSettings() {
         settings.colorMode = 0;        // Default color palette
         settings.pinEnabled = 0;       // PIN lock disabled by default
         settings.devicePin = 0;        // No PIN set
-        settings.disclaimerAccepted = 0; // Disclaimer not accepted — forces first-time screen
-        settings.blueTeamMode = 0;     // Normal mode (not blue team)
         settings.cc1101PaModule = 0;   // Standard CC1101 (no PA control)
+        settings.batteryDividerX10 = 20; // 2.0:1 — measured E32R28T divider
 
         // Apply defaults to globals so they're not left uninitialized
         brightness_level = settings.brightness;
         screen_timeout_seconds = settings.screenTimeout;
         pin_enabled = false;
         device_pin = 0;
-        disclaimer_accepted = false;
-        blue_team_mode = false;
         cc1101_pa_module = false;
+        batteryDividerX10 = 20;
 
         // Write defaults to EEPROM immediately — prevents re-triggering on every boot
         EEPROM.begin(EEPROM_SIZE);
@@ -466,9 +469,10 @@ void loadSettings() {
         color_mode = (settings.colorMode <= 2) ? settings.colorMode : 0;
         pin_enabled = (settings.pinEnabled == 1);
         device_pin = (settings.devicePin <= 9999) ? settings.devicePin : 0;
-        disclaimer_accepted = (settings.disclaimerAccepted == 1);
-        blue_team_mode = (settings.blueTeamMode == 1);
         cc1101_pa_module = (settings.cc1101PaModule == 1);
+        // Validate divider — allow 1.0 .. 10.0 (stored ×10), fallback to the E32R28T default
+        batteryDividerX10 = (settings.batteryDividerX10 >= 10 && settings.batteryDividerX10 <= 100)
+                            ? settings.batteryDividerX10 : 20;
 
         // Apply rotation to global
         extern uint8_t screen_rotation;
