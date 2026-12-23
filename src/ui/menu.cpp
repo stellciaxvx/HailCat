@@ -13,16 +13,16 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 const char *menu_items[NUM_MENU_ITEMS] = {
-    "WiFi",
-    "Bluetooth",
-    "2.4GHz",
-    "SubGHz",
-    "RFID",
-    "Jam Detect",
-    "SIGINT",
-    "Tools",
-    "Setting",
-    "About"
+    MENU_LABEL_WIFI,
+    MENU_LABEL_BLUETOOTH,
+    MENU_LABEL_2G4,
+    MENU_LABEL_SUBGHZ,
+    MENU_LABEL_RFID,
+    MENU_LABEL_JAMDETECT,
+    MENU_LABEL_SIGINT,
+    MENU_LABEL_TOOLS,
+    MENU_LABEL_SETTING,
+    MENU_LABEL_COUNTER
 };
 
 const unsigned char *bitmap_icons[NUM_MENU_ITEMS] = {
@@ -35,7 +35,7 @@ const unsigned char *bitmap_icons[NUM_MENU_ITEMS] = {
     bitmap_icon_skull_ir,
     bitmap_icon_skull_tools,
     bitmap_icon_skull_setting,
-    bitmap_icon_skull_about
+    bitmap_icon_skull_about     // Counter Surveillance (reused from the About entry)
 };
 
 const char *submenu_items[NUM_SUBMENU_ITEMS] = {
@@ -48,8 +48,7 @@ const char *submenu_items[NUM_SUBMENU_ITEMS] = {
     "Station Scanner",
     "Auth Flood",
     "EAPOL Capture",
-    "Karma Attack",
-    "Back to Main Menu"
+    "Karma Attack"
 };
 
 const unsigned char *wifi_submenu_icons[NUM_SUBMENU_ITEMS] = {
@@ -62,8 +61,7 @@ const unsigned char *wifi_submenu_icons[NUM_SUBMENU_ITEMS] = {
     bitmap_icon_graph,
     bitmap_icon_nuke,
     bitmap_icon_key,
-    bitmap_icon_spoofer,
-    bitmap_icon_go_back
+    bitmap_icon_spoofer
 };
 
 const char *bluetooth_submenu_items[bluetooth_NUM_SUBMENU_ITEMS] = {
@@ -75,8 +73,7 @@ const char *bluetooth_submenu_items[bluetooth_NUM_SUBMENU_ITEMS] = {
     "WhisperPair",
     "AirTag",
     "Lunatic Fringe",
-    "BLE Ducky",
-    "Back to Main Menu"
+    "BLE Ducky"
 };
 
 const unsigned char *bluetooth_submenu_icons[bluetooth_NUM_SUBMENU_ITEMS] = {
@@ -88,22 +85,17 @@ const unsigned char *bluetooth_submenu_icons[bluetooth_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_eye,
     bitmap_icon_apple,
     bitmap_icon_scanner,
-    bitmap_icon_key,            // BLE Ducky - key icon
-    bitmap_icon_go_back
+    bitmap_icon_key             // BLE Ducky - key icon
 };
 
 extern const char * const airtag_submenu_items_flash[] = {
-    "AirTag Detect",
     "Phantom Flood",
-    "AirTag Replay",
-    "Back"
+    "AirTag Replay"
 };
 
 extern const unsigned char * const airtag_submenu_icons_flash[] = {
-    bitmap_icon_scanner,
     bitmap_icon_nuke,
-    bitmap_icon_antenna,
-    bitmap_icon_go_back
+    bitmap_icon_antenna
 };
 
 const char *nrf_submenu_items[nrf_NUM_SUBMENU_ITEMS] = {
@@ -112,8 +104,7 @@ const char *nrf_submenu_items[nrf_NUM_SUBMENU_ITEMS] = {
     "NRF Sniffer",
     "MouseJack",
     "WLAN Jammer",
-    "Proto Kill",
-    "Back to Main Menu"
+    "Proto Kill"
 };
 
 const unsigned char *nrf_submenu_icons[nrf_NUM_SUBMENU_ITEMS] = {
@@ -122,8 +113,7 @@ const unsigned char *nrf_submenu_icons[nrf_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_eye,            // NRF Sniffer - eye icon
     bitmap_icon_nuke,           // MouseJack - nuke icon
     bitmap_icon_wifi_jammer,
-    bitmap_icon_skull_jammer,   // Proto Kill - skull jammer icon
-    bitmap_icon_go_back
+    bitmap_icon_skull_jammer    // Proto Kill - skull jammer icon
 };
 
 const char *subghz_submenu_items[subghz_NUM_SUBMENU_ITEMS] = {
@@ -131,8 +121,7 @@ const char *subghz_submenu_items[subghz_NUM_SUBMENU_ITEMS] = {
     "Brute Force",
     "SubGHz Jammer",
     "Spectrum Analyzer",
-    "Saved Profile",
-    "Back to Main Menu"
+    "Saved Profile"
 };
 
 const unsigned char *subghz_submenu_icons[subghz_NUM_SUBMENU_ITEMS] = {
@@ -140,8 +129,7 @@ const unsigned char *subghz_submenu_icons[subghz_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_skull_subghz,
     bitmap_icon_no_signal,
     bitmap_icon_analyzer,
-    bitmap_icon_list,
-    bitmap_icon_go_back
+    bitmap_icon_list
 };
 
 const char *rfid_submenu_items[rfid_NUM_SUBMENU_ITEMS] = {
@@ -149,8 +137,7 @@ const char *rfid_submenu_items[rfid_NUM_SUBMENU_ITEMS] = {
     "Card Reader",
     "Card Clone",
     "Key Brute Force",
-    "Card Emulate",
-    "Back to Main Menu"
+    "Card Emulate"
 };
 
 const unsigned char *rfid_submenu_icons[rfid_NUM_SUBMENU_ITEMS] = {
@@ -158,40 +145,35 @@ const unsigned char *rfid_submenu_icons[rfid_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_list,
     bitmap_icon_floppy,
     bitmap_icon_key,
-    bitmap_icon_rfid,
-    bitmap_icon_go_back
+    bitmap_icon_rfid
 };
 
 const char *jamdetect_submenu_items[jamdetect_NUM_SUBMENU_ITEMS] = {
     "WiFi Guardian",
     "SubGHz Sentinel",
     "2.4GHz Watchdog",
-    "Full Spectrum",
-    "Back to Main Menu"
+    "Full Spectrum"
 };
 
 const unsigned char *jamdetect_submenu_icons[jamdetect_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_skull_wifi,      // WiFi Guardian
     bitmap_icon_skull_subghz,    // SubGHz Sentinel
     bitmap_icon_skull_jammer,    // 2.4GHz Watchdog
-    bitmap_icon_analyzer,        // Full Spectrum
-    bitmap_icon_go_back
+    bitmap_icon_analyzer         // Full Spectrum
 };
 
 const char *sigint_submenu_items[sigint_NUM_SUBMENU_ITEMS] = {
     "Wardriving",
     "Saved Captures",
     "IoT Recon",
-    "Loot",
-    "Back to Main Menu"
+    "Loot"
 };
 
 const unsigned char *sigint_submenu_icons[sigint_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_follow,
     bitmap_icon_floppy2,
     bitmap_icon_scanner,
-    bitmap_icon_floppy,
-    bitmap_icon_go_back
+    bitmap_icon_floppy
 };
 
 const char *tools_submenu_items[tools_NUM_SUBMENU_ITEMS] = {
@@ -199,8 +181,7 @@ const char *tools_submenu_items[tools_NUM_SUBMENU_ITEMS] = {
     "Update Firmware",
     "Touch Calibrate",
     "GPS",
-    "Radio Test",
-    "Back to Main Menu"
+    "Radio Test"
 };
 
 const unsigned char *tools_submenu_icons[tools_NUM_SUBMENU_ITEMS] = {
@@ -208,8 +189,7 @@ const unsigned char *tools_submenu_icons[tools_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_follow,
     bitmap_icon_stat,
     bitmap_icon_antenna,
-    bitmap_icon_signal,
-    bitmap_icon_go_back
+    bitmap_icon_signal
 };
 
 const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
@@ -222,8 +202,8 @@ const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
     "Device Info",
     "Set PIN",
     "CC1101 Module",
-    "Battery Divider",
-    "Back to Main Menu"
+    "About",
+    "Battery Divider"
 };
 
 const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
@@ -236,16 +216,16 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_stat,
     bitmap_icon_eye2,
     bitmap_icon_antenna,
-    bitmap_icon_led,
-    bitmap_icon_go_back
+    bitmap_icon_skull_about,    // About - same icon the main menu used
+    bitmap_icon_led
 };
 
-const char *about_submenu_items[about_NUM_SUBMENU_ITEMS] = {
-    "Back to Main Menu"
+const char *counter_submenu_items[counter_NUM_SUBMENU_ITEMS] = {
+    "AirTag Detect"
 };
 
-const unsigned char *about_submenu_icons[about_NUM_SUBMENU_ITEMS] = {
-    bitmap_icon_go_back
+const unsigned char *counter_submenu_icons[counter_NUM_SUBMENU_ITEMS] = {
+    bitmap_icon_scanner         // same icon AirTag Detect used in the hub
 };
 
 // Draw simple icon bar with back icon - MATCHES ORIGINAL HALEHOUND
@@ -274,6 +254,8 @@ bool isInoBackTapped() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 void updateActiveSubmenu() {
+    submenu_page = 0;   // every entry into a submenu starts on its first page
+
     switch (current_menu_index) {
         case 0: // WiFi
             active_submenu_items = submenu_items;
@@ -320,10 +302,10 @@ void updateActiveSubmenu() {
             active_submenu_size = settings_NUM_SUBMENU_ITEMS;
             active_submenu_icons = settings_submenu_icons;
             break;
-        case 9: // About
-            active_submenu_items = about_submenu_items;
-            active_submenu_size = about_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = about_submenu_icons;
+        case 9: // Counter Surveillance
+            active_submenu_items = counter_submenu_items;
+            active_submenu_size = counter_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = counter_submenu_icons;
             break;
         default:
             active_submenu_items = nullptr;
@@ -331,6 +313,27 @@ void updateActiveSubmenu() {
             active_submenu_icons = nullptr;
             break;
     }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SUBMENU PAGINATION HELPERS
+// The Back row is a fixed virtual row at index SUBMENU_ITEMS_PER_PAGE: it is not
+// in the item arrays, so every submenu pages and no index has to be special-cased.
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Global index of the first item on the current page
+int submenuPageFirst() {
+    return submenu_page * SUBMENU_ITEMS_PER_PAGE;
+}
+
+// One past the global index of the last item on the current page
+int submenuPageLast() {
+    return min(submenuPageFirst() + SUBMENU_ITEMS_PER_PAGE, active_submenu_size);
+}
+
+// Index of the last page (0 for a submenu that fits on one page, or is empty)
+int submenuLastPage() {
+    return (active_submenu_size - 1) / SUBMENU_ITEMS_PER_PAGE;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -344,58 +347,108 @@ void displaySubmenu() {
     tft.setTextFont(2);
     tft.setTextSize(TEXT_SIZE_BODY);
 
+    // The active submenu can change under a stale page index: clamp before drawing
+    if (submenu_page < 0) submenu_page = 0;
+    if (submenu_page > submenuLastPage()) submenu_page = submenuLastPage();
+
     if (!submenu_initialized) {
         tft.fillScreen(TFT_BLACK);
 
-        for (int i = 0; i < active_submenu_size; i++) {
-            int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-            if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+        int first = submenuPageFirst();
+        int last = submenuPageLast();
+
+        for (int i = first; i < last; i++) {
+            int yPos = SUBMENU_Y_START + (i - first) * SUBMENU_Y_SPACING;
 
             tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
             tft.drawBitmap(10, yPos, active_submenu_icons[i], 16, 16, HALEHOUND_MAGENTA);
             tft.setCursor(30, yPos);
-            if (i < active_submenu_size - 1) {
-                tft.print("| ");
-            }
+            tft.print("| ");
             tft.print(active_submenu_items[i]);
         }
+
+        // Back row — fixed, no "| " prefix, never highlighted
+        tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
+        tft.drawBitmap(10, SUBMENU_BACK_Y, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
+        tft.setCursor(30, SUBMENU_BACK_Y);
+        tft.print("Back to Main Menu");
+
+        // Page arrows: magenta when that page exists, gunmetal when it does not.
+        // ASCII only — setTextFont(2) drops every glyph outside 32..127.
+        tft.setTextColor(submenu_page > 0 ? HALEHOUND_MAGENTA : HALEHOUND_GUNMETAL, TFT_BLACK);
+        tft.setCursor(SUBMENU_ARROW_PREV_X, SUBMENU_BACK_Y);
+        tft.print("<");
+        tft.setTextColor(submenu_page < submenuLastPage() ? HALEHOUND_MAGENTA : HALEHOUND_GUNMETAL, TFT_BLACK);
+        tft.setCursor(SUBMENU_ARROW_NEXT_X, SUBMENU_BACK_Y);
+        tft.print(">");
 
         submenu_initialized = true;
         last_submenu_index = -1;
     }
 
-    // Highlight current selection
+    // Highlight current selection — current_submenu_index is a GLOBAL item index,
+    // so it has to be mapped back to a row on this page
     if (last_submenu_index != current_submenu_index) {
         // Unhighlight previous
-        if (last_submenu_index >= 0) {
-            int prev_yPos = SUBMENU_Y_START + last_submenu_index * SUBMENU_Y_SPACING;
-            if (last_submenu_index == active_submenu_size - 1) prev_yPos += SUBMENU_LAST_GAP;
+        int lastRow = last_submenu_index - submenuPageFirst();
+        if (last_submenu_index >= 0 && lastRow >= 0 && lastRow < SUBMENU_ITEMS_PER_PAGE) {
+            int prev_yPos = SUBMENU_Y_START + lastRow * SUBMENU_Y_SPACING;
 
             tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
             tft.drawBitmap(10, prev_yPos, active_submenu_icons[last_submenu_index], 16, 16, HALEHOUND_MAGENTA);
             tft.setCursor(30, prev_yPos);
-            if (last_submenu_index < active_submenu_size - 1) {
-                tft.print("| ");
-            }
+            tft.print("| ");
             tft.print(active_submenu_items[last_submenu_index]);
         }
 
-        // Highlight current
-        int new_yPos = SUBMENU_Y_START + current_submenu_index * SUBMENU_Y_SPACING;
-        if (current_submenu_index == active_submenu_size - 1) new_yPos += SUBMENU_LAST_GAP;
+        // Highlight current (only if it is on this page)
+        int newRow = current_submenu_index - submenuPageFirst();
+        if (newRow >= 0 && newRow < SUBMENU_ITEMS_PER_PAGE && current_submenu_index < active_submenu_size) {
+            int new_yPos = SUBMENU_Y_START + newRow * SUBMENU_Y_SPACING;
 
-        tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
-        tft.drawBitmap(10, new_yPos, active_submenu_icons[current_submenu_index], 16, 16, HALEHOUND_HOTPINK);
-        tft.setCursor(30, new_yPos);
-        if (current_submenu_index < active_submenu_size - 1) {
+            tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
+            tft.drawBitmap(10, new_yPos, active_submenu_icons[current_submenu_index], 16, 16, HALEHOUND_HOTPINK);
+            tft.setCursor(30, new_yPos);
             tft.print("| ");
-        }
-        tft.print(active_submenu_items[current_submenu_index]);
+            tft.print(active_submenu_items[current_submenu_index]);
 
-        last_submenu_index = current_submenu_index;
+            last_submenu_index = current_submenu_index;
+        } else {
+            last_submenu_index = -1;    // selection lives on another page
+        }
     }
 
     drawStatusBar();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MAIN MENU LABEL
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Draw a main menu item's label, centred in its cell.
+// Labels containing '\n' are drawn as multiple centred lines.
+static void drawMenuLabel(int x_position, int y_position, const char *label, uint16_t color) {
+    tft.setTextColor(color);
+
+    // Holds any line the width guard in menu.h allows (MENU_BTN_W / TEXT_CHAR_W chars)
+    char line[MENU_BTN_W / TEXT_CHAR_W + 1];
+    int lineY = y_position + MENU_TEXT_OFFSET_Y;
+
+    while (*label) {
+        int len = 0;
+        while (label[len] && label[len] != '\n' && len < (int)sizeof(line) - 1) {
+            line[len] = label[len];
+            len++;
+        }
+        line[len] = '\0';
+
+        tft.setCursor(x_position + (MENU_BTN_W - TEXT_CHAR_W * len) / 2, lineY);
+        tft.print(line);
+
+        lineY += TEXT_CHAR_H;
+        label += len;
+        if (*label == '\n') label++;
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -425,12 +478,7 @@ void displayMenu() {
             // Button - icon and text only, no border
             tft.drawBitmap(x_position + MENU_ICON_OFFSET_X, y_position + 10, bitmap_icons[i], 16, 16, HALEHOUND_MAGENTA);
 
-            tft.setTextColor(HALEHOUND_MAGENTA);
-            int textWidth = TEXT_CHAR_W * strlen(menu_items[i]);
-            int textX = x_position + (MENU_BTN_W - textWidth) / 2;
-            int textY = y_position + MENU_TEXT_OFFSET_Y;
-            tft.setCursor(textX, textY);
-            tft.print(menu_items[i]);
+            drawMenuLabel(x_position, y_position, menu_items[i], HALEHOUND_MAGENTA);
         }
         menu_initialized = true;
         last_menu_index = -1;
@@ -448,12 +496,8 @@ void displayMenu() {
                 // Deselected - redraw icon in cyan (no border)
                 tft.fillRoundRect(x_position, y_position, MENU_BTN_W, MENU_BTN_H, 5, TFT_BLACK);
                 tft.drawBitmap(x_position + MENU_ICON_OFFSET_X, y_position + 10, bitmap_icons[last_menu_index], 16, 16, HALEHOUND_MAGENTA);
-                tft.setTextColor(HALEHOUND_MAGENTA);
-                int textWidth = TEXT_CHAR_W * strlen(menu_items[last_menu_index]);
-                int textX = x_position + (MENU_BTN_W - textWidth) / 2;
-                int textY = y_position + MENU_TEXT_OFFSET_Y;
-                tft.setCursor(textX, textY);
-                tft.print(menu_items[last_menu_index]);
+
+                drawMenuLabel(x_position, y_position, menu_items[last_menu_index], HALEHOUND_MAGENTA);
             }
         }
 
@@ -465,12 +509,8 @@ void displayMenu() {
 
         // Selected button - hot pink icon and text (no border)
         tft.drawBitmap(x_position + MENU_ICON_OFFSET_X, y_position + 10, bitmap_icons[current_menu_index], 16, 16, HALEHOUND_HOTPINK);
-        tft.setTextColor(HALEHOUND_HOTPINK);
-        int textWidth = TEXT_CHAR_W * strlen(menu_items[current_menu_index]);
-        int textX = x_position + (MENU_BTN_W - textWidth) / 2;
-        int textY = y_position + MENU_TEXT_OFFSET_Y;
-        tft.setCursor(textX, textY);
-        tft.print(menu_items[current_menu_index]);
+
+        drawMenuLabel(x_position, y_position, menu_items[current_menu_index], HALEHOUND_HOTPINK);
 
         last_menu_index = current_menu_index;
     }

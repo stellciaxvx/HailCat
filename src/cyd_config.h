@@ -650,17 +650,29 @@
 #define MENU_TEXT_OFFSET_Y  SCALE_H(30)
 
 // Submenu layout
-// Gap between items. Tuned so 11 rows fit on a 320px panel (last row at y=300).
-// Adding a 12th row requires a smaller pitch or submenu scrolling -- see README.
+// Row pitch, tuned so 11 rows fit on a 320px panel (last row at y=300). The Back row
+// occupies the final row, so 10 items are visible per page -- see SUBMENU_ITEMS_PER_PAGE.
 #define SUBMENU_Y_START     SCALE_Y(30)     // First item Y
 #define SUBMENU_Y_SPACING   SCALE_Y(26)     // Gap between items
-#define SUBMENU_LAST_GAP    SCALE_Y(10)     // Extra gap before "Back" item
+#define SUBMENU_LAST_GAP    SCALE_Y(10)     // Extra gap before the Back row
 #define SUBMENU_TOUCH_W     (CYD_SCREEN_WIDTH - 20)  // Touch hit area width
 #define SUBMENU_TOUCH_H     SCALE_Y(25)     // Touch hit area height
 
 // Rows the fixed layout can show: the last row's 16px icon has to stay on-panel.
-// Submenus render every row at once (no scrolling), so no submenu may exceed this.
 #define SUBMENU_MAX_ROWS    ((CYD_SCREEN_HEIGHT - SUBMENU_Y_START - SUBMENU_LAST_GAP - 16) / SUBMENU_Y_SPACING + 1)
+
+// Items drawn per submenu page. The Back row is a fixed virtual row at index
+// SUBMENU_ITEMS_PER_PAGE -- it is NOT one of the item arrays, so submenu length is
+// unbounded and the page count is (size + SUBMENU_ITEMS_PER_PAGE - 1) / SUBMENU_ITEMS_PER_PAGE.
+#define SUBMENU_ITEMS_PER_PAGE  (SUBMENU_MAX_ROWS - 1)
+
+// Back row (always last) and its two page-arrow tap zones, right-aligned. 1px of
+// clearance between the zones because isTouchInArea() is inclusive at both ends.
+#define SUBMENU_BACK_Y        (SUBMENU_Y_START + SUBMENU_ITEMS_PER_PAGE * SUBMENU_Y_SPACING + SUBMENU_LAST_GAP)
+#define SUBMENU_ARROW_W       25
+#define SUBMENU_ARROW_NEXT_X  (CYD_SCREEN_WIDTH - 10 - SUBMENU_ARROW_W)
+#define SUBMENU_ARROW_PREV_X  (SUBMENU_ARROW_NEXT_X - 1 - SUBMENU_ARROW_W)
+#define SUBMENU_BACK_TOUCH_W  (SUBMENU_ARROW_PREV_X - 11)   // 10px left margin
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TEXT SIZE — Scaled for display physical size
@@ -675,6 +687,9 @@
 #define TEXT_LINE_H        12     // Line height for body text
 #define TEXT_LINE_H_SMALL  12     // Line height for small text
 #define TEXT_CHAR_W         6     // Character width at body size
+// Height of the font-2 cell. The menu screen draws with setTextFont(2) = Font16,
+// whose chr_hgt_f16 is 16; 8 would be the GLCD font-1 cell and would overlap lines.
+#define TEXT_CHAR_H        16     // Character height / wrapped-label line pitch
 
 // ═══════════════════════════════════════════════════════════════════════════
 // DEBUG SETTINGS

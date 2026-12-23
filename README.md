@@ -87,8 +87,7 @@ HailCat v0.1.0
 │   ├── Station Scanner ........ Enumerate connected clients
 │   ├── Auth Flood ............. 802.11 auth frame flood attack
 │   ├── EAPOL Capture .......... WPA handshake/PMKID capture
-│   ├── Karma Attack ........... Auto-respond to probe requests
-│   └── Back to Main Menu
+│   └── Karma Attack ........... Auto-respond to probe requests
 │
 ├── Bluetooth ─────────────────────────────────────────────
 │   ├── BLE Jammer ............. 2.4GHz BLE channel flood (NRF24)
@@ -98,13 +97,11 @@ HailCat v0.1.0
 │   ├── BLE Scanner ............ Discover nearby BLE devices
 │   ├── WhisperPair ............ CVE-2025-36911 Fast Pair exploit
 │   ├── AirTag Hub ─────────── Apple FindMy attack suite
-│   │   ├── AirTag Detect ...... FindMy tracker detection
 │   │   ├── Phantom Flood ...... FindMy OF advertisement flood
 │   │   ├── AirTag Replay ...... Sniff & replay AirTag identity
 │   │   └── Find You ........... Stealth AirTag clone (P-224 keys)
 │   ├── Lunatic Fringe ......... Multi-platform tracker scanner
-│   ├── BLE Ducky .............. BLE HID keyboard injection
-│   └── Back to Main Menu
+│   └── BLE Ducky .............. BLE HID keyboard injection
 │
 ├── 2.4GHz (NRF24) ───────────────────────────────────────
 │   ├── Scanner ................ Channel activity scanner
@@ -112,45 +109,39 @@ HailCat v0.1.0
 │   ├── NRF Sniffer ............ Promiscuous 2.4GHz packet capture
 │   ├── MouseJack .............. Wireless keyboard injection
 │   ├── WLAN Jammer ............ 2.4GHz broadband disruption
-│   ├── Proto Kill ............. Multi-protocol attack suite
-│   └── Back to Main Menu
+│   └── Proto Kill ............. Multi-protocol attack suite
 │
 ├── SubGHz (CC1101) ──────────────────────────────────────
 │   ├── Replay Attack .......... Record and replay RF signals
 │   ├── Brute Force ............ Automated code generation
 │   ├── SubGHz Jammer .......... Wideband SubGHz disruption
 │   ├── Spectrum Analyzer ...... SubGHz RF spectrum display
-│   ├── Saved Profile .......... Load saved signal profiles
-│   └── Back to Main Menu
+│   └── Saved Profile .......... Load saved signal profiles
 │
 ├── RFID (PN532) ──────────────────────────────────────────
 │   ├── NFC Scanner ............ Detect & identify cards in range
 │   ├── Card Reader ............ Read MIFARE block data
 │   ├── Card Clone ............. Clone UID to writable card
 │   ├── Brute Force ............ MIFARE key bruteforce (A/B)
-│   ├── Card Emulator .......... Emulate captured card UID
-│   └── Back to Main Menu
+│   └── Card Emulator .......... Emulate captured card UID
 │
 ├── Jam Detect ────────────────────────────────────────────
 │   ├── WiFi Guardian .......... Detect 802.11 deauth floods
 │   ├── BLE Watchdog ........... Detect BLE advertisement floods
-│   ├── SubGHz Sentinel ........ Detect SubGHz carrier jamming
-│   └── Back to Main Menu
+│   └── SubGHz Sentinel ........ Detect SubGHz carrier jamming
 │
 ├── SIGINT ────────────────────────────────────────────────
 │   ├── Wardriving ............. GPS-tagged AP scanning
 │   ├── Saved Captures ......... Browse captured handshakes
 │   ├── IoT Recon .............. Automated LAN attack suite
-│   ├── Loot ................... SD-card loot hub (5 categories)
-│   └── Back to Main Menu
+│   └── Loot ................... SD-card loot hub (5 categories)
 │
 ├── Tools ─────────────────────────────────────────────────
 │   ├── Serial Monitor ......... UART passthrough terminal
 │   ├── Update Firmware ........ Flash .bin from SD card
 │   ├── Touch Calibrate ........ Touchscreen recalibration
 │   ├── GPS .................... Live satellite view & NMEA data
-│   ├── Radio Test ............. SPI radio hardware verification
-│   └── Back to Main Menu
+│   └── Radio Test ............. SPI radio hardware verification
 │
 ├── Settings ──────────────────────────────────────────────
 │   ├── Brightness ............. Backlight PWM control
@@ -162,12 +153,17 @@ HailCat v0.1.0
 │   ├── Device Info ............ Hardware stats
 │   ├── Set PIN ................ 4-digit lock PIN (optional)
 │   ├── CC1101 Module .......... Standard / E07 PA module toggle
-│   ├── Battery Divider ........ ADC ratio for the battery sense (presets)
-│   └── Back to Main Menu
+│   ├── About .................. Full-screen about page with armed module list
+│   └── Battery Divider ........ ADC ratio for the battery sense (presets)
 │
-└── About ─────────────────────────────────────────────────
-    └── Full-screen about page with armed module list
+└── Counter Surveillance ──────────────────────────────────
+    └── AirTag Detect ......... FindMy tracker detection
 ```
+
+**Pagination:** submenus show 10 items per page. The fixed `Back to Main Menu` row at the
+bottom carries two page arrows at its right end, `<` and `>` (ASCII: the body font has no
+glyphs past 127). Tap `<` for the previous page, `>` for the next; a grey arrow means
+there is no page in that direction. Tapping anywhere else on that row goes back.
 
 </details>
 <details>
@@ -483,15 +479,18 @@ Submenus display as vertical lists. **Tap any item** to launch that module.
 
 ### Menu Capacity
 
-Submenus render **every row at once**: there is no submenu scrolling. The row pitch
-(`SUBMENU_Y_SPACING` in `cyd_config.h`) is tuned so **11 rows** fit on the shortest
-panel (320 px tall), with the last row at y=300 and its 16 px icon ending at y=316. The
-UP/DOWN zones described below scroll content *inside* modules, not submenus.
+Submenus are **paged**: `SUBMENU_ITEMS_PER_PAGE` items per page (10 on both panels,
+derived from `SUBMENU_MAX_ROWS - 1` in `cyd_config.h`) plus the fixed `Back to Main Menu`
+row, which carries the `<` / `>` page arrows. So a submenu can hold any number of items
+and the item count is no longer a layout constraint.
 
-A 12th row needs either a smaller pitch, which would make the 25 px touch hitboxes
-overlap, or an implemented scrolling mechanism. `src/ui/menu.h` carries a
-`static_assert` against `SUBMENU_MAX_ROWS`, so a submenu that grows past the limit
-fails the build instead of silently drawing rows off-panel.
+What still constrains the layout is the Back row: it sits at
+`SUBMENU_Y_START + SUBMENU_ITEMS_PER_PAGE * SUBMENU_Y_SPACING + SUBMENU_LAST_GAP`
+(y=300 on the 320 px panel, y=450 on the 480 px panel) and its 16 px icon has to stay
+on-panel. `src/ui/menu.h` carries a `static_assert` on that sum, and on
+`SUBMENU_ITEMS_PER_PAGE >= 1`, so a pitch change that would push the Back row off the
+panel fails the build instead of silently drawing it off-screen. The UP/DOWN zones
+described below scroll content *inside* modules, not submenus.
 
 ### Inside Modules
 
@@ -499,7 +498,7 @@ fails the build instead of silently drawing rows off-panel.
 |--------|--------|
 | **Exit module** | Tap BACK icon (top-left, below status bar) |
 | **Exit module** | Press BOOT button (GPIO 0) |
-| **Scroll** | Tap UP zone (top-left) or DOWN zone (bottom-left). List-based modules only; submenus render all rows, see Menu Capacity |
+| **Scroll** | Tap UP zone (top-left) or DOWN zone (bottom-left). List-based modules only; submenus page instead, see Menu Capacity |
 | **Select** | Tap center of screen |
 | **Wake from sleep** | Tap anywhere or press BOOT |
 

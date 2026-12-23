@@ -31,6 +31,41 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════════════════════
+// SUBMENU BACK ROW — fixed virtual row, outside the item arrays
+//
+// Returns true when the Back zone was tapped; the caller decides where Back goes.
+// The two page arrows are handled here: they page in place and never wrap, and a
+// tap on a greyed-out arrow does nothing. Item rows cannot collide with the Back
+// row — the last one ends SUBMENU_TOUCH_H above SUBMENU_BACK_Y.
+// ═══════════════════════════════════════════════════════════════════════════
+
+static bool submenuBackRowTap() {
+    if (isTouchInArea(10, SUBMENU_BACK_Y, SUBMENU_BACK_TOUCH_W, SUBMENU_TOUCH_H)) {
+        return true;
+    }
+
+    if (isTouchInArea(SUBMENU_ARROW_PREV_X, SUBMENU_BACK_Y, SUBMENU_ARROW_W, SUBMENU_TOUCH_H)) {
+        if (submenu_page > 0) {
+            submenu_page--;
+            submenu_initialized = false;
+            displaySubmenu();
+        }
+        return false;
+    }
+
+    if (isTouchInArea(SUBMENU_ARROW_NEXT_X, SUBMENU_BACK_Y, SUBMENU_ARROW_W, SUBMENU_TOUCH_H)) {
+        if (submenu_page < submenuLastPage()) {
+            submenu_page++;
+            submenu_initialized = false;
+            displaySubmenu();
+        }
+        return false;
+    }
+
+    return false;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // WIFI SUBMENU HANDLER
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -43,22 +78,17 @@ void handleWiFiSubmenuTouch() {
         return;
     }
 
-    // Touch on submenu items
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            // Execute selected item
-            if (current_submenu_index == 10) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -264,20 +294,17 @@ void handleBluetoothSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 9) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -391,6 +418,7 @@ void handleAirTagHubTouch() {
     active_submenu_size = airtag_NUM_SUBMENU_ITEMS;
     active_submenu_icons = (const unsigned char **)airtag_submenu_icons_flash;
     current_submenu_index = 0;
+    submenu_page = 0;
     submenu_initialized = false;
     displaySubmenu();
     delay(200);
@@ -404,9 +432,15 @@ void handleAirTagHubTouch() {
             break;
         }
 
-        for (int i = 0; i < airtag_NUM_SUBMENU_ITEMS; i++) {
-            int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-            if (i == airtag_NUM_SUBMENU_ITEMS - 1) yPos += SUBMENU_LAST_GAP;
+        // Back row: the hub is a sub-submenu, so Back leaves for the Bluetooth
+        // submenu (the caller's returnToSubmenu()), not the main menu
+        if (submenuBackRowTap()) {
+            in_airtag_hub = false;
+            break;
+        }
+
+        for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+            int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
             if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
                 current_submenu_index = i;
@@ -414,28 +448,12 @@ void handleAirTagHubTouch() {
                 displaySubmenu();
                 delay(200);
 
-                if (current_submenu_index == 3) { // Back
-                    in_airtag_hub = false;
-                    break;
-                }
-
                 feature_active = true;
                 feature_exit_requested = false;
                 waitForTouchRelease();
 
                 switch (current_submenu_index) {
-                    case 0: // AirTag Detect
-                        AirTagDetect::setup();
-                        while (!feature_exit_requested) {
-                            AirTagDetect::loop();
-                            if (AirTagDetect::isExitRequested()) feature_exit_requested = true;
-                            touchButtonsUpdate();
-                            if (isBackButtonTapped()) feature_exit_requested = true;
-                            if (IS_BOOT_PRESSED()) feature_exit_requested = true;
-                        }
-                        AirTagDetect::cleanup();
-                        break;
-                    case 1: // Phantom Flood (FindMy BLE Flood)
+                    case 0: // Phantom Flood (FindMy BLE Flood)
                         PhantomFlood::setup();
                         while (!feature_exit_requested) {
                             PhantomFlood::loop();
@@ -446,7 +464,7 @@ void handleAirTagHubTouch() {
                         }
                         PhantomFlood::cleanup();
                         break;
-                    case 2: // AirTag Replay (Sniff + Replay)
+                    case 1: // AirTag Replay (Sniff + Replay)
                         AirTagReplay::setup();
                         while (!feature_exit_requested) {
                             AirTagReplay::loop();
@@ -466,6 +484,7 @@ void handleAirTagHubTouch() {
                 active_submenu_size = airtag_NUM_SUBMENU_ITEMS;
                 active_submenu_icons = (const unsigned char **)airtag_submenu_icons_flash;
                 current_submenu_index = 0;
+                submenu_page = 0;
                 submenu_initialized = false;
                 displaySubmenu();
                 delay(200);
@@ -479,6 +498,7 @@ void handleAirTagHubTouch() {
     active_submenu_size = bluetooth_NUM_SUBMENU_ITEMS;
     active_submenu_icons = bluetooth_submenu_icons;
     current_submenu_index = 0;
+    submenu_page = 0;
     submenu_initialized = false;
 }
 
@@ -494,20 +514,17 @@ void handleNRFSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 6) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -594,20 +611,17 @@ void handleSubGHzSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 5) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -704,20 +718,17 @@ void handleRFIDSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 5) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -804,20 +815,17 @@ void handleJamDetectSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 4) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -888,20 +896,17 @@ void handleSIGINTSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 4) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -960,9 +965,11 @@ void handleToolsSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
@@ -970,11 +977,6 @@ void handleToolsSubmenuTouch() {
             displaySubmenu();
             delay(200);
             waitForTouchRelease();
-
-            if (current_submenu_index == 5) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             // Touch Calibrate - run calibration routine
             if (current_submenu_index == 2) {
@@ -1022,20 +1024,17 @@ void handleSettingsSubmenuTouch() {
         return;
     }
 
-    for (int i = 0; i < active_submenu_size; i++) {
-        int yPos = SUBMENU_Y_START + i * SUBMENU_Y_SPACING;
-        if (i == active_submenu_size - 1) yPos += SUBMENU_LAST_GAP;
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    // Touch on submenu items (page-local rows, global indices)
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
             delay(200);
-
-            if (current_submenu_index == 10) { // Back
-                returnToMainMenu();
-                return;
-            }
 
             feature_active = true;
             feature_exit_requested = false;
@@ -1069,8 +1068,58 @@ void handleSettingsSubmenuTouch() {
                 case 8: // CC1101 Module Type
                     cc1101ModuleLoop();
                     break;
-                case 9: // Battery Divider
+                case 9: // About
+                    handleAboutPage();
+                    break;
+                case 10: // Battery Divider
                     batteryDividerLoop();
+                    break;
+            }
+
+            returnToSubmenu();
+            break;
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COUNTER SURVEILLANCE SUBMENU HANDLER
+// ═══════════════════════════════════════════════════════════════════════════
+
+void handleCounterSurveillanceTouch() {
+    touchButtonsUpdate();
+
+    if (isBackButtonTapped()) {
+        returnToMainMenu();
+        return;
+    }
+
+    if (submenuBackRowTap()) { returnToMainMenu(); return; }
+
+    for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+        int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
+
+        if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
+            current_submenu_index = i;
+            last_interaction_time = millis();
+            displaySubmenu();
+            delay(200);
+
+            feature_active = true;
+            feature_exit_requested = false;
+            waitForTouchRelease();
+
+            switch (current_submenu_index) {
+                case 0: // AirTag Detect
+                    AirTagDetect::setup();
+                    while (!feature_exit_requested) {
+                        AirTagDetect::loop();
+                        if (AirTagDetect::isExitRequested()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (isBackButtonTapped()) feature_exit_requested = true;
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                    }
+                    AirTagDetect::cleanup();
                     break;
             }
 

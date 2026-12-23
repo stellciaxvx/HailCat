@@ -17,6 +17,7 @@ extern int current_menu_index;
 extern int current_submenu_index;
 extern int last_menu_index;
 extern int last_submenu_index;
+extern int submenu_page;        // 0-based submenu page index
 extern bool menu_initialized;
 extern unsigned long last_interaction_time;
 

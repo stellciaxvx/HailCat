@@ -600,7 +600,7 @@ void handleButtons() {
             case 6: handleSIGINTSubmenuTouch(); break;
             case 7: handleToolsSubmenuTouch(); break;
             case 8: handleSettingsSubmenuTouch(); break;
-            case 9: handleAboutPage(); break;
+            case 9: handleCounterSurveillanceTouch(); break;
             default: break;
         }
     } else {

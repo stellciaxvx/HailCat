@@ -23,6 +23,7 @@ void handleJamDetectSubmenuTouch();
 void handleSIGINTSubmenuTouch();
 void handleToolsSubmenuTouch();
 void handleSettingsSubmenuTouch();
+void handleCounterSurveillanceTouch();
 
 // ── Declared here because they stay in main.ino but are called from the UI layer ──
 void pinSetupLoop();

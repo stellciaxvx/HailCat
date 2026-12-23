@@ -11,6 +11,7 @@ int current_submenu_index = 0;
 
 int last_menu_index = -1;
 int last_submenu_index = -1;
+int submenu_page = 0;
 bool menu_initialized = false;
 
 unsigned long last_interaction_time = 0;
