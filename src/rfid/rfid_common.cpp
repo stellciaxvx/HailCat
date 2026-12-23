@@ -99,7 +99,7 @@ void drawRFIDIconBar(const char* title) {
 }
 
 void drawRFIDTitle(int y, const char* text) {
-    drawGlitchText(y, text, &Nosifer_Regular10pt7b);
+    drawGlitchText(y, text, fontStatus());
 }
 
 void drawRFIDSeparator(int y) {

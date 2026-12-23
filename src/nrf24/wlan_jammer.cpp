@@ -205,7 +205,7 @@ static int processJamIconAnim() {
 static void drawHeader() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, SCALE_Y(50), TFT_BLACK);
 
-    drawGlitchText(SCALE_Y(55), "WLAN JAMMER", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "WLAN JAMMER", fontStatus());
 
     if (jammerActive) {
         drawGlitchStatus(SCALE_Y(72), "JAMMING", HALEHOUND_HOTPINK);

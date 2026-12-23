@@ -15,6 +15,5 @@
 #include "touch_buttons.h"
 #include "icon.h"
 #include "utils.h"
-#include "nosifer_font.h"
 
 #include "rfid/rfid_common.h"

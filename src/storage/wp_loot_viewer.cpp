@@ -15,7 +15,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <SD.h>
 #include <SPI.h>
@@ -460,7 +459,7 @@ static void drawListHeader() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawWLIconBar();
-    drawGlitchText(55, "WP LOOT", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "WP LOOT", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     // Column headers
@@ -548,7 +547,7 @@ static void drawEmptyScreen() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawWLIconBar();
-    drawGlitchText(55, "WP LOOT", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "WP LOOT", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     drawGlitchStatus(120, "NO FILES", HALEHOUND_HOTPINK);
@@ -581,7 +580,8 @@ static void drawDetailView() {
     char titleBuf[20];
     strncpy(titleBuf, titleStr, 19);
     titleBuf[19] = '\0';
-    drawGlitchText(55, titleBuf, &Nosifer_Regular10pt7b);
+    fitGlitchText(titleBuf, sizeof(titleBuf), fontStatus());
+    drawGlitchText(55, titleBuf, fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setTextDatum(TL_DATUM);
@@ -732,7 +732,7 @@ static void drawViewPage1() {
     drawStatusBar();
     drawWLIconBar();
 
-    drawGlitchText(55, "REPORT 1/2", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "REPORT 1/2", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setTextDatum(TL_DATUM);
@@ -850,7 +850,7 @@ static void drawViewPage2() {
     drawStatusBar();
     drawWLIconBar();
 
-    drawGlitchText(55, "REPORT 2/2", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "REPORT 2/2", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setTextDatum(TL_DATUM);

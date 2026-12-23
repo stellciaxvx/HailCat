@@ -198,7 +198,7 @@ static void injectPayload() {
 
 // ── Draw main UI ──────────────────────────────────────────────────────────
 static void drawBdDisplay() {
-    int y = CONTENT_Y_START + 4;
+    int y = SCALE_Y(64);
 
     tft.fillRect(0, y, SCREEN_WIDTH, SCREEN_HEIGHT - y, TFT_BLACK);
 
@@ -309,7 +309,7 @@ void setup() {
     tft.fillScreen(HALEHOUND_BLACK);
     drawStatusBar();
 
-    drawGlitchText(SCALE_Y(55), "BLE DUCKY", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "BLE DUCKY", fontStatus());
 
     drawBdIconBar();
 

@@ -205,7 +205,7 @@ static void wpDrawHeader() {
     tft.drawBitmap(wpIconX[1], wpIconY, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
     tft.drawBitmap(112, wpIconY, bitmap_icon_sdcard, 16, 16, HALEHOUND_MAGENTA);
     tft.drawLine(0, 36, SCREEN_WIDTH, 36, HALEHOUND_HOTPINK);
-    // Nosifer glitch title — chromatic aberration effect
+    // StellaMystica glitch title — chromatic aberration effect
     drawGlitchTitle(55, "WHISPERPAIR");
     // CVE subtitle centered in electric blue
     tft.setTextSize(1);

@@ -18,7 +18,6 @@
 #include "utils.h"
 #include "touch_buttons.h"
 #include "spi_manager.h"
-#include "nosifer_font.h"
 #include "icon.h"
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -1644,7 +1643,7 @@ static void drawCredsScreen() {
     drawInoIconBar();
 
     drawGlitchTitle(SCALE_Y(55), "IoT RECON");
-    drawGlitchStatus(SCALE_Y(80), "HARVESTED", HALEHOUND_HOTPINK);
+    drawGlitchStatus(SCALE_Y(86), "HARVESTED", HALEHOUND_HOTPINK);
 
     if (capturedCredCount == 0) {
         tft.setTextColor(HALEHOUND_GUNMETAL);
@@ -1750,7 +1749,7 @@ static void drawWifiScanScreen() {
     drawInoIconBar();
 
     drawGlitchTitle(SCALE_Y(55), "IoT RECON");
-    drawGlitchStatus(SCALE_Y(80), "SELECT TARGET", HALEHOUND_HOTPINK);
+    drawGlitchStatus(SCALE_Y(86), "SELECT TARGET", HALEHOUND_HOTPINK);
 
     // Scanning indicator
     tft.setTextColor(HALEHOUND_CYAN);
@@ -2629,7 +2628,7 @@ void setup() {
     drawStatusBar();
     drawInoIconBar();
     drawGlitchTitle(SCALE_Y(55), "IoT RECON");
-    drawGlitchStatus(SCALE_Y(80), "SELECT TARGET", HALEHOUND_HOTPINK);
+    drawGlitchStatus(SCALE_Y(86), "SELECT TARGET", HALEHOUND_HOTPINK);
     tft.setTextColor(HALEHOUND_CYAN);
     tft.setTextSize(1);
     tft.setCursor(5, SCALE_Y(100));

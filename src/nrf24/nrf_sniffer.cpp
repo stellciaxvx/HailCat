@@ -275,22 +275,22 @@ static const unsigned char* const snSkulls[SN_SKULL_NUM] = {
 static void drawSnHeader() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, SCALE_Y(50), TFT_BLACK);
 
-    drawGlitchText(SCALE_Y(55), "NRF SNIFFER", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "NRF SNIFFER", fontStatus());
 
     if (snScanning) {
-        drawGlitchStatus(SCALE_Y(72), "SCANNING", HALEHOUND_HOTPINK);
+        drawGlitchStatus(SCALE_Y(85), "SCANNING", HALEHOUND_HOTPINK);
     } else {
-        drawGlitchStatus(SCALE_Y(72), "STANDBY", HALEHOUND_GUNMETAL);
+        drawGlitchStatus(SCALE_Y(85), "STANDBY", HALEHOUND_GUNMETAL);
     }
 
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
     tft.setTextSize(1);
-    tft.setCursor(10, SCALE_Y(78));
+    tft.setCursor(10, SCALE_Y(95));
     tft.printf("CH:%s  DEV:%d",
         snChannelLock ? String(snLockedChannel).c_str() : "ALL",
         (int)snPacketCount);
 
-    tft.drawLine(0, SCALE_Y(88), SCREEN_WIDTH, SCALE_Y(88), HALEHOUND_HOTPINK);
+    tft.drawLine(0, SCALE_Y(104), SCREEN_WIDTH, SCALE_Y(104), HALEHOUND_HOTPINK);
 }
 
 // ── Draw skull row ───────────────────────────────────────────────────────
@@ -336,7 +336,7 @@ static void drawSnSkulls() {
 
 // ── Draw packet list ──────────────────────────────────────────────────────
 static void drawPacketList() {
-    int tableTop = SCALE_Y(92);
+    int tableTop = SCALE_Y(110);
     int rowH = SCALE_Y(22);
 
     // Table header
@@ -427,7 +427,7 @@ static void drawDetailView() {
     int y = CONTENT_Y_START + 4;
 
     // Title
-    drawGlitchText(SCALE_Y(55), "PACKET DETAIL", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "PACKET DETAIL", fontStatus());
     y = SCALE_Y(64);
 
     // Rounded frame for address info
@@ -533,7 +533,7 @@ void setup() {
 
     // NRF24 init check
     if (!nrfInit()) {
-        drawGlitchText(SCALE_Y(55), "NRF SNIFFER", &Nosifer_Regular10pt7b);
+        drawGlitchText(SCALE_Y(55), "NRF SNIFFER", fontStatus());
         drawCenteredText(100, "NRF24 NOT FOUND", HALEHOUND_HOTPINK, 2);
         drawCenteredText(130, "Check wiring:", HALEHOUND_MAGENTA, 1);
         drawCenteredText(145, ("CE=GPIO" + String(NRF24_CE) + " CSN=GPIO" + String(NRF24_CSN)).c_str(), HALEHOUND_MAGENTA, 1);
@@ -655,7 +655,7 @@ void loop() {
         }
 
         // Tap on packet row → detail view
-        int listStartY = SCALE_Y(92) + 14;  // tableTop + header height
+        int listStartY = SCALE_Y(110) + 14;  // tableTop + header height
         int rowH = SCALE_Y(22);
         if (ty >= listStartY && ty < listStartY + (SN_DISPLAY_ROWS * rowH)) {
             int tappedRow = (ty - listStartY) / rowH;

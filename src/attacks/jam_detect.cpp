@@ -25,7 +25,6 @@
 #include "spi_manager.h"
 #include "icon.h"
 #include "skull_bg.h"
-#include "nosifer_font.h"
 
 extern TFT_eSPI tft;
 
@@ -510,8 +509,8 @@ void setup() {
     drawStatusBar();
     drawJdIconBar();
 
-    // Glitch title — 10pt Nosifer, matches all modules
-    drawGlitchText(SCALE_Y(55), "GUARDIAN", &Nosifer_Regular10pt7b);
+    // Glitch title — StellaMystica 14pt, matches all modules
+    drawGlitchText(SCALE_Y(55), "GUARDIAN", fontStatus());
 
     // Reset counters
     deauthCount = 0; disassocCount = 0; beaconCount = 0;
@@ -603,7 +602,7 @@ void loop() {
                 tft.fillScreen(HALEHOUND_BLACK);
                 drawStatusBar();
                 drawJdIconBar();
-                drawGlitchText(SCALE_Y(55), "GUARDIAN", &Nosifer_Regular10pt7b);
+                drawGlitchText(SCALE_Y(55), "GUARDIAN", fontStatus());
             }
         }
 
@@ -655,7 +654,8 @@ void loop() {
     if (now - lastDraw >= 100 && threat != THREAT_CALIBRATING) {
         lastDraw = now;
 
-        int y = CONTENT_Y_START + 20;   // y=58, clear of Nosifer title
+        // Start below the 14pt title ink (ends at y+7)
+        int y = SCALE_Y(64);
 
         // ── Threat bar — 20px tall for visual impact ──
         drawThreatBar(y, threat, pulseState, 20);
@@ -911,7 +911,7 @@ void setup() {
     tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
     drawStatusBar();
     drawJdIconBar();
-    drawGlitchText(SCALE_Y(55), "SENTINEL", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "SENTINEL", fontStatus());
 
     // Deselect other SPI
     pinMode(NRF24_CSN, OUTPUT); digitalWrite(NRF24_CSN, HIGH);
@@ -1017,7 +1017,7 @@ void loop() {
                 tft.fillScreen(HALEHOUND_BLACK);
                 drawStatusBar();
                 drawJdIconBar();
-                drawGlitchText(SCALE_Y(55), "SENTINEL", &Nosifer_Regular10pt7b);
+                drawGlitchText(SCALE_Y(55), "SENTINEL", fontStatus());
 
                 // Draw freq labels below graph area (MAGENTA — matches SubAnalyzer)
                 tft.setTextColor(HALEHOUND_MAGENTA);
@@ -1108,7 +1108,7 @@ namespace GHzWatchdog {
 
 // ── Scanner-style bar graph layout (EXACT match to 2.4GHz Scanner) ───────
 #define GW_BAR_X       10
-#define GW_BAR_Y       (CONTENT_Y_START + 4)   // Same as Scanner
+#define GW_BAR_Y       SCALE_Y(74)             // Below the 14pt title ink
 #define GW_BAR_W       CONTENT_INNER_W          // 220px on 2.8"
 #define GW_BAR_H       SCALE_Y(210)             // SAME height as Scanner
 
@@ -1385,7 +1385,7 @@ void setup() {
     tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
     drawStatusBar();
     drawJdIconBar();
-    drawGlitchText(SCALE_Y(55), "WATCHDOG", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "WATCHDOG", fontStatus());
 
     if (!jdNrfInit()) {
         tft.setTextColor(HALEHOUND_HOTPINK);
@@ -1767,7 +1767,7 @@ void setup() {
     tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
     drawStatusBar();
     drawJdIconBar();
-    drawGlitchText(SCALE_Y(55), "SPECTRUM", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "SPECTRUM", fontStatus());
 
     // Reset all
     fsDeauthCount = 0; fsDisassocCount = 0; fsBeaconCount = 0;
@@ -1905,7 +1905,7 @@ void loop() {
                 tft.fillScreen(HALEHOUND_BLACK);
                 drawStatusBar();
                 drawJdIconBar();
-                drawGlitchText(SCALE_Y(55), "SPECTRUM", &Nosifer_Regular10pt7b);
+                drawGlitchText(SCALE_Y(55), "SPECTRUM", fontStatus());
             }
         }
 
@@ -1996,7 +1996,7 @@ void loop() {
     if (now - lastDraw >= 100) {
         lastDraw = now;
 
-        int y = CONTENT_Y_START + 18;
+        int y = SCALE_Y(64);
 
         // Unified threat bar (full width gradient)
         drawThreatBar(y, threat, pulseState);

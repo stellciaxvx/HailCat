@@ -275,7 +275,7 @@ static void drawMainUI() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, EQ_Y - CONTENT_Y_START, TFT_BLACK);
 
     // Glitch title - chromatic aberration effect
-    drawGlitchText(SCALE_Y(55), "BRUTE FORCE", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "BRUTE FORCE", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     // Protocol frame with rounded corners

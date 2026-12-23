@@ -525,9 +525,10 @@ void displayBatteryDivider() {
     drawStatusBar();
     drawInoIconBar();
 
-    // The 12pt glitch font needs 283px for "BATTERY DIVIDER" — split it for 240px panels
+    // "BATTERY DIVIDER" is 220px in StellaMystica 18pt against a 230px content width;
+    // the two-line split is kept from the original layout
     drawGlitchTitle(48, "BATTERY");
-    drawGlitchStatus(72, "DIVIDER", HALEHOUND_VIOLET);
+    drawGlitchStatus(80, "DIVIDER", HALEHOUND_VIOLET);
 
     // Current ratio
     tft.drawRoundRect(20, 95, 200, 50, 6, HALEHOUND_MAGENTA);

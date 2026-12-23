@@ -131,7 +131,7 @@ void showPinLockScreen() {
         tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_VIOLET);
         tft.drawRect(4, 4, SCREEN_WIDTH - 8, SCREEN_HEIGHT - 8, HALEHOUND_MAGENTA);
 
-        // LOCKED title — Nosifer glitch
+        // LOCKED title — StellaMystica glitch
         drawGlitchTitle(48, "LOCKED");
 
         // Separator line below title

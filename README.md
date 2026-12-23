@@ -259,12 +259,11 @@ HailCat/
 │   │
 │   ├── touch_buttons.cpp/h ......... Touch input, zones, calibration
 │   ├── CYD28_TouchscreenR.cpp/h .... Custom XPT2046 driver (polling mode)
-│   ├── utils.cpp/h ................. Glitch text, centered text, helpers
+│   ├── utils.cpp/h ................. Glitch text (FreeSans tables from TFT_eSPI), helpers
 │   │
 │   ├── icon.h/.cpp ................. Menu and module icon bitmaps
 │   ├── skull_bg.h/.cpp ............. Skull watermark background bitmap
 │   ├── nuke_icon.h/.cpp ............ NUKE cloud animation icon
-│   ├── nosifer_font.h/.cpp ......... Custom Nosifer font (3 sizes)
 │   ├── portal_pages.h .............. Captive portal HTML pages
 │   ├── ble_database.h .............. BLE device name database (PROGMEM)
 │   ├── findyou_keys.h .............. Find You P-224 public keys (PROGMEM)
@@ -273,7 +272,9 @@ HailCat/
 │   └── User_Setup.h ................ TFT_eSPI display driver config
 │
 ├── assets/
-│   └── banner.svg .................. README banner
+│   ├── banner.svg .................. README banner
+│   ├── fonts/ ...................... Font source (GL-StellaMystica)
+│   └── icons/ ...................... Icon sources (snowflake)
 ├── docs/
 ├── tools/
 ├── Local/
@@ -293,6 +294,8 @@ HailCat/
 - Defensive/Recon systems allowing inspection of wireless communication and detection of suspicious activity
 - WarDriving
 - SD Card Management
+
+<p align="center">~ WiFi 2.4GHz (5GHz thru esp32 c5 node coming soon:3), BLE, ~<br> ~ NRF 2.4GHz, SubGHz(300-928MHz), NFC, RFID ~</p>
 
 
 <details>
@@ -886,6 +889,7 @@ approximately 72% of a 4 MB flash.
 | `tools/all_target.py` | Registers the `pio run -t all` target |
 | `tools/bump_version.py` | Updates the version string everywhere it appears |
 | `tools/verify_release.py` | Verifies a release before publishing |
+| `tools/ttf2gfxfont.py` | Converts a TrueType font into Adafruit-GFX tables |
 
 The first two are wired in through `extra_scripts` in `platformio.ini`. The packaging hook
 registers itself with `AddPostAction` on the firmware binary target; it must **not**

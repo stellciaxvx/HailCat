@@ -16,7 +16,6 @@
 #include "touch_buttons.h"
 #include "icon.h"
 #include "utils.h"
-#include "nosifer_font.h"
 
 // ===========================================================================
 // HailCat rfid shared preamble - declarations (Stage 4 split).

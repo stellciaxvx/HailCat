@@ -11,7 +11,6 @@
 #include "touch_buttons.h"
 #include "icon.h"
 #include "utils.h"
-#include "nosifer_font.h"
 
 // ===========================================================================
 
@@ -82,7 +81,7 @@ void setup() {
     tft.fillScreen(TFT_BLACK);
     drawRFIDIconBar("RFID Scanner");
 
-    // Nosifer glitch title
+    // StellaMystica glitch title
     drawRFIDTitle(SCAN_TITLE_Y, "CARD SCANNER");
     drawRFIDSeparator(SCAN_SEP_Y);
 

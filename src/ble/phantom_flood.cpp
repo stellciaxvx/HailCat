@@ -90,13 +90,13 @@ static void pfDrawIconBar() {
 }
 
 static void pfDrawHeader() {
-    tft.fillRect(0, 40, SCREEN_WIDTH, 52, TFT_BLACK);
+    tft.fillRect(0, 40, SCREEN_WIDTH, SCALE_Y(92) - 40, TFT_BLACK);
 
     // Skull watermark behind header
     tft.drawBitmap(180, 40, bitmap_icon_skull_bluetooth, 16, 16, tft.color565(0, 30, 40));
 
-    // Title — Nosifer 10pt with glitch effect
-    drawGlitchText(SCALE_Y(60), "PHANTOM", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica 14pt with glitch effect
+    drawGlitchText(SCALE_Y(60), "PHANTOM", fontStatus());
 
     // Status — pulsing when active
     tft.setTextSize(1);
@@ -104,29 +104,29 @@ static void pfDrawHeader() {
         bool blink = (millis() / 300) & 1;
         uint16_t statusColor = blink ? HALEHOUND_HOTPINK : tft.color565(200, 50, 100);
         tft.setTextColor(statusColor, TFT_BLACK);
-        tft.setCursor(80, 68);
+        tft.setCursor(80, SCALE_Y(68));
         tft.print(">> FLOODING <<");
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL, TFT_BLACK);
-        tft.setCursor(95, 68);
+        tft.setCursor(95, SCALE_Y(68));
         tft.print("- IDLE -    ");
     }
 
     // FindMy protocol label in double-border frame
-    tft.drawRoundRect(5, 74, GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, 75, GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(5, SCALE_Y(74), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
+    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
-    tft.setCursor(10, 78);
+    tft.setCursor(10, SCALE_Y(78));
     tft.print(" FindMy OF Flood");
 
     // Phantom count on right side
-    tft.setCursor(155, 78);
+    tft.setCursor(155, SCALE_Y(78));
     tft.setTextColor(HALEHOUND_VIOLET, TFT_BLACK);
     char cBuf[16];
     snprintf(cBuf, sizeof(cBuf), "#%lu", phantomCount);
     tft.print(cBuf);
 
-    tft.drawLine(0, 92, SCREEN_WIDTH, 92, HALEHOUND_HOTPINK);
+    tft.drawLine(0, SCALE_Y(92), SCREEN_WIDTH, SCALE_Y(92), HALEHOUND_HOTPINK);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -135,9 +135,9 @@ static void pfDrawHeader() {
 // Anti-flicker: static text drawn once, only dynamic lines overwrite in-place
 // ═══════════════════════════════════════════════════════════════════════════
 
-#define PF_INFO_Y 95
+#define PF_INFO_Y SCALE_Y(95)
 #define PF_INFO_H (SCREEN_HEIGHT - 80 - PF_INFO_Y)
-#define PF_BAR_Y (PF_INFO_Y + 68)
+#define PF_BAR_Y (PF_INFO_Y + SCALE_Y(68))
 #define PF_BAR_TOTAL_W (SCREEN_WIDTH - 24)
 #define PF_NUM_BARS 16
 

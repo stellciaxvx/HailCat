@@ -401,7 +401,7 @@ static void drawWifiScanUI() {
 
 // Glitch title
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(55), "WIFI SCAN", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "WIFI SCAN", fontStatus());
 }
 
 // Draw network list with signal bars and encryption badges
@@ -435,7 +435,7 @@ static void drawList() {
     }
 
     // Wardriving status line
-    int headerY = SCALE_Y(60);
+    int headerY = SCALE_Y(64);
     if (wardrivingEnabled) {
         WardrivingStats wdStats = wardrivingGetStats();
         tft.setCursor(5, headerY);
@@ -576,7 +576,7 @@ static void drawDetails() {
     }
 
     tft.setTextColor(HALEHOUND_MAGENTA);
-    tft.setCursor(5, SCALE_Y(60));
+    tft.setCursor(5, SCALE_Y(64));
     tft.print("Network Details");
 
     tft.setTextColor(HALEHOUND_BRIGHT);

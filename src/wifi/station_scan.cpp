@@ -325,7 +325,7 @@ static void drawIconBar() {
 
 // Glitch title
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(55), "STATIONS", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "STATIONS", fontStatus());
 }
 
 static void drawHeaders() {

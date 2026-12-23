@@ -11,7 +11,6 @@
 #include <TFT_eSPI.h>
 #include "cyd_config.h"
 #include "touch_buttons.h"
-#include "nosifer_font.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // EXTERNAL OBJECTS
@@ -71,10 +70,22 @@ void drawProgressBar(int x, int y, int width, int height, int percent, uint16_t 
 // Draw centered text
 void drawCenteredText(int y, const char* text, uint16_t color, int size);
 
-// Glitch text - chromatic aberration with Nosifer horror font
+// Font accessors - the single place the face is chosen, so a swap is two lines here.
+// Naming a header-defined GFXFF table (TFT_eSPI's internal-linkage free fonts) in every
+// file that draws would emit one copy of its tables per translation unit; the generated
+// tables are extern and defined once, and this indirection keeps call sites font-agnostic.
+const GFXfont* fontStatus();    // small  - status text (StellaMystica 14pt)
+const GFXfont* fontTitle();     // medium - titles      (StellaMystica 18pt)
+
+// Glitch text - chromatic aberration with the StellaMystica face
 void drawGlitchText(int y, const char* text, const GFXfont* font);
-void drawGlitchTitle(int y, const char* text);                        // 18pt big title
-void drawGlitchStatus(int y, const char* text, uint16_t color);       // 12pt status
+void drawGlitchTitle(int y, const char* text);                        // medium - titles
+void drawGlitchStatus(int y, const char* text, uint16_t color);       // small - status
+
+// Trim `text` in place until it fits the panel width in `font`. Runtime titles (SSIDs,
+// filenames) are truncated by fixed character counts sized for an older, narrower face;
+// the glyph widths are what actually decides. Call before drawGlitchText.
+void fitGlitchText(char* text, size_t bufSize, const GFXfont* font);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GPS STATUS HELPERS

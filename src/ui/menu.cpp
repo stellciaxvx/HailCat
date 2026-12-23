@@ -26,16 +26,16 @@ const char *menu_items[NUM_MENU_ITEMS] = {
 };
 
 const unsigned char *bitmap_icons[NUM_MENU_ITEMS] = {
-    bitmap_icon_skull_wifi,
-    bitmap_icon_skull_bluetooth,
-    bitmap_icon_skull_jammer,
-    bitmap_icon_skull_subghz,
-    bitmap_icon_skull_rfid,
-    bitmap_icon_skull_tools,
-    bitmap_icon_skull_ir,
-    bitmap_icon_skull_tools,
-    bitmap_icon_skull_setting,
-    bitmap_icon_skull_about     // Counter Surveillance (reused from the About entry)
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake,
+    bitmap_icon_snowflake
 };
 
 const char *submenu_items[NUM_SUBMENU_ITEMS] = {

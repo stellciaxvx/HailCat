@@ -14,7 +14,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <SD.h>
 #include <SPI.h>
@@ -612,7 +611,7 @@ static void drawListHeader() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawSCIconBar();
-    drawGlitchText(55, "CAPTURES", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "CAPTURES", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     // Column headers
@@ -713,7 +712,7 @@ static void drawEmptyScreen() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawSCIconBar();
-    drawGlitchText(55, "CAPTURES", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "CAPTURES", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     drawGlitchStatus(120, "NO FILES", HALEHOUND_HOTPINK);
@@ -739,7 +738,7 @@ static void drawDetailView() {
     drawStatusBar();
     drawSCIconBar();
 
-    // File name as title — 10pt Nosifer, strip extension
+    // File name as title — StellaMystica 14pt, strip extension
     char titleBuf[20];
     strncpy(titleBuf, f.name, 19);
     titleBuf[19] = '\0';
@@ -748,7 +747,8 @@ static void drawDetailView() {
     if (dot && (strcasecmp(dot, ".hc22000") == 0 || strcasecmp(dot, ".pcap") == 0)) {
         *dot = '\0';
     }
-    drawGlitchText(55, titleBuf, &Nosifer_Regular10pt7b);
+    fitGlitchText(titleBuf, sizeof(titleBuf), fontStatus());
+    drawGlitchText(55, titleBuf, fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setTextDatum(TC_DATUM);

@@ -348,16 +348,16 @@ static void drawBjMainUI() {
     tft.drawRoundRect(10, 60, CONTENT_INNER_W, 70, 8, HALEHOUND_VIOLET);
     tft.drawRoundRect(11, 61, CONTENT_INNER_W - 2, 68, 7, HALEHOUND_GUNMETAL);
 
-    // Mode Name - Nosifer18pt with glitch effect
+    // Mode Name - StellaMystica 18pt with glitch effect
     tft.fillRect(15, 65, SCREEN_WIDTH - 30, 30, TFT_BLACK);
-    bjDrawGlitchText(90, BJ_MODE_DISPLAY[currentMode], &Nosifer_Regular12pt7b);
+    bjDrawGlitchText(90, BJ_MODE_DISPLAY[currentMode], fontTitle());
 
-    // Status - Nosifer12pt
+    // Status - StellaMystica 14pt
     tft.fillRect(15, 100, SCREEN_WIDTH - 30, 25, TFT_BLACK);
     if (jamming) {
-        bjDrawFreeFont(120, "JAMMING", HALEHOUND_HOTPINK, &Nosifer_Regular10pt7b);
+        bjDrawFreeFont(120, "JAMMING", HALEHOUND_HOTPINK, fontStatus());
     } else {
-        bjDrawFreeFont(120, "STANDBY", HALEHOUND_GUNMETAL, &Nosifer_Regular10pt7b);
+        bjDrawFreeFont(120, "STANDBY", HALEHOUND_GUNMETAL, fontStatus());
     }
 
     // Stats line - default font
@@ -381,11 +381,11 @@ static void drawBjMainUI() {
 static void bjUpdateStatus() {
     // Fast partial update - content inside the frame only
     tft.fillRect(15, 65, SCREEN_WIDTH - 30, 60, TFT_BLACK);
-    bjDrawGlitchText(90, BJ_MODE_DISPLAY[currentMode], &Nosifer_Regular12pt7b);
+    bjDrawGlitchText(90, BJ_MODE_DISPLAY[currentMode], fontTitle());
     if (jamming) {
-        bjDrawFreeFont(120, "JAMMING", HALEHOUND_HOTPINK, &Nosifer_Regular10pt7b);
+        bjDrawFreeFont(120, "JAMMING", HALEHOUND_HOTPINK, fontStatus());
     } else {
-        bjDrawFreeFont(120, "STANDBY", HALEHOUND_GUNMETAL, &Nosifer_Regular10pt7b);
+        bjDrawFreeFont(120, "STANDBY", HALEHOUND_GUNMETAL, fontStatus());
     }
 }
 

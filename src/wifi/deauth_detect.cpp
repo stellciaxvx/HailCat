@@ -41,7 +41,7 @@ namespace DeauthDetect {
 #define MAX_PROBES 100
 #define MAX_LINES 16
 #define LINE_HEIGHT SCALE_H(16)
-#define LIST_START_Y SCALE_Y(52)  // Below stats, +2 padding
+#define LIST_START_Y SCALE_Y(60)  // Below stats, +2 padding
 
 // Filter modes for probe display
 enum FilterMode {
@@ -406,12 +406,12 @@ static void drawProbeUI() {
 
 // Glitch title — below icon bar (separator at y=16)
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(35), "PROBE SNIFF", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(35), "PROBE SNIFF", fontStatus());
 }
 
 static void drawStats() {
     // Stats line below glitch title
-    const int statsY = SCALE_Y(38);
+    const int statsY = SCALE_Y(44);
     tft.fillRect(0, statsY, SCREEN_WIDTH, 12, HALEHOUND_BLACK);
     tft.setTextSize(1);
     tft.setTextColor(HALEHOUND_MAGENTA);

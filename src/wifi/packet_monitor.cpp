@@ -479,7 +479,7 @@ static void drawUI() {
 
 // Glitch title splash - shown on entry, FFT overwrites it during operation
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(55), "PKT MONITOR", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "PKT MONITOR", fontStatus());
 }
 
 void setup() {

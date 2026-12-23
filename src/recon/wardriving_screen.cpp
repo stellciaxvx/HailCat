@@ -13,7 +13,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <WiFi.h>
 #include <esp_wifi.h>
@@ -135,7 +134,7 @@ static void drawStartStopButton(bool active) {
         // STOP button — hotpink border, hotpink text
         tft.drawRoundRect(WD_BTN_X, WD_BTN_Y, WD_BTN_W, WD_BTN_H, 8, HALEHOUND_HOTPINK);
         tft.drawRoundRect(WD_BTN_X + 1, WD_BTN_Y + 1, WD_BTN_W - 2, WD_BTN_H - 2, 7, HALEHOUND_HOTPINK);
-        tft.setFreeFont(&Nosifer_Regular10pt7b);
+        tft.setFreeFont(fontStatus());
         tft.setTextColor(HALEHOUND_HOTPINK);
         int16_t tw = tft.textWidth("STOP");
         tft.setCursor(WD_BTN_X + (WD_BTN_W - tw) / 2, WD_BTN_Y + 28);
@@ -145,7 +144,7 @@ static void drawStartStopButton(bool active) {
         // START button — cyan border, cyan text
         tft.drawRoundRect(WD_BTN_X, WD_BTN_Y, WD_BTN_W, WD_BTN_H, 8, HALEHOUND_MAGENTA);
         tft.drawRoundRect(WD_BTN_X + 1, WD_BTN_Y + 1, WD_BTN_W - 2, WD_BTN_H - 2, 7, HALEHOUND_MAGENTA);
-        tft.setFreeFont(&Nosifer_Regular10pt7b);
+        tft.setFreeFont(fontStatus());
         tft.setTextColor(HALEHOUND_MAGENTA);
         int16_t tw = tft.textWidth("START");
         tft.setCursor(WD_BTN_X + (WD_BTN_W - tw) / 2, WD_BTN_Y + 28);
@@ -175,8 +174,8 @@ static void drawWDScreen() {
     drawStatusBar();
     drawWDIconBar();
 
-    // Glitch title — Nosifer font
-    drawGlitchText(SCALE_Y(55), "WARDRIVING", &Nosifer_Regular10pt7b);
+    // Glitch title — StellaMystica font
+    drawGlitchText(SCALE_Y(55), "WARDRIVING", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     // Main stats frame
@@ -254,8 +253,8 @@ static void updateWDValues() {
     tft.fillRect(WD_FRAME_X + 3, WD_FRAME_Y + 3, WD_FRAME_W - 6, WD_FRAME_H - 6, HALEHOUND_BLACK);
 
     if (stats.active) {
-        // Big network count in frame — centered, Nosifer
-        tft.setFreeFont(&Nosifer_Regular12pt7b);
+        // Big network count in frame — centered, StellaMystica 18pt
+        tft.setFreeFont(fontTitle());
         tft.setTextColor(HALEHOUND_MAGENTA);
         snprintf(buf, sizeof(buf), "%lu", (unsigned long)stats.newNetworks);
         int16_t tw = tft.textWidth(buf);

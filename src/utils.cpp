@@ -8,6 +8,7 @@
 #include "shared.h"
 #include "gps_module.h"
 #include "battery.h"
+#include "stellamystica_font.h"
 #include <EEPROM.h>
 #include <SPI.h>
 
@@ -170,8 +171,12 @@ void drawCenteredText(int y, const char* text, uint16_t color, int size) {
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLITCH TEXT - Chromatic Aberration Effect
-// Nosifer horror font + 3-pass render: cyan ghost, pink ghost, white center
+// StellaMystica face + 3-pass render: cyan ghost, pink ghost, white center
 // ═══════════════════════════════════════════════════════════════════════════
+
+// The only place the face is named, so swapping it is two lines here
+const GFXfont* fontStatus() { return &StellaMystica_Regular14pt7b; }   // small
+const GFXfont* fontTitle()  { return &StellaMystica_Regular18pt7b; }   // medium
 
 void drawGlitchText(int y, const char* text, const GFXfont* font) {
     tft.setFreeFont(font);
@@ -198,11 +203,31 @@ void drawGlitchText(int y, const char* text, const GFXfont* font) {
 }
 
 void drawGlitchTitle(int y, const char* text) {
-    drawGlitchText(y, text, &Nosifer_Regular12pt7b);
+    drawGlitchText(y, text, fontTitle());
+}
+
+void fitGlitchText(char* text, size_t bufSize, const GFXfont* font) {
+    tft.setFreeFont(font);
+    const int maxW = SCREEN_WIDTH - 2 * SCALE_X(5);
+    if (tft.textWidth(text) <= maxW) {
+        tft.setFreeFont(NULL);
+        return;
+    }
+    int ellW = tft.textWidth("...");
+    bool useEll = ellW <= maxW;
+    int budget = useEll ? maxW - ellW : maxW;
+    size_t len = strlen(text);
+    while (len > 1 && (tft.textWidth(text) > budget || (useEll && len + 4 > bufSize))) {
+        text[--len] = '\0';
+    }
+    if (useEll && tft.textWidth(text) <= budget && len + 4 <= bufSize) {
+        strncat(text, "...", bufSize - len - 1);
+    }
+    tft.setFreeFont(NULL);
 }
 
 void drawGlitchStatus(int y, const char* text, uint16_t color) {
-    tft.setFreeFont(&Nosifer_Regular10pt7b);
+    tft.setFreeFont(fontStatus());
     tft.setTextColor(color, TFT_BLACK);
     int w = tft.textWidth(text);
     int x = (SCREEN_WIDTH - w) / 2;

@@ -726,8 +726,8 @@ static void drawIconBar() {
 static void drawHeader() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, SCALE_H(30), HALEHOUND_BLACK);
 
-    // Title — Nosifer with chromatic aberration
-    drawGlitchText(SCALE_Y(55), "EVIL TWIN", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica with chromatic aberration
+    drawGlitchText(SCALE_Y(55), "EVIL TWIN", fontStatus());
 
     // Template badge centered below title
     tft.setTextSize(1);
@@ -1156,8 +1156,8 @@ static void drawCredList() {
 
     currentScreen = SCREEN_CRED_LIST;
 
-    // Title — Nosifer with chromatic aberration
-    drawGlitchText(SCALE_Y(55), "CREDENTIALS", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica with chromatic aberration
+    drawGlitchText(SCALE_Y(55), "CREDENTIALS", fontStatus());
 
     int count = EEPROM.read(COUNT_ADDR);
     if (count > MAX_CREDS) count = 0;
@@ -1168,7 +1168,7 @@ static void drawCredList() {
         tft.setCursor(SCALE_X(30), SCALE_Y(65));
         tft.print("No credentials captured");
     } else {
-        int y = SCALE_Y(58);
+        int y = SCALE_Y(63);
         int start = credPage * 8;
         int end = min(count, start + 8);
         int maxEmailChars = (SCREEN_WIDTH > 240) ? 35 : 25;

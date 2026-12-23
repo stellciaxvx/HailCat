@@ -20,7 +20,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <SD.h>
 #include <SPI.h>
@@ -237,7 +236,7 @@ static void drawHub() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawLMIconBar();
-    drawGlitchText(55, "LOOT", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "LOOT", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setFreeFont(NULL);
@@ -363,7 +362,7 @@ static void drawWDListHeader() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawLMIconBar();
-    drawGlitchText(55, "WARDRIVING", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "WARDRIVING", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setTextDatum(TL_DATUM);
@@ -445,7 +444,7 @@ static void drawWDEmpty() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawLMIconBar();
-    drawGlitchText(55, "WARDRIVING", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "WARDRIVING", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
     drawGlitchStatus(120, "NO FILES", HALEHOUND_HOTPINK);
     drawCenteredText(160, "No CSVs in /wardriving/", HALEHOUND_GUNMETAL, 1);
@@ -610,7 +609,8 @@ static void drawWDDetail() {
     titleBuf[19] = '\0';
     char* dot = strrchr(titleBuf, '.');
     if (dot && strcasecmp(dot, ".csv") == 0) *dot = '\0';
-    drawGlitchText(55, titleBuf, &Nosifer_Regular10pt7b);
+    fitGlitchText(titleBuf, sizeof(titleBuf), fontStatus());
+    drawGlitchText(55, titleBuf, fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setFreeFont(NULL);
@@ -911,7 +911,7 @@ static void drawTextView() {
     tft.fillScreen(TFT_BLACK);
     drawStatusBar();
     drawLMIconBar();
-    drawGlitchText(55, tvTitle ? tvTitle : "VIEW", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, tvTitle ? tvTitle : "VIEW", fontStatus());
     tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
 
     tft.setFreeFont(NULL);
@@ -1012,7 +1012,7 @@ void setup() {
         tft.fillScreen(TFT_BLACK);
         drawStatusBar();
         drawLMIconBar();
-        drawGlitchText(55, "LOOT", &Nosifer_Regular10pt7b);
+        drawGlitchText(55, "LOOT", fontStatus());
         tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
         drawGlitchStatus(120, "NO SD", HALEHOUND_HOTPINK);
         drawCenteredText(160, "Insert SD card and retry", HALEHOUND_GUNMETAL, 1);
@@ -1116,7 +1116,7 @@ void loop() {
                         tft.fillScreen(TFT_BLACK);
                         drawStatusBar();
                         drawLMIconBar();
-                        drawGlitchText(55, tvTitle ? tvTitle : "VIEW", &Nosifer_Regular10pt7b);
+                        drawGlitchText(55, tvTitle ? tvTitle : "VIEW", fontStatus());
                         tft.drawLine(0, 58, tft.width(), 58, HALEHOUND_HOTPINK);
                         drawGlitchStatus(120, "NO DATA", HALEHOUND_HOTPINK);
                         drawCenteredText(160, "File is empty or missing", HALEHOUND_GUNMETAL, 1);

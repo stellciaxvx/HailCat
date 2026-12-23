@@ -18,14 +18,14 @@ void displayDeviceInfo() {
 
     tft.setTextColor(HALEHOUND_MAGENTA);
     tft.setTextSize(1);
-    int y = 75;
+    int y = 80;
 
     tft.setCursor(10, y); tft.print("Device: " FW_DEVICE);
     y += 18;
     tft.setCursor(10, y); tft.print("Version: " FW_FULL_VERSION);
     y += 18;
-    // LAYOUT NOTE: this screen's lines run y=75..242 on a 240x320 display
-    // (last line: GitHub at y=234). ~78px of headroom remains. If you add a
+    // LAYOUT NOTE: this screen's lines run y=80..247 on a 240x320 display
+    // (last line: GitHub at y=239). ~73px of headroom remains. If you add a
     // line or increase the text size, verify the last line still fits above y=320.
     tft.setCursor(10, y); tft.print("Based on HaleHound-CYD");
     y += 18;
@@ -174,22 +174,22 @@ void handleAboutPage() {
     drawGlitchTitle(58, "HAILCAT");
 
     // Subtitle — shows CYD or CYD-HAT
-    drawGlitchStatus(80, FW_EDITION, HALEHOUND_MAGENTA);
+    drawGlitchStatus(89, FW_EDITION, HALEHOUND_MAGENTA);
 
     // Version centered
-    drawCenteredText(90, FW_VERSION, HALEHOUND_VIOLET, 1);
+    drawCenteredText(97, FW_VERSION, HALEHOUND_VIOLET, 1);
 
     // Separator
-    tft.drawLine(20, 100, SCREEN_WIDTH - 20, 100, HALEHOUND_VIOLET);
+    tft.drawLine(20, 107, SCREEN_WIDTH - 20, 107, HALEHOUND_VIOLET);
 
     // Armed modules section header
     tft.setTextSize(1);
     tft.setTextColor(HALEHOUND_HOTPINK);
-    tft.setCursor(10, 106);
+    tft.setCursor(10, 113);
     tft.print("ARMED:");
 
     // Module grid — 2 columns showing what I've got loaded
-    int my = 118;
+    int my = 125;
     int col1 = 15;
     int col2 = 125;
     int rowH = 13;

@@ -128,7 +128,7 @@ static void exitAttackMode() {
 // Skull spinner state for attack animation
 static int skullFrame = 0;
 
-// All 8 skull menu icons in array
+// All 8 skull icons in array (the set the main menu used before the snowflake)
 static const unsigned char* skullIcons[] = {
     bitmap_icon_skull_wifi,
     bitmap_icon_skull_bluetooth,
@@ -316,7 +316,7 @@ static void drawDeautherUI() {
 
 // Glitch title
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(55), "DEAUTHER", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "DEAUTHER", fontStatus());
 }
 
 // Draw network list screen - CLEAN like WifiScan
@@ -344,12 +344,12 @@ static void drawScanScreen() {
 
     // Header row
     tft.setTextColor(HALEHOUND_MAGENTA);
-    tft.setCursor(5, SCALE_Y(60));
+    tft.setCursor(5, SCALE_Y(64));
     tft.print("Found: ");
     tft.print(networkCount);
 
     int totalPages = (networkCount + networksPerPage - 1) / networksPerPage;
-    tft.setCursor(SCALE_X(180), SCALE_Y(60));
+    tft.setCursor(SCALE_X(180), SCALE_Y(64));
     tft.print("Pg");
     tft.print(currentPage + 1);
     tft.print("/");

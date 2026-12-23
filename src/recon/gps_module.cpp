@@ -377,7 +377,7 @@ static void drawGPSScreen() {
     drawGPSIconBar();
 
     // Glitch title — chromatic aberration effect
-    drawGlitchText(SCALE_Y(55), "GPS TRACKER", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "GPS TRACKER", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     // Coordinate frame (double border)
@@ -614,7 +614,7 @@ void gpsSetup() {
     // ── Auto-scan: try multiple pins and baud rates ──
     // Show scanning screen
     tft.fillRect(0, SCALE_Y(60), SCREEN_WIDTH, SCALE_H(200), TFT_BLACK);
-    drawGlitchText(SCALE_Y(55), "GPS TRACKER", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "GPS TRACKER", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     drawCenteredText(SCALE_Y(80), "SCANNING GPS...", HALEHOUND_HOTPINK, 2);

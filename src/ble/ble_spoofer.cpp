@@ -399,7 +399,7 @@ static volatile bool spamTaskRunning = false;
 
 #define SP_LOG_MAX_LINES 12
 #define SP_LOG_LINE_HEIGHT 12
-#define SP_LOG_START_Y 95
+#define SP_LOG_START_Y SCALE_Y(95)
 #define SP_LOG_END_Y (tft.height() - 80)
 
 static char logLines[SP_LOG_MAX_LINES][42];  // Fixed char buffers (no heap alloc)
@@ -675,13 +675,13 @@ static void drawIconBar() {
 }
 
 static void drawHeader() {
-    tft.fillRect(0, 40, SCREEN_WIDTH, 52, TFT_BLACK);
+    tft.fillRect(0, 40, SCREEN_WIDTH, SCALE_Y(92) - 40, TFT_BLACK);
 
     // Skull watermark behind header (subtle dark cyan)
     tft.drawBitmap(180, 40, bitmap_icon_skull_bluetooth, 16, 16, tft.color565(0, 30, 40));
 
-    // Title — Nosifer with glitch effect
-    drawGlitchText(SCALE_Y(60), "BLE SPOOFER", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica with glitch effect
+    drawGlitchText(SCALE_Y(60), "BLE SPOOFER", fontStatus());
 
     // Status — pulsing when active
     tft.setTextSize(1);
@@ -689,24 +689,24 @@ static void drawHeader() {
         statusBlink = !statusBlink;
         uint16_t statusColor = statusBlink ? HALEHOUND_HOTPINK : tft.color565(200, 50, 100);
         tft.setTextColor(statusColor, TFT_BLACK);
-        tft.setCursor(88, 68);
+        tft.setCursor(88, SCALE_Y(68));
         tft.print(">> ACTIVE <<");
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL, TFT_BLACK);
-        tft.setCursor(95, 68);
+        tft.setCursor(95, SCALE_Y(68));
         tft.print("- IDLE -");
     }
 
     // Mode — in rounded double-border frame
-    tft.drawRoundRect(5, 74, GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, 75, GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(5, SCALE_Y(74), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
+    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
-    tft.setCursor(10, 78);
+    tft.setCursor(10, SCALE_Y(78));
     tft.printf(" %s", MODE_NAMES[currentMode]);
 
     // Device name + platform target on right side of frame
     if (currentMode == MODE_CHAOS) {
-        tft.setCursor(150, 78);
+        tft.setCursor(150, SCALE_Y(78));
         tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
         tft.print("[ALL]");
     } else {
@@ -715,13 +715,13 @@ static void drawHeader() {
             // Truncate device name to fit
             char devBuf[22];
             snprintf(devBuf, sizeof(devBuf), "%s", getDeviceName(currentMode, deviceIndex[currentMode]));
-            tft.setCursor(130, 78);
+            tft.setCursor(130, SCALE_Y(78));
             tft.setTextColor(HALEHOUND_VIOLET, TFT_BLACK);
             tft.print(devBuf);
         }
     }
 
-    tft.drawLine(0, 92, SCREEN_WIDTH, 92, HALEHOUND_HOTPINK);
+    tft.drawLine(0, SCALE_Y(92), SCREEN_WIDTH, SCALE_Y(92), HALEHOUND_HOTPINK);
 }
 
 static void addLogEntry(const char* text, uint16_t color) {

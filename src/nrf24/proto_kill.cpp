@@ -501,11 +501,11 @@ static void drawPkMainUI() {
     tft.drawRoundRect(10, SCALE_Y(60), CONTENT_INNER_W, SCALE_Y(70), 8, HALEHOUND_VIOLET);
     tft.drawRoundRect(11, SCALE_Y(61), CONTENT_INNER_W - 2, SCALE_Y(68), 7, HALEHOUND_GUNMETAL);
 
-    // Protocol Name - Nosifer18pt with glitch effect
+    // Protocol Name - StellaMystica 18pt with glitch effect
     tft.fillRect(15, SCALE_Y(65), CONTENT_INNER_W - 10, SCALE_Y(30), TFT_BLACK);
     drawGlitchTitle(SCALE_Y(90), getModeString(currentMode));
 
-    // Status - Nosifer12pt
+    // Status - StellaMystica 14pt
     tft.fillRect(15, SCALE_Y(100), CONTENT_INNER_W - 10, SCALE_Y(25), TFT_BLACK);
     if (jammerActive) {
         drawGlitchStatus(SCALE_Y(120), "JAMMING", HALEHOUND_HOTPINK);

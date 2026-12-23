@@ -645,24 +645,24 @@ static void drawMjSkulls() {
 static void drawMjHeader() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, SCALE_Y(50), TFT_BLACK);
 
-    drawGlitchText(SCALE_Y(55), "MOUSEJACK", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "MOUSEJACK", fontStatus());
 
     if (mj && mj->scanning) {
-        drawGlitchStatus(SCALE_Y(72), "SCANNING", HALEHOUND_CYAN);
+        drawGlitchStatus(SCALE_Y(85), "SCANNING", HALEHOUND_CYAN);
     } else if (mj && mj->injecting) {
-        drawGlitchStatus(SCALE_Y(72), "INJECTING", HALEHOUND_HOTPINK);
+        drawGlitchStatus(SCALE_Y(85), "INJECTING", HALEHOUND_HOTPINK);
     } else if (mj && mj->keystrokesSent > 0) {
-        drawGlitchStatus(SCALE_Y(72), "COMPLETE", HALEHOUND_BRIGHT);
+        drawGlitchStatus(SCALE_Y(85), "COMPLETE", HALEHOUND_BRIGHT);
     } else {
-        drawGlitchStatus(SCALE_Y(72), "STANDBY", HALEHOUND_GUNMETAL);
+        drawGlitchStatus(SCALE_Y(85), "STANDBY", HALEHOUND_GUNMETAL);
     }
 
-    tft.drawLine(0, SCALE_Y(82), SCREEN_WIDTH, SCALE_Y(82), HALEHOUND_HOTPINK);
+    tft.drawLine(0, SCALE_Y(96), SCREEN_WIDTH, SCALE_Y(96), HALEHOUND_HOTPINK);
 }
 
 // ── Draw target frame only ───────────────────────────────────────────────
 static void drawMjTargetFrame() {
-    int frameY = SCALE_Y(86);
+    int frameY = SCALE_Y(100);
     int frameH = SCALE_H(55);
 
     // Clear inside frame only (avoid redrawing borders when not needed)
@@ -727,7 +727,7 @@ static void drawMjTargetFrame() {
 
 // ── Draw action button only ──────────────────────────────────────────────
 static void drawMjActionBtn() {
-    int btnY = SCALE_Y(148);
+    int btnY = SCALE_Y(160);
     int btnH = SCALE_H(34);
     int btnX = 10;
     int btnW = CONTENT_INNER_W;
@@ -777,7 +777,7 @@ static void drawMjActionBtn() {
 
 // ── Draw payload selector line only ──────────────────────────────────────
 static void drawMjPayloadLine() {
-    int y = SCALE_Y(188);
+    int y = SCALE_Y(198);
     // Clear the line (payload names vary in length)
     tft.fillRect(10, y, SCREEN_WIDTH - 20, 10, TFT_BLACK);
     tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
@@ -790,7 +790,7 @@ static void drawMjPayloadLine() {
 
 // ── Draw status area only (progress bars + stats) ────────────────────────
 static void drawMjStatus() {
-    int y = SCALE_Y(204);
+    int y = SCALE_Y(214);
     // Clear status area only (between payload line and skulls)
     tft.fillRect(0, y, SCREEN_WIDTH, MJ_SKULL_Y - y - 4, TFT_BLACK);
 

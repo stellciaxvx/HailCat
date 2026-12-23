@@ -15,7 +15,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <WiFi.h>
 #include <esp_wifi.h>
@@ -678,7 +677,7 @@ static void drawScanScreen() {
     tft.fillScreen(HALEHOUND_BLACK);
     drawStatusBar();
     drawECIconBar();
-    drawGlitchText(SCALE_Y(55), "EAPOL CAPTURE", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "EAPOL CAPTURE", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     tft.setTextSize(1);
@@ -874,12 +873,12 @@ static void drawCaptureScreen() {
     drawStatusBar();
     drawECIconBar();
 
-    // Target SSID as title — truncate to fit Nosifer font (1.5x wider than normal)
-    char titleSSID[17];
-    int maxTitle = (SCREEN_WIDTH > 240) ? 18 : 14;
-    strncpy(titleSSID, apList[selectedAP].ssid, maxTitle);
-    titleSSID[maxTitle] = '\0';
-    drawGlitchText(SCALE_Y(55), titleSSID, &Nosifer_Regular10pt7b);
+    // Target SSID as title — trimmed to the panel width in the 14pt face
+    char titleSSID[34];
+    strncpy(titleSSID, apList[selectedAP].ssid, sizeof(titleSSID) - 1);
+    titleSSID[sizeof(titleSSID) - 1] = '\0';
+    fitGlitchText(titleSSID, sizeof(titleSSID), fontStatus());
+    drawGlitchText(SCALE_Y(55), titleSSID, fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_MAGENTA);
 
     // Target info frame

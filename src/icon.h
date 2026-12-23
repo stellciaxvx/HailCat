@@ -67,6 +67,8 @@ extern const unsigned char bitmap_icon_sdcard[];
 extern const unsigned char bitmap_icon_ble_jammer[];
 // 'icon_scanner', 16x16px
 extern const unsigned char bitmap_icon_scanner[];
+// 'snowflake', 16x16px
+extern const unsigned char bitmap_icon_snowflake[];
 // 'character', 16x16px
 extern const unsigned char bitmap_icon_character[];
 // 'apple', 16x16px
@@ -150,7 +152,8 @@ extern const unsigned char bitmap_icon_skull_tools[];
 extern const unsigned char bitmap_icon_skull_setting[];
 extern const unsigned char bitmap_icon_skull_about[];
 
-// RFID/NFC main menu skull icon — skull #9 from HaleHound sheet (16x16)
+// RFID/NFC skull icon — skull #9 from HaleHound sheet (16x16, unused since the
+// main menu moved to the snowflake icon)
 extern const unsigned char bitmap_icon_skull_rfid[];
 
 // RFID submenu icon — contactless card waves (16x16)

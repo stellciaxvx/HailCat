@@ -132,7 +132,7 @@ static volatile bool bcnTaskRunning = false;
 
 #define BCN_LOG_MAX_LINES 8
 #define BCN_LOG_LINE_HEIGHT 13
-#define BCN_LOG_START_Y 115
+#define BCN_LOG_START_Y SCALE_Y(115)
 #define BCN_LOG_END_Y (SCREEN_HEIGHT - 90)
 
 static char bcnLogLines[BCN_LOG_MAX_LINES][42];
@@ -220,45 +220,45 @@ static void bcnDrawIconBar() {
 }
 
 static void bcnDrawHeader() {
-    tft.fillRect(0, 40, SCREEN_WIDTH, 72, TFT_BLACK);
+    tft.fillRect(0, 40, SCREEN_WIDTH, SCALE_Y(112) - 40, TFT_BLACK);
 
-    // Title — Nosifer with glitch effect
-    drawGlitchText(SCALE_Y(60), "BLE BEACON", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica with glitch effect
+    drawGlitchText(SCALE_Y(60), "BLE BEACON", fontStatus());
 
     // Status
     tft.setTextSize(1);
     if (beaconing) {
         tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
-        tft.setCursor(78, 68);
+        tft.setCursor(78, SCALE_Y(68));
         tft.print(">> BEACONING <<");
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL, TFT_BLACK);
-        tft.setCursor(95, 68);
+        tft.setCursor(95, SCALE_Y(68));
         tft.print("- IDLE -");
     }
 
     // Mode in framed bar
-    tft.drawRoundRect(5, 82, GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, 83, GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(5, SCALE_Y(82), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
+    tft.drawRoundRect(6, SCALE_Y(83), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
-    tft.setCursor(10, 86);
+    tft.setCursor(10, SCALE_Y(86));
     tft.printf(" %s", BCN_MODE_NAMES[currentMode]);
 
     // Packet count on right side
     if (packetCount > 0) {
         char cntBuf[14];
         snprintf(cntBuf, sizeof(cntBuf), "%lu pkt", packetCount);
-        tft.setCursor(170, 86);
+        tft.setCursor(170, SCALE_Y(86));
         tft.setTextColor(HALEHOUND_VIOLET, TFT_BLACK);
         tft.print(cntBuf);
     }
 
-    tft.drawLine(0, 100, SCREEN_WIDTH, 100, HALEHOUND_HOTPINK);
+    tft.drawLine(0, SCALE_Y(100), SCREEN_WIDTH, SCALE_Y(100), HALEHOUND_HOTPINK);
 
     // Rate display bar
-    tft.fillRect(0, 102, SCREEN_WIDTH, 12, TFT_BLACK);
+    tft.fillRect(0, SCALE_Y(102), SCREEN_WIDTH, 12, TFT_BLACK);
     tft.setTextColor(beaconing ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL, TFT_BLACK);
-    tft.setCursor(5, 103);
+    tft.setCursor(5, SCALE_Y(103));
     tft.printf("Rate: %d bcn/s", currentRate);
 
     if (beaconing) {
@@ -268,7 +268,7 @@ static void bcnDrawHeader() {
         uint8_t r = (uint8_t)(ratio * 255);
         uint8_t g = 207 - (uint8_t)(ratio * (207 - 28));
         uint8_t b = 255 - (uint8_t)(ratio * (255 - 82));
-        tft.drawBitmap(220, 102, bitmap_icon_signal, 16, 16, tft.color565(r, g, b));
+        tft.drawBitmap(220, SCALE_Y(102), bitmap_icon_signal, 16, 16, tft.color565(r, g, b));
     }
 }
 
@@ -276,17 +276,17 @@ static void bcnDrawHeader() {
 // Called in 100ms display loop instead of full bcnDrawHeader()
 static void bcnDrawRate() {
     // Rate display bar only (Y=102-114)
-    tft.fillRect(0, 102, 215, 12, TFT_BLACK);
+    tft.fillRect(0, SCALE_Y(102), 215, 12, TFT_BLACK);
     tft.setTextColor(beaconing ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL, TFT_BLACK);
-    tft.setCursor(5, 103);
+    tft.setCursor(5, SCALE_Y(103));
     tft.printf("Rate: %d bcn/s", currentRate);
 
     // Packet count in mode bar (right side, Y=86)
     if (packetCount > 0) {
-        tft.fillRect(165, 84, 70, 12, TFT_BLACK);
+        tft.fillRect(165, SCALE_Y(84), 70, 12, TFT_BLACK);
         char cntBuf[14];
         snprintf(cntBuf, sizeof(cntBuf), "%lu pkt", packetCount);
-        tft.setCursor(170, 86);
+        tft.setCursor(170, SCALE_Y(86));
         tft.setTextColor(HALEHOUND_VIOLET, TFT_BLACK);
         tft.print(cntBuf);
     }
@@ -298,7 +298,7 @@ static void bcnDrawRate() {
         uint8_t r = (uint8_t)(ratio * 255);
         uint8_t g = 207 - (uint8_t)(ratio * (207 - 28));
         uint8_t b = 255 - (uint8_t)(ratio * (255 - 82));
-        tft.drawBitmap(220, 102, bitmap_icon_signal, 16, 16, tft.color565(r, g, b));
+        tft.drawBitmap(220, SCALE_Y(102), bitmap_icon_signal, 16, 16, tft.color565(r, g, b));
     }
 }
 

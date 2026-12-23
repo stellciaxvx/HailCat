@@ -382,7 +382,7 @@ static void drawIconBar() {
 
 static void drawHeader() {
     tft.fillRect(0, 38, SCREEN_WIDTH, 20, HALEHOUND_BLACK);
-    drawGlitchText(55, "BLE SNIFF", &Nosifer_Regular10pt7b);
+    drawGlitchText(55, "BLE SNIFF", fontStatus());
 
     // Device count + filter name on right side
     tft.setFreeFont(NULL);
@@ -397,16 +397,16 @@ static void drawHeader() {
 }
 
 static void drawColumnHeaders() {
-    tft.fillRect(0, 58, SCREEN_WIDTH, 14, HALEHOUND_DARK);
+    tft.fillRect(0, 64, SCREEN_WIDTH, 10, HALEHOUND_DARK);
     tft.setTextSize(1);
     tft.setTextColor(HALEHOUND_MAGENTA);
-    tft.setCursor(5, 60);
+    tft.setCursor(5, 66);
     tft.print("MAC");
-    tft.setCursor(80, 60);
+    tft.setCursor(80, 66);
     tft.print("dB");
-    tft.setCursor(115, 60);
+    tft.setCursor(115, 66);
     tft.print("TYPE");
-    tft.setCursor(170, 60);
+    tft.setCursor(170, 66);
     tft.print("VENDOR");
 }
 

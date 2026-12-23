@@ -14,7 +14,6 @@
 #include "shared.h"
 #include "utils.h"
 #include "icon.h"
-#include "nosifer_font.h"
 #include <TFT_eSPI.h>
 #include <WiFi.h>
 #include <esp_wifi.h>
@@ -276,7 +275,7 @@ static void drawCollectScreen() {
     tft.fillScreen(HALEHOUND_BLACK);
     drawStatusBar();
     drawKAIconBar();
-    drawGlitchText(SCALE_Y(55), "KARMA", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "KARMA", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     // Stats labels
@@ -407,7 +406,7 @@ static void drawAttackScreen() {
     tft.fillScreen(HALEHOUND_BLACK);
     drawStatusBar();
     drawKAIconBar();
-    drawGlitchText(SCALE_Y(55), "KARMA", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "KARMA", fontStatus());
     tft.drawLine(0, SCALE_Y(58), SCREEN_WIDTH, SCALE_Y(58), HALEHOUND_HOTPINK);
 
     // Target SSID

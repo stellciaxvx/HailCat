@@ -127,8 +127,8 @@ static void drawIconBar() {
 static void drawHeader() {
     tft.fillRect(0, CONTENT_Y_START, SCREEN_WIDTH, SCALE_Y(52), TFT_BLACK);
 
-    // Title — Nosifer with glitch effect
-    drawGlitchText(SCALE_Y(55), "SUBGHZ JAM", &Nosifer_Regular10pt7b);
+    // Title — StellaMystica with glitch effect
+    drawGlitchText(SCALE_Y(55), "SUBGHZ JAM", fontStatus());
 
     // Status
     if (jamming) {

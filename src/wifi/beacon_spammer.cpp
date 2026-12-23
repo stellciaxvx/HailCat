@@ -45,7 +45,7 @@ static const int ssidCount = sizeof(ssidList) / sizeof(ssidList[0]);
 // MATRIX RAIN EFFECT - SSIDs falling like The Matrix
 // ═══════════════════════════════════════════════════════════════════════════
 #define RAIN_COLUMNS 20
-#define RAIN_AREA_TOP SCALE_Y(70)
+#define RAIN_AREA_TOP SCALE_Y(76)
 #define RAIN_AREA_BOTTOM (SCREEN_HEIGHT - SCALE_H(10))
 #define CHAR_HEIGHT 10
 #define TRAIL_LENGTH 12
@@ -398,12 +398,12 @@ static bool exitRequested = false;
 
 // Glitch title
 static void drawHeader() {
-    drawGlitchText(SCALE_Y(55), "BEACON SPAM", &Nosifer_Regular10pt7b);
+    drawGlitchText(SCALE_Y(55), "BEACON SPAM", fontStatus());
 }
 
 // Draw status header area (below glitch title)
 static void drawStatusHeader() {
-    const int statusY = SCALE_Y(58);
+    const int statusY = SCALE_Y(64);
     // Clear status area
     tft.fillRect(0, statusY, SCREEN_WIDTH, 10, HALEHOUND_BLACK);
 
