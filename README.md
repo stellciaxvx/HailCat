@@ -262,7 +262,7 @@ HailCat/
 │   ├── utils.cpp/h ................. Glitch text (FreeSans tables from TFT_eSPI), helpers
 │   │
 │   ├── icon.h/.cpp ................. Menu and module icon bitmaps
-│   ├── skull_bg.h/.cpp ............. Skull watermark background bitmap
+│   ├── skull_bg.h/.cpp ............. Background watermark bitmap (1 bpp)
 │   ├── nuke_icon.h/.cpp ............ NUKE cloud animation icon
 │   ├── portal_pages.h .............. Captive portal HTML pages
 │   ├── ble_database.h .............. BLE device name database (PROGMEM)
@@ -272,7 +272,7 @@ HailCat/
 │   └── User_Setup.h ................ TFT_eSPI display driver config
 │
 ├── assets/
-│   ├── banner.svg .................. README banner
+│   ├── background/ ................. Background watermark source (RGBA, alpha = ink)
 │   ├── fonts/ ...................... Font source (GL-StellaMystica)
 │   └── icons/ ...................... Icon sources (snowflake)
 ├── docs/

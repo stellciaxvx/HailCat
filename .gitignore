@@ -26,3 +26,5 @@ Thumbs.db
 
 # built binaries
 flash_package/
+__pycache__/
+*.pyc
