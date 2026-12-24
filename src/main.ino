@@ -595,12 +595,12 @@ void handleButtons() {
             case 1: handleBluetoothSubmenuTouch(); break;
             case 2: handleNRFSubmenuTouch(); break;
             case 3: handleSubGHzSubmenuTouch(); break;
-            case 4: handleRFIDSubmenuTouch(); break;
-            case 5: handleJamDetectSubmenuTouch(); break;
-            case 6: handleSIGINTSubmenuTouch(); break;
-            case 7: handleToolsSubmenuTouch(); break;
-            case 8: handleSettingsSubmenuTouch(); break;
-            case 9: handleCounterSurveillanceTouch(); break;
+            case 4: handleSettingsSubmenuTouch(); break;
+            case 5: handleRFIDSubmenuTouch(); break;
+            case 6: handleJamDetectSubmenuTouch(); break;
+            case 7: handleSIGINTSubmenuTouch(); break;
+            case 8: handleCounterSurveillanceTouch(); break;
+            case 9: handleToolsSubmenuTouch(); break;
             default: break;
         }
     } else {

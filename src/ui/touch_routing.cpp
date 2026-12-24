@@ -380,16 +380,7 @@ void handleBluetoothSubmenuTouch() {
                 case 6: // AirTag Hub — sub-submenu
                     handleAirTagHubTouch();
                     break;
-                case 7: // Lunatic Fringe (Multi-platform tracker detect)
-                    LunaticFringe::setup();
-                    while (!feature_exit_requested) {
-                        LunaticFringe::loop();
-                        if (LunaticFringe::isExitRequested()) feature_exit_requested = true;
-                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
-                    }
-                    LunaticFringe::cleanup();
-                    break;
-                case 8: // BLE Ducky
+                case 7: // BLE Ducky
                     BleDucky::setup();
                     while (!feature_exit_requested) {
                         BleDucky::loop();
@@ -1120,6 +1111,15 @@ void handleCounterSurveillanceTouch() {
                         if (IS_BOOT_PRESSED()) feature_exit_requested = true;
                     }
                     AirTagDetect::cleanup();
+                    break;
+                case 1: // Lunatic Fringe
+                    LunaticFringe::setup();
+                    while (!feature_exit_requested) {
+                        LunaticFringe::loop();
+                        if (LunaticFringe::isExitRequested()) feature_exit_requested = true;
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                    }
+                    LunaticFringe::cleanup();
                     break;
             }
 

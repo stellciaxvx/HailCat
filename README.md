@@ -100,7 +100,6 @@ HailCat v0.1.0
 │   │   ├── Phantom Flood ...... FindMy OF advertisement flood
 │   │   ├── AirTag Replay ...... Sniff & replay AirTag identity
 │   │   └── Find You ........... Stealth AirTag clone (P-224 keys)
-│   ├── Lunatic Fringe ......... Multi-platform tracker scanner
 │   └── BLE Ducky .............. BLE HID keyboard injection
 │
 ├── 2.4GHz (NRF24) ───────────────────────────────────────
@@ -117,6 +116,19 @@ HailCat v0.1.0
 │   ├── SubGHz Jammer .......... Wideband SubGHz disruption
 │   ├── Spectrum Analyzer ...... SubGHz RF spectrum display
 │   └── Saved Profile .......... Load saved signal profiles
+│
+├── Settings ──────────────────────────────────────────────
+│   ├── Brightness ............. Backlight PWM control
+│   ├── Screen Timeout ......... 30s / 1m / 2m / 5m / 10m / Never
+│   ├── Swap Colors ............ BGR / RGB panel toggle
+│   ├── Invert Display ......... Invert panel colors
+│   ├── Color Mode ............. Default / Colorblind / High Contrast
+│   ├── Rotation ............... Portrait orientation (0°/180°/90CW/90CCW)
+│   ├── Device Info ............ Hardware stats
+│   ├── Set PIN ................ 4-digit lock PIN (optional)
+│   ├── CC1101 Module .......... Standard / E07 PA module toggle
+│   ├── About .................. Full-screen about page with armed module list
+│   └── Battery Divider ........ ADC ratio for the battery sense (presets)
 │
 ├── RFID (PN532) ──────────────────────────────────────────
 │   ├── NFC Scanner ............ Detect & identify cards in range
@@ -136,28 +148,16 @@ HailCat v0.1.0
 │   ├── IoT Recon .............. Automated LAN attack suite
 │   └── Loot ................... SD-card loot hub (5 categories)
 │
-├── Tools ─────────────────────────────────────────────────
-│   ├── Serial Monitor ......... UART passthrough terminal
-│   ├── Update Firmware ........ Flash .bin from SD card
-│   ├── Touch Calibrate ........ Touchscreen recalibration
-│   ├── GPS .................... Live satellite view & NMEA data
-│   └── Radio Test ............. SPI radio hardware verification
+├── Counter Surveillance ──────────────────────────────────
+│   ├── AirTag Detect ......... FindMy tracker detection
+│   └── Lunatic Fringe ......... Multi-platform tracker scanner
 │
-├── Settings ──────────────────────────────────────────────
-│   ├── Brightness ............. Backlight PWM control
-│   ├── Screen Timeout ......... 30s / 1m / 2m / 5m / 10m / Never
-│   ├── Swap Colors ............ BGR / RGB panel toggle
-│   ├── Invert Display ......... Invert panel colors
-│   ├── Color Mode ............. Default / Colorblind / High Contrast
-│   ├── Rotation ............... Portrait orientation (0°/180°/90CW/90CCW)
-│   ├── Device Info ............ Hardware stats
-│   ├── Set PIN ................ 4-digit lock PIN (optional)
-│   ├── CC1101 Module .......... Standard / E07 PA module toggle
-│   ├── About .................. Full-screen about page with armed module list
-│   └── Battery Divider ........ ADC ratio for the battery sense (presets)
-│
-└── Counter Surveillance ──────────────────────────────────
-    └── AirTag Detect ......... FindMy tracker detection
+└── Tools ─────────────────────────────────────────────────
+    ├── Serial Monitor ......... UART passthrough terminal
+    ├── Update Firmware ........ Flash .bin from SD card
+    ├── Touch Calibrate ........ Touchscreen recalibration
+    ├── GPS .................... Live satellite view & NMEA data
+    └── Radio Test ............. SPI radio hardware verification
 ```
 
 **Pagination:** submenus show 10 items per page. The fixed `Back to Main Menu` row at the

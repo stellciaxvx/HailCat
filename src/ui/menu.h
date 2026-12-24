@@ -20,7 +20,7 @@ const int COLUMN_WIDTH = SCREEN_WIDTH / 2;
 const int X_OFFSET_LEFT = 10;
 const int X_OFFSET_RIGHT = X_OFFSET_LEFT + COLUMN_WIDTH;
 const int Y_START = 30;
-const int Y_SPACING = (SCREEN_HEIGHT - CONTENT_Y_START - BUTTON_BAR_H) / 5;
+const int Y_SPACING = SCALE_Y(54);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ICON BAR HELPER - MATCHES ORIGINAL HALEHOUND
@@ -35,8 +35,8 @@ const int Y_SPACING = (SCREEN_HEIGHT - CONTENT_Y_START - BUTTON_BAR_H) / 5;
 const int NUM_MENU_ITEMS = 10;
 // WiFi Submenu - 10 items
 const int NUM_SUBMENU_ITEMS = 10;
-// Bluetooth Submenu - 9 items
-const int bluetooth_NUM_SUBMENU_ITEMS = 9;
+// Bluetooth Submenu - 8 items
+const int bluetooth_NUM_SUBMENU_ITEMS = 8;
 // AirTag Hub Submenu - 2 items (const * const → .rodata/flash, saves DRAM)
 const int airtag_NUM_SUBMENU_ITEMS = 2;
 // NRF24 2.4GHz Submenu - 6 items
@@ -53,8 +53,8 @@ const int sigint_NUM_SUBMENU_ITEMS = 4;
 const int tools_NUM_SUBMENU_ITEMS = 5;
 // Settings Submenu - 11 items
 const int settings_NUM_SUBMENU_ITEMS = 11;
-// Counter Surveillance Submenu - 1 item
-const int counter_NUM_SUBMENU_ITEMS = 1;
+// Counter Surveillance Submenu - 2 items
+const int counter_NUM_SUBMENU_ITEMS = 2;
 
 // ── Layout limit ──
 // displaySubmenu() pages the item list: SUBMENU_ITEMS_PER_PAGE items per page plus a
@@ -79,7 +79,7 @@ static_assert(SUBMENU_ITEMS_PER_PAGE * SUBMENU_Y_SPACING + SUBMENU_Y_START + SUB
 #define MENU_LABEL_JAMDETECT   "Jam Detect"
 #define MENU_LABEL_SIGINT      "SIGINT"
 #define MENU_LABEL_TOOLS       "Tools"
-#define MENU_LABEL_SETTING     "Setting"
+#define MENU_LABEL_SETTING     "Settings"
 #define MENU_LABEL_COUNTER     "Counter\nSurveillance"
 
 // Length of the longest '\n'-separated line of a label, at compile time.
@@ -112,6 +112,14 @@ static_assert(menuLabelLongestLine(MENU_LABEL_WIFI) <= (MENU_BTN_W / TEXT_CHAR_W
               menuLabelLongestLine(MENU_LABEL_SETTING) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_COUNTER) <= (MENU_BTN_W / TEXT_CHAR_W),
               "A main menu label is wider than its cell: see MENU_BTN_W in cyd_config.h");
+
+// ── Main menu row pitch ──
+// A two-line label runs y+30..y+62 and the next icon starts y+10, so the pitch
+// must keep them apart and the last row on-panel.
+static_assert(Y_SPACING >= MENU_TEXT_OFFSET_Y + 2 * TEXT_CHAR_H - 10,
+              "Main menu row pitch too small: a two-line label overlaps the next row's icon");
+static_assert(Y_START + 4 * Y_SPACING + MENU_TEXT_OFFSET_Y + TEXT_CHAR_H <= SCREEN_HEIGHT,
+              "Main menu rows run off the bottom of the panel");
 
 // ── Table definitions live in menu.cpp ──
 extern const char * menu_items[NUM_MENU_ITEMS];

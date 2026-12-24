@@ -17,12 +17,12 @@ const char *menu_items[NUM_MENU_ITEMS] = {
     MENU_LABEL_BLUETOOTH,
     MENU_LABEL_2G4,
     MENU_LABEL_SUBGHZ,
+    MENU_LABEL_SETTING,
     MENU_LABEL_RFID,
     MENU_LABEL_JAMDETECT,
     MENU_LABEL_SIGINT,
-    MENU_LABEL_TOOLS,
-    MENU_LABEL_SETTING,
-    MENU_LABEL_COUNTER
+    MENU_LABEL_COUNTER,
+    MENU_LABEL_TOOLS
 };
 
 const unsigned char *bitmap_icons[NUM_MENU_ITEMS] = {
@@ -72,7 +72,6 @@ const char *bluetooth_submenu_items[bluetooth_NUM_SUBMENU_ITEMS] = {
     "BLE Scanner",
     "WhisperPair",
     "AirTag",
-    "Lunatic Fringe",
     "BLE Ducky"
 };
 
@@ -84,7 +83,6 @@ const unsigned char *bluetooth_submenu_icons[bluetooth_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_graph,
     bitmap_icon_eye,
     bitmap_icon_apple,
-    bitmap_icon_scanner,
     bitmap_icon_key             // BLE Ducky - key icon
 };
 
@@ -221,11 +219,13 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
 };
 
 const char *counter_submenu_items[counter_NUM_SUBMENU_ITEMS] = {
-    "AirTag Detect"
+    "AirTag Detect",
+    "Lunatic Fringe"
 };
 
 const unsigned char *counter_submenu_icons[counter_NUM_SUBMENU_ITEMS] = {
-    bitmap_icon_scanner         // same icon AirTag Detect used in the hub
+    bitmap_icon_scanner,        // same icon AirTag Detect used in the hub
+    bitmap_icon_eye             // Lunatic Fringe - distinct from AirTag Detect
 };
 
 // Draw simple icon bar with back icon - MATCHES ORIGINAL HALEHOUND
@@ -277,35 +277,35 @@ void updateActiveSubmenu() {
             active_submenu_size = subghz_NUM_SUBMENU_ITEMS;
             active_submenu_icons = subghz_submenu_icons;
             break;
-        case 4: // RFID
-            active_submenu_items = rfid_submenu_items;
-            active_submenu_size = rfid_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = rfid_submenu_icons;
-            break;
-        case 5: // Jam Detect
-            active_submenu_items = jamdetect_submenu_items;
-            active_submenu_size = jamdetect_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = jamdetect_submenu_icons;
-            break;
-        case 6: // SIGINT
-            active_submenu_items = sigint_submenu_items;
-            active_submenu_size = sigint_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = sigint_submenu_icons;
-            break;
-        case 7: // Tools
-            active_submenu_items = tools_submenu_items;
-            active_submenu_size = tools_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = tools_submenu_icons;
-            break;
-        case 8: // Settings
+        case 4: // Settings
             active_submenu_items = settings_submenu_items;
             active_submenu_size = settings_NUM_SUBMENU_ITEMS;
             active_submenu_icons = settings_submenu_icons;
             break;
-        case 9: // Counter Surveillance
+        case 5: // RFID
+            active_submenu_items = rfid_submenu_items;
+            active_submenu_size = rfid_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = rfid_submenu_icons;
+            break;
+        case 6: // Jam Detect
+            active_submenu_items = jamdetect_submenu_items;
+            active_submenu_size = jamdetect_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = jamdetect_submenu_icons;
+            break;
+        case 7: // SIGINT
+            active_submenu_items = sigint_submenu_items;
+            active_submenu_size = sigint_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = sigint_submenu_icons;
+            break;
+        case 8: // Counter Surveillance
             active_submenu_items = counter_submenu_items;
             active_submenu_size = counter_NUM_SUBMENU_ITEMS;
             active_submenu_icons = counter_submenu_icons;
+            break;
+        case 9: // Tools
+            active_submenu_items = tools_submenu_items;
+            active_submenu_size = tools_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = tools_submenu_icons;
             break;
         default:
             active_submenu_items = nullptr;
