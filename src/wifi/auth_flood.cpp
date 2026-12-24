@@ -308,7 +308,7 @@ static void stopAfTask() {
 
 static void drawAfIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     tft.drawBitmap(10, ICON_BAR_Y, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
     tft.drawBitmap(SCALE_X(210), ICON_BAR_Y, bitmap_icon_undo, 16, 16, HALEHOUND_MAGENTA);
     tft.drawLine(0, ICON_BAR_BOTTOM, SCREEN_WIDTH, ICON_BAR_BOTTOM, HALEHOUND_HOTPINK);
@@ -475,8 +475,8 @@ static void drawAfEqualizer() {
                 int x = AF_GRAPH_X + (i * AF_GRAPH_WIDTH / AF_NUM_BARS);
                 int barH = 4 + (i % 4) * 2;
                 int barY = AF_GRAPH_Y + AF_GRAPH_HEIGHT - barH - 6;
-                tft.drawFastVLine(x, barY, barH, HALEHOUND_GUNMETAL);
-                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_GUNMETAL);
+                tft.drawFastVLine(x, barY, barH, HALEHOUND_PANEL);
+                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_PANEL);
             }
 
             // Standby text

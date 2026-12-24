@@ -786,8 +786,8 @@ static void drawInfo() {
     // Status line with indicator dot
     int statusY = SCALE_Y(83);
     if (portalActive) {
-        tft.fillCircle(9, statusY + 3, 3, 0x07E0);
-        tft.setTextColor(0x07E0);
+        tft.fillCircle(9, statusY + 3, 3, HALEHOUND_GREEN_OK);
+        tft.setTextColor(HALEHOUND_GREEN_OK);
         tft.setCursor(16, statusY);
         tft.print("LIVE");
 
@@ -796,7 +796,7 @@ static void drawInfo() {
         tft.setCursor(SCALE_X(50), statusY);
         tft.printf("| Clients: %d", clients);
     } else {
-        tft.drawCircle(9, statusY + 3, 3, HALEHOUND_GUNMETAL);
+        tft.drawCircle(9, statusY + 3, 3, HALEHOUND_PANEL);
         tft.setTextColor(HALEHOUND_GUNMETAL);
         tft.setCursor(16, statusY);
         tft.print("IDLE");
@@ -903,8 +903,8 @@ static void drawButtonBar() {
         tft.print("STOP");
     } else {
         tft.fillRoundRect(btn2X, btnY, btnW, btnH, 4, HALEHOUND_DARK);
-        tft.drawRoundRect(btn2X, btnY, btnW, btnH, 4, 0x07E0);
-        tft.setTextColor(0x07E0);
+        tft.drawRoundRect(btn2X, btnY, btnW, btnH, 4, HALEHOUND_GREEN_OK);
+        tft.setTextColor(HALEHOUND_GREEN_OK);
         tft.setCursor(btn2X + SCALE_W(13), btnY + SCALE_H(8));
         tft.print("START");
     }
@@ -996,7 +996,7 @@ static void drawKeyboard() {
         int xOffset = 5;
         for (int col = 0; col < (int)strlen(keyboardLayout[row]); col++) {
             tft.fillRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_DARK);
-            tft.drawRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_GUNMETAL);
+            tft.drawRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_PANEL);
             tft.setTextColor(HALEHOUND_MAGENTA);
             tft.setTextSize(1);
             tft.setCursor(xOffset + keyWidth / 3, yOffset + keyHeight / 4);
@@ -1069,7 +1069,7 @@ static void handleKeyboard(int x, int y) {
                 tft.print(c);
                 delay(80);
                 tft.fillRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_DARK);
-                tft.drawRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_GUNMETAL);
+                tft.drawRect(xOffset, yOffset, keyWidth, keyHeight, HALEHOUND_PANEL);
                 tft.setTextColor(HALEHOUND_MAGENTA);
                 tft.setCursor(xOffset + 7, yOffset + 5);
                 tft.print(c);

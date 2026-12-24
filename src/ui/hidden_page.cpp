@@ -62,7 +62,7 @@ static const uint8_t _s36[] PROGMEM = {0x18,0x1B,0x19,0x11,0x7A,0x0E,0x15,0x7A,0
 
 void _svcRenderDiag() {
     tft.fillScreen(TFT_BLACK);
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0xA800);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_WARM);
     tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_HOTPINK);
     tft.drawRect(4, 4, SCREEN_WIDTH - 8, SCREEN_HEIGHT - 8, HALEHOUND_VIOLET);
     tft.drawLine(0, 19, SCREEN_WIDTH, 19, HALEHOUND_MAGENTA);

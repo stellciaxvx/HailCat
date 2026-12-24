@@ -1775,7 +1775,7 @@ static void drawWifiScanScreen() {
 
         // Draw signal bars
         for (int b = 0; b < 4; b++) {
-            uint16_t barColor = (b < bars) ? HALEHOUND_GREEN : HALEHOUND_GUNMETAL;
+            uint16_t barColor = (b < bars) ? HALEHOUND_GREEN : HALEHOUND_PANEL;
             tft.fillRect(5 + b * 4, y + (12 - (b + 1) * 3), 3, (b + 1) * 3, barColor);
         }
 
@@ -1858,7 +1858,7 @@ static void drawKeyboardScreen(const char* prompt, int maxLen) {
         int xOffset = 5;
         for (int col = 0; col < (int)strlen(kbLayout[row]); col++) {
             tft.fillRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_DARK);
-            tft.drawRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_GUNMETAL);
+            tft.drawRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_PANEL);
             tft.setTextColor(HALEHOUND_MAGENTA);
             tft.setTextSize(1);
             tft.setCursor(xOffset + kbKeyW / 3, yOffset + kbKeyH / 4);
@@ -1944,7 +1944,7 @@ static void handleKeyboardTouch(int x, int y, int maxLen) {
                 tft.print(c);
                 delay(80);
                 tft.fillRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_DARK);
-                tft.drawRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_GUNMETAL);
+                tft.drawRect(xOffset, yOffset, kbKeyW, kbKeyH, HALEHOUND_PANEL);
                 tft.setTextColor(HALEHOUND_MAGENTA);
                 tft.setCursor(xOffset + kbKeyW / 3, yOffset + kbKeyH / 4);
                 tft.print(c);
@@ -2094,7 +2094,7 @@ static void drawScanScreen() {
     drawGlitchTitle(SCALE_Y(52), "IoT RECON");
 }
 
-// Teal-to-hotpink color gradient (same as Jam Detect / Scanner)
+// Teal-to-hotpink color gradient (same as Jamming / Scanner)
 static uint16_t iotGradient(float ratio) {
     if (ratio > 1.0f) ratio = 1.0f;
     if (ratio < 0.0f) ratio = 0.0f;

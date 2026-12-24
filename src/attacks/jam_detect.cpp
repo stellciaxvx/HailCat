@@ -122,7 +122,7 @@ static const char* threatText(ThreatLevel level) {
 
 static void drawJdIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     tft.drawBitmap(10, ICON_BAR_Y, bitmap_icon_go_back, JD_ICON_SIZE, JD_ICON_SIZE, HALEHOUND_MAGENTA);
     tft.drawBitmap(SCALE_X(210), ICON_BAR_Y, bitmap_icon_power, JD_ICON_SIZE, JD_ICON_SIZE, HALEHOUND_MAGENTA);
     tft.drawLine(0, ICON_BAR_BOTTOM, SCREEN_WIDTH, ICON_BAR_BOTTOM, HALEHOUND_HOTPINK);
@@ -130,7 +130,7 @@ static void drawJdIconBar() {
 
 // Update status text inside icon bar (like PacketMonitor)
 static void drawJdIconBarStatus(const char* text) {
-    tft.fillRect(SCALE_X(30), ICON_BAR_Y, SCALE_W(170), 16, HALEHOUND_GUNMETAL);
+    tft.fillRect(SCALE_X(30), ICON_BAR_Y, SCALE_W(170), 16, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA);
     tft.setTextSize(1);
     tft.setCursor(SCALE_X(35), ICON_BAR_Y + 4);
@@ -233,19 +233,19 @@ static void drawSkullMeter(int y, ThreatLevel level) {
 
         uint16_t color;
         if (level == THREAT_CLEAR) {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         } else if (level == THREAT_SUSPICIOUS) {
             // Light up first 4 with wave
             if (i < 4) {
                 color = skullWaveColor(jdSkullFrame, i);
             } else {
-                color = HALEHOUND_GUNMETAL;
+                color = HALEHOUND_PANEL;
             }
         } else if (level == THREAT_JAMMING) {
             // All skulls lit with wave
             color = skullWaveColor(jdSkullFrame, i);
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
 
         tft.drawBitmap(x, y, jdSkulls[i], 16, 16, color);
@@ -505,7 +505,7 @@ void setup() {
     if (initialized) return;
 
     tft.fillScreen(HALEHOUND_BLACK);
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);
     drawStatusBar();
     drawJdIconBar();
 
@@ -908,7 +908,7 @@ void setup() {
     if (initialized) return;
 
     tft.fillScreen(HALEHOUND_BLACK);
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);
     drawStatusBar();
     drawJdIconBar();
     drawGlitchText(SCALE_Y(55), "SENTINEL", fontStatus());
@@ -1360,7 +1360,7 @@ static void drawGwBarGraph() {
             tft.drawBitmap(sx, statusY, jdSkulls[i], 16, 16,
                 skullWaveColor(jdSkullFrame, i));
         } else {
-            tft.drawBitmap(sx, statusY, jdSkulls[i], 16, 16, HALEHOUND_GUNMETAL);
+            tft.drawBitmap(sx, statusY, jdSkulls[i], 16, 16, HALEHOUND_PANEL);
         }
     }
 
@@ -1382,7 +1382,7 @@ void setup() {
     if (initialized) return;
 
     tft.fillScreen(HALEHOUND_BLACK);
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);
     drawStatusBar();
     drawJdIconBar();
     drawGlitchText(SCALE_Y(55), "WATCHDOG", fontStatus());
@@ -1753,7 +1753,7 @@ static void drawMiniTimeline(int y, ThreatLevel* timeline) {
             case THREAT_CLEAR:       color = tealToHotPink(0.0f); break;
             case THREAT_SUSPICIOUS:  color = tealToHotPink(0.5f); break;
             case THREAT_JAMMING:     color = tealToHotPink(1.0f); break;
-            default:                 color = HALEHOUND_GUNMETAL;  break;
+            default:                 color = HALEHOUND_PANEL;  break;
         }
         // Full brightness — no dimming. The border provides visual separation.
         tft.fillRect(startX + i * segW, y, segW, barH, color);
@@ -1764,7 +1764,7 @@ void setup() {
     if (initialized) return;
 
     tft.fillScreen(HALEHOUND_BLACK);
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);
     drawStatusBar();
     drawJdIconBar();
     drawGlitchText(SCALE_Y(55), "SPECTRUM", fontStatus());

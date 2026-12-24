@@ -99,8 +99,22 @@ void cleanup();
 
 namespace ProtoKill {
 
-// Initialize (shows hardware not available)
+enum OperationMode {
+    BLE_MODULE,
+    Bluetooth_MODULE,
+    WiFi_MODULE,
+    VIDEO_TX_MODULE,
+    RC_MODULE,
+    USB_WIRELESS_MODULE,
+    ZIGBEE_MODULE,
+    NRF24_MODULE
+};
+
+// Initialize (starts in WiFi mode by default)
 void prokillSetup();
+
+// Initialize in a chosen mode
+void prokillSetup(OperationMode mode);
 
 // Main loop function
 void prokillLoop();

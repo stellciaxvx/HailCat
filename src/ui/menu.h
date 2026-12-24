@@ -39,20 +39,24 @@ const int NUM_SUBMENU_ITEMS = 10;
 const int bluetooth_NUM_SUBMENU_ITEMS = 8;
 // AirTag Hub Submenu - 2 items (const * const → .rodata/flash, saves DRAM)
 const int airtag_NUM_SUBMENU_ITEMS = 2;
-// NRF24 2.4GHz Submenu - 6 items
-const int nrf_NUM_SUBMENU_ITEMS = 6;
-// SubGHz Submenu - 5 items
-const int subghz_NUM_SUBMENU_ITEMS = 5;
+// NRF24 2.4GHz Submenu - 4 items
+const int nrf_NUM_SUBMENU_ITEMS = 4;
+// SubGHz Submenu - 4 items
+const int subghz_NUM_SUBMENU_ITEMS = 4;
 // RFID Submenu - 5 items
 const int rfid_NUM_SUBMENU_ITEMS = 5;
-// Jam Detect Submenu - 4 items
-const int jamdetect_NUM_SUBMENU_ITEMS = 4;
+// Jamming hub - 2 items (Attack, Detect)
+const int jamming_NUM_SUBMENU_ITEMS = 2;
+// Jamming Attack - 9 items
+const int jamming_attack_NUM_SUBMENU_ITEMS = 9;
+// Jamming Detect - 4 items
+const int jamming_detect_NUM_SUBMENU_ITEMS = 4;
 // SIGINT Submenu - 4 items
 const int sigint_NUM_SUBMENU_ITEMS = 4;
 // Tools Submenu - 5 items
 const int tools_NUM_SUBMENU_ITEMS = 5;
-// Settings Submenu - 11 items
-const int settings_NUM_SUBMENU_ITEMS = 11;
+// Settings Submenu - 12 items
+const int settings_NUM_SUBMENU_ITEMS = 12;
 // Counter Surveillance Submenu - 2 items
 const int counter_NUM_SUBMENU_ITEMS = 2;
 
@@ -76,7 +80,7 @@ static_assert(SUBMENU_ITEMS_PER_PAGE * SUBMENU_Y_SPACING + SUBMENU_Y_START + SUB
 #define MENU_LABEL_2G4         "2.4GHz"
 #define MENU_LABEL_SUBGHZ      "SubGHz"
 #define MENU_LABEL_RFID        "RFID"
-#define MENU_LABEL_JAMDETECT   "Jam Detect"
+#define MENU_LABEL_JAMMING     "Jamming"
 #define MENU_LABEL_SIGINT      "SIGINT"
 #define MENU_LABEL_TOOLS       "Tools"
 #define MENU_LABEL_SETTING     "Settings"
@@ -106,7 +110,7 @@ static_assert(menuLabelLongestLine(MENU_LABEL_WIFI) <= (MENU_BTN_W / TEXT_CHAR_W
               menuLabelLongestLine(MENU_LABEL_2G4) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_SUBGHZ) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_RFID) <= (MENU_BTN_W / TEXT_CHAR_W) &&
-              menuLabelLongestLine(MENU_LABEL_JAMDETECT) <= (MENU_BTN_W / TEXT_CHAR_W) &&
+              menuLabelLongestLine(MENU_LABEL_JAMMING) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_SIGINT) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_TOOLS) <= (MENU_BTN_W / TEXT_CHAR_W) &&
               menuLabelLongestLine(MENU_LABEL_SETTING) <= (MENU_BTN_W / TEXT_CHAR_W) &&
@@ -136,8 +140,12 @@ extern const char * subghz_submenu_items[subghz_NUM_SUBMENU_ITEMS];
 extern const unsigned char * subghz_submenu_icons[subghz_NUM_SUBMENU_ITEMS];
 extern const char * rfid_submenu_items[rfid_NUM_SUBMENU_ITEMS];
 extern const unsigned char * rfid_submenu_icons[rfid_NUM_SUBMENU_ITEMS];
-extern const char * jamdetect_submenu_items[jamdetect_NUM_SUBMENU_ITEMS];
-extern const unsigned char * jamdetect_submenu_icons[jamdetect_NUM_SUBMENU_ITEMS];
+extern const char * jamming_submenu_items[jamming_NUM_SUBMENU_ITEMS];
+extern const unsigned char * jamming_submenu_icons[jamming_NUM_SUBMENU_ITEMS];
+extern const char * jamming_attack_submenu_items[jamming_attack_NUM_SUBMENU_ITEMS];
+extern const unsigned char * jamming_attack_submenu_icons[jamming_attack_NUM_SUBMENU_ITEMS];
+extern const char * jamming_detect_submenu_items[jamming_detect_NUM_SUBMENU_ITEMS];
+extern const unsigned char * jamming_detect_submenu_icons[jamming_detect_NUM_SUBMENU_ITEMS];
 extern const char * sigint_submenu_items[sigint_NUM_SUBMENU_ITEMS];
 extern const unsigned char * sigint_submenu_icons[sigint_NUM_SUBMENU_ITEMS];
 extern const char * tools_submenu_items[tools_NUM_SUBMENU_ITEMS];

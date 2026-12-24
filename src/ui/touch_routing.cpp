@@ -562,26 +562,6 @@ void handleNRFSubmenuTouch() {
                     }
                     MouseJack::cleanup();
                     break;
-                case 4: // WLAN Jammer
-                    WLANJammer::wlanjammerSetup();
-                    while (!feature_exit_requested) {
-                        WLANJammer::wlanjammerLoop();
-                        if (WLANJammer::isExitRequested()) feature_exit_requested = true;
-                        touchButtonsUpdate();
-                        if (isBackButtonTapped()) feature_exit_requested = true;
-                    }
-                    WLANJammer::cleanup();
-                    break;
-                case 5: // Proto Kill
-                    ProtoKill::prokillSetup();
-                    while (!feature_exit_requested) {
-                        ProtoKill::prokillLoop();
-                        if (ProtoKill::isExitRequested()) feature_exit_requested = true;
-                        touchButtonsUpdate();
-                        if (isBackButtonTapped()) feature_exit_requested = true;
-                    }
-                    ProtoKill::cleanup();
-                    break;
             }
 
             returnToSubmenu();
@@ -640,18 +620,7 @@ void handleSubGHzSubmenuTouch() {
                     }
                     SubBrute::cleanup();
                     break;
-                case 2: // SubGHz Jammer
-                    SubJammer::setup();
-                    while (!feature_exit_requested) {
-                        SubJammer::loop();
-                        if (SubJammer::isExitRequested()) feature_exit_requested = true;
-                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;  // BOOT button direct
-                        touchButtonsUpdate();
-                        if (isBackButtonTapped()) feature_exit_requested = true;
-                    }
-                    SubJammer::cleanup();
-                    break;
-                case 3: // Spectrum Analyzer
+                case 2: // Spectrum Analyzer
                     SubAnalyzer::setup();
                     while (!feature_exit_requested) {
                         SubAnalyzer::loop();
@@ -662,7 +631,7 @@ void handleSubGHzSubmenuTouch() {
                     }
                     SubAnalyzer::cleanup();
                     break;
-                case 4: // Saved Profile
+                case 3: // Saved Profile
                     SavedProfile::saveSetup();
                     while (!feature_exit_requested) {
                         SavedProfile::saveLoop();
@@ -795,10 +764,35 @@ void handleRFIDSubmenuTouch() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// JAM DETECT SUBMENU HANDLER
+// JAMMING SUBMENU HANDLERS (hub → Attack / Detect)
 // ═══════════════════════════════════════════════════════════════════════════
 
-void handleJamDetectSubmenuTouch() {
+static void jammingRestoreHub() {
+    active_submenu_items = jamming_submenu_items;
+    active_submenu_size = jamming_NUM_SUBMENU_ITEMS;
+    active_submenu_icons = jamming_submenu_icons;
+    current_submenu_index = 0;
+    submenu_page = 0;
+    submenu_initialized = false;
+    displaySubmenu();
+}
+
+static void showJammingDisabled() {
+    tft.fillScreen(TFT_BLACK);
+    drawStatusBar();
+    drawInoIconBar();
+    drawGlitchTitle(80, "JAMMING");
+    drawCenteredText(140, "Jamming Disabled,", HALEHOUND_HOTPINK, 1);
+    drawCenteredText(160, "You can change this in settings", HALEHOUND_MAGENTA, 1);
+
+    while (true) {
+        touchButtonsUpdate();
+        if (isInoBackTapped() || buttonPressed(BTN_BACK) || buttonPressed(BTN_BOOT)) break;
+        delay(50);
+    }
+}
+
+void handleJammingSubmenuTouch() {
     touchButtonsUpdate();
 
     if (isBackButtonTapped()) {
@@ -808,11 +802,149 @@ void handleJamDetectSubmenuTouch() {
 
     if (submenuBackRowTap()) { returnToMainMenu(); return; }
 
-    // Touch on submenu items (page-local rows, global indices)
     for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
         int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
 
         if (isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) {
+            current_submenu_index = i;
+            last_interaction_time = millis();
+            displaySubmenu();
+            delay(200);
+            waitForTouchRelease();
+
+            if (current_submenu_index == 0) handleJammingAttackTouch();
+            else if (current_submenu_index == 1) handleJammingDetectTouch();
+            break;
+        }
+    }
+}
+
+void handleJammingAttackTouch() {
+    active_submenu_items = jamming_attack_submenu_items;
+    active_submenu_size = jamming_attack_NUM_SUBMENU_ITEMS;
+    active_submenu_icons = jamming_attack_submenu_icons;
+    current_submenu_index = 0;
+    submenu_page = 0;
+    submenu_initialized = false;
+    displaySubmenu();
+    delay(200);
+
+    while (true) {
+        touchButtonsUpdate();
+
+        if (isBackButtonTapped() || submenuBackRowTap()) break;
+
+        for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+            int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
+
+            if (!isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) continue;
+
+            current_submenu_index = i;
+            last_interaction_time = millis();
+            displaySubmenu();
+            delay(200);
+            waitForTouchRelease();
+
+            if (!jamming_enabled) {
+                showJammingDisabled();
+                current_submenu_index = 0;
+                submenu_page = 0;
+                submenu_initialized = false;
+                displaySubmenu();
+                break;
+            }
+
+            feature_active = true;
+            feature_exit_requested = false;
+
+            switch (current_submenu_index) {
+                case 0: // WLAN Jammer
+                    WLANJammer::wlanjammerSetup();
+                    while (!feature_exit_requested) {
+                        WLANJammer::wlanjammerLoop();
+                        if (WLANJammer::isExitRequested()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (isBackButtonTapped()) feature_exit_requested = true;
+                    }
+                    WLANJammer::cleanup();
+                    break;
+                case 1: // SubGHz Jammer
+                    SubJammer::setup();
+                    while (!feature_exit_requested) {
+                        SubJammer::loop();
+                        if (SubJammer::isExitRequested()) feature_exit_requested = true;
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (isBackButtonTapped()) feature_exit_requested = true;
+                    }
+                    SubJammer::cleanup();
+                    break;
+                case 2: // Wifi Jammer
+                case 3: // Bluetooth Jammer
+                case 4: // Video TX Jammer
+                case 5: // RC Jammer
+                case 6: // USB Jammer
+                case 7: // Zigbee Jammer
+                case 8: // NRF24
+                {
+                    static const ProtoKill::OperationMode pkModes[7] = {
+                        ProtoKill::WiFi_MODULE,
+                        ProtoKill::Bluetooth_MODULE,
+                        ProtoKill::VIDEO_TX_MODULE,
+                        ProtoKill::RC_MODULE,
+                        ProtoKill::USB_WIRELESS_MODULE,
+                        ProtoKill::ZIGBEE_MODULE,
+                        ProtoKill::NRF24_MODULE
+                    };
+                    ProtoKill::prokillSetup(pkModes[current_submenu_index - 2]);
+                    while (!feature_exit_requested) {
+                        ProtoKill::prokillLoop();
+                        if (ProtoKill::isExitRequested()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (isBackButtonTapped()) feature_exit_requested = true;
+                    }
+                    ProtoKill::cleanup();
+                    break;
+                }
+            }
+
+            feature_active = false;
+            feature_exit_requested = false;
+            active_submenu_items = jamming_attack_submenu_items;
+            active_submenu_size = jamming_attack_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = jamming_attack_submenu_icons;
+            current_submenu_index = 0;
+            submenu_page = 0;
+            submenu_initialized = false;
+            displaySubmenu();
+            delay(200);
+            break;
+        }
+    }
+
+    jammingRestoreHub();
+}
+
+void handleJammingDetectTouch() {
+    active_submenu_items = jamming_detect_submenu_items;
+    active_submenu_size = jamming_detect_NUM_SUBMENU_ITEMS;
+    active_submenu_icons = jamming_detect_submenu_icons;
+    current_submenu_index = 0;
+    submenu_page = 0;
+    submenu_initialized = false;
+    displaySubmenu();
+    delay(200);
+
+    while (true) {
+        touchButtonsUpdate();
+
+        if (isBackButtonTapped() || submenuBackRowTap()) break;
+
+        for (int i = submenuPageFirst(); i < submenuPageLast(); i++) {
+            int yPos = SUBMENU_Y_START + (i - submenuPageFirst()) * SUBMENU_Y_SPACING;
+
+            if (!isTouchInArea(10, yPos, SUBMENU_TOUCH_W, SUBMENU_TOUCH_H)) continue;
+
             current_submenu_index = i;
             last_interaction_time = millis();
             displaySubmenu();
@@ -869,10 +1001,21 @@ void handleJamDetectSubmenuTouch() {
                     break;
             }
 
-            returnToSubmenu();
+            feature_active = false;
+            feature_exit_requested = false;
+            active_submenu_items = jamming_detect_submenu_items;
+            active_submenu_size = jamming_detect_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = jamming_detect_submenu_icons;
+            current_submenu_index = 0;
+            submenu_page = 0;
+            submenu_initialized = false;
+            displaySubmenu();
+            delay(200);
             break;
         }
     }
+
+    jammingRestoreHub();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1064,6 +1207,9 @@ void handleSettingsSubmenuTouch() {
                     break;
                 case 10: // Battery Divider
                     batteryDividerLoop();
+                    break;
+                case 11: // Enable Jamming
+                    jammingEnableLoop();
                     break;
             }
 

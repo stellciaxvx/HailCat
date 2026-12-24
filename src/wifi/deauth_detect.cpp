@@ -143,7 +143,7 @@ static void addProbeToLog(const char* mac, const char* ssid, bool newDevice) {
     probeEntries[probeLogIndex].mac[17] = '\0';
     strncpy(probeEntries[probeLogIndex].ssid, ssid, 32);
     probeEntries[probeLogIndex].ssid[32] = '\0';
-    probeEntries[probeLogIndex].color = newDevice ? 0xF81F : 0x07FF;
+    probeEntries[probeLogIndex].color = newDevice ? HALEHOUND_HOTPINK : HALEHOUND_CYAN_BRIGHT;
     probeEntries[probeLogIndex].isNew = newDevice;
     probeLogIndex++;
 }
@@ -232,16 +232,16 @@ static void showEvilTwinPopup(int index) {
 
     // YES button (left)
     tft.fillRoundRect(popupX + 15, btnY, btnW, btnH, 5, HALEHOUND_DARK);
-    tft.drawRoundRect(popupX + 15, btnY, btnW, btnH, 5, 0x07E0);  // Green
-    tft.setTextColor(0x07E0);
+    tft.drawRoundRect(popupX + 15, btnY, btnW, btnH, 5, HALEHOUND_GREEN_OK);  // Green
+    tft.setTextColor(HALEHOUND_GREEN_OK);
     tft.setTextSize(2);
     tft.setCursor(popupX + 30, btnY + 8);
     tft.print("YES");
 
     // NO button (right)
     tft.fillRoundRect(popupX + popupW - 85, btnY, btnW, btnH, 5, HALEHOUND_DARK);
-    tft.drawRoundRect(popupX + popupW - 85, btnY, btnW, btnH, 5, 0xF800);  // Red
-    tft.setTextColor(0xF800);
+    tft.drawRoundRect(popupX + popupW - 85, btnY, btnW, btnH, 5, HALEHOUND_RED);  // Red
+    tft.setTextColor(HALEHOUND_RED);
     tft.setCursor(popupX + popupW - 65, btnY + 8);
     tft.print("NO");
 
@@ -354,17 +354,17 @@ static void drawProbeUI() {
     tft.fillRect(0, 0, SCREEN_WIDTH, 16, HALEHOUND_DARK);
 
     // Back icon - cyan
-    tft.drawBitmap(10, iconY, bitmap_icon_go_back, PR_ICON_SIZE, PR_ICON_SIZE, 0x07FF);
+    tft.drawBitmap(10, iconY, bitmap_icon_go_back, PR_ICON_SIZE, PR_ICON_SIZE, HALEHOUND_CYAN_BRIGHT);
 
     // Status text - shows "PROBE" when sniffing, "PAUSED" when not
     tft.setTextSize(1);
     tft.setCursor(35, iconY + 4);
     if (sniffing) {
-        tft.setTextColor(0x07FF, HALEHOUND_DARK);  // Cyan when active
+        tft.setTextColor(HALEHOUND_CYAN_BRIGHT, HALEHOUND_DARK);  // Cyan when active
         tft.print("PRB");
         tft.print(currentChannel);
     } else {
-        tft.setTextColor(0xF81F, HALEHOUND_DARK);  // Pink when paused
+        tft.setTextColor(HALEHOUND_HOTPINK, HALEHOUND_DARK);  // Pink when paused
         tft.print("PAUSE");
     }
 
@@ -372,36 +372,36 @@ static void drawProbeUI() {
     tft.setCursor(SCALE_X(90), iconY + 4);
     switch (currentFilter) {
         case FILTER_ALL:
-            tft.setTextColor(0x07FF, HALEHOUND_DARK);
+            tft.setTextColor(HALEHOUND_CYAN_BRIGHT, HALEHOUND_DARK);
             tft.print("ALL");
             break;
         case FILTER_SSID:
-            tft.setTextColor(0xFFE0, HALEHOUND_DARK);  // Yellow
+            tft.setTextColor(HALEHOUND_YELLOW, HALEHOUND_DARK);  // Yellow
             tft.print("SSID");
             break;
         case FILTER_NEW:
-            tft.setTextColor(0xF81F, HALEHOUND_DARK);  // Pink
+            tft.setTextColor(HALEHOUND_HOTPINK, HALEHOUND_DARK);  // Pink
             tft.print("NEW");
             break;
     }
 
     // STAR icon for saved targets count
     tft.setCursor(SCALE_X(130), iconY + 4);
-    tft.setTextColor(0xFFE0, HALEHOUND_DARK);  // Yellow
+    tft.setTextColor(HALEHOUND_YELLOW, HALEHOUND_DARK);  // Yellow
     tft.print("*");
     tft.print(getSavedTargetCount());
 
     // CLR button
     tft.setCursor(SCALE_X(160), iconY + 4);
-    tft.setTextColor(0x07FF, HALEHOUND_DARK);
+    tft.setTextColor(HALEHOUND_CYAN_BRIGHT, HALEHOUND_DARK);
     tft.print("CLR");
 
     // Power icon - pink=stopped, cyan=running
-    uint16_t powerColor = sniffing ? 0x07FF : 0xF81F;
+    uint16_t powerColor = sniffing ? HALEHOUND_CYAN_BRIGHT : HALEHOUND_HOTPINK;
     tft.drawBitmap(SCALE_X(210), iconY, bitmap_icon_power, PR_ICON_SIZE, PR_ICON_SIZE, powerColor);
 
     // Separator line - hot pink
-    tft.drawLine(0, 16, SCREEN_WIDTH, 16, 0xF81F);
+    tft.drawLine(0, 16, SCREEN_WIDTH, 16, HALEHOUND_HOTPINK);
 }
 
 // Glitch title — below icon bar (separator at y=16)
@@ -644,7 +644,7 @@ void loop() {
                     // Long press - save target
                     saveTarget(probeEntries[actualIndex].mac, probeEntries[actualIndex].ssid);
                     // Flash confirmation
-                    tft.fillRect(0, SCREEN_HEIGHT - 20, SCREEN_WIDTH, 20, 0x07E0);
+                    tft.fillRect(0, SCREEN_HEIGHT - 20, SCREEN_WIDTH, 20, HALEHOUND_GREEN_OK);
                     tft.setTextColor(HALEHOUND_BLACK);
                     tft.setCursor(10, SCREEN_HEIGHT - 15);
                     tft.print("TARGET SAVED!");

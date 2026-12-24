@@ -353,7 +353,7 @@ void colorModeScreen() {
     for (int i = 0; i < 6; i++) {
         int sx = swatchStartX + i * (swatchW + 7);
         tft.fillRect(sx, swatchY, swatchW, swatchH, swatches[i]);
-        tft.drawRect(sx, swatchY, swatchW, swatchH, HALEHOUND_GUNMETAL);
+        tft.drawRect(sx, swatchY, swatchW, swatchH, HALEHOUND_PANEL);
     }
 
     // Description
@@ -580,6 +580,72 @@ void batteryDividerLoop() {
             batteryDividerX10 = battery_divider_presets[(idx + 1) % BATTERY_DIVIDER_PRESET_COUNT];
             saveSettings();
             displayBatteryDivider();
+            delay(300);
+        }
+
+        delay(50);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ENABLE JAMMING (master switch for the Jamming Attack submenu)
+// ═══════════════════════════════════════════════════════════════════════════
+
+void displayJammingEnable() {
+    tft.fillScreen(TFT_BLACK);
+    drawStatusBar();
+    drawInoIconBar();
+
+    drawGlitchTitle(60, "JAMMING");
+
+    // Current state
+    tft.drawRoundRect(20, 95, 200, 50, 6, HALEHOUND_MAGENTA);
+    tft.setTextSize(2);
+    tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
+    if (jamming_enabled) {
+        tft.setCursor(108, 108);
+        tft.print("ON");
+    } else {
+        tft.setCursor(90, 108);
+        tft.print("OFF *");
+    }
+
+    // Description
+    tft.setTextSize(1);
+    tft.setTextColor(HALEHOUND_GUNMETAL);
+    tft.setCursor(20, 160);
+    tft.print("Allows Jamming Attack modules.");
+    tft.setCursor(20, 172);
+    tft.print("Detect modules stay available.");
+    tft.setCursor(20, 192);
+    tft.print("* = default");
+
+    // Toggle button
+    tft.fillRect(50, 225, 140, 45, HALEHOUND_DARK);
+    tft.drawRect(50, 225, 140, 45, HALEHOUND_MAGENTA);
+    tft.setTextSize(2);
+    tft.setTextColor(HALEHOUND_MAGENTA);
+    tft.setCursor(65, 238);
+    tft.print("TOGGLE");
+}
+
+void jammingEnableLoop() {
+    displayJammingEnable();
+
+    while (!feature_exit_requested) {
+        touchButtonsUpdate();
+
+        if (isInoBackTapped() || buttonPressed(BTN_BACK) || buttonPressed(BTN_BOOT)) {
+            feature_exit_requested = true;
+            saveSettings();
+            break;
+        }
+
+        // Toggle button
+        if (isTouchInArea(50, 225, 140, 45)) {
+            jamming_enabled = !jamming_enabled;
+            saveSettings();
+            displayJammingEnable();
             delay(300);
         }
 

@@ -244,7 +244,7 @@ static int snSkullFrame = 0;
 
 static void drawSnIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < SN_ICON_NUM; i++) {
         tft.drawBitmap(snIconX[i], ICON_BAR_Y, snIcons[i], 16, 16, HALEHOUND_MAGENTA);
     }
@@ -319,7 +319,7 @@ static void drawSnSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
         tft.drawBitmap(x, SN_SKULL_Y, snSkulls[i], 16, 16, color);
     }
@@ -434,7 +434,7 @@ static void drawDetailView() {
     int frameY = y;
     int frameH = SCALE_H(52);
     tft.drawRoundRect(10, frameY, CONTENT_INNER_W, frameH, 6, HALEHOUND_VIOLET);
-    tft.drawRoundRect(11, frameY + 1, CONTENT_INNER_W - 2, frameH - 2, 5, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(11, frameY + 1, CONTENT_INNER_W - 2, frameH - 2, 5, HALEHOUND_PANEL);
 
     y = frameY + 8;
     tft.setTextColor(HALEHOUND_HOTPINK, TFT_BLACK);
@@ -498,7 +498,7 @@ static void drawDetailView() {
     // BACK button
     y += btnH + 6;
     tft.fillRoundRect(btnX, y, btnW, btnH, 5, HALEHOUND_DARK);
-    tft.drawRoundRect(btnX, y, btnW, btnH, 5, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(btnX, y, btnW, btnH, 5, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_GUNMETAL, HALEHOUND_DARK);
     int backW = 4 * 6;
     tft.setCursor(btnX + (btnW - backW) / 2, y + (btnH - 8) / 2);

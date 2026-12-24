@@ -284,7 +284,7 @@ static bool bjIsAdvChannel(int ch) {
 
 static void drawIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < BJ_ICON_NUM; i++) {
         uint16_t color = HALEHOUND_MAGENTA;
         if (i == 1 && jamming) color = HALEHOUND_HOTPINK;   // Toggle icon hot when jamming
@@ -346,7 +346,7 @@ static void drawBjMainUI() {
 
     // Rounded frame for main content (Proto Kill style)
     tft.drawRoundRect(10, 60, CONTENT_INNER_W, 70, 8, HALEHOUND_VIOLET);
-    tft.drawRoundRect(11, 61, CONTENT_INNER_W - 2, 68, 7, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(11, 61, CONTENT_INNER_W - 2, 68, 7, HALEHOUND_PANEL);
 
     // Mode Name - StellaMystica 18pt with glitch effect
     tft.fillRect(15, 65, SCREEN_WIDTH - 30, 30, TFT_BLACK);
@@ -506,8 +506,8 @@ static void drawJammerDisplay() {
                 int x = BJ_GRAPH_X + (i * BJ_GRAPH_WIDTH / BJ_NUM_BARS);
                 int barH = 8 + (i % 5) * 2;  // Slight variation
                 int barY = BJ_GRAPH_Y + BJ_GRAPH_HEIGHT - barH - 10;
-                tft.drawFastVLine(x, barY, barH, HALEHOUND_GUNMETAL);
-                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_GUNMETAL);
+                tft.drawFastVLine(x, barY, barH, HALEHOUND_PANEL);
+                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_PANEL);
             }
 
             // Standby text

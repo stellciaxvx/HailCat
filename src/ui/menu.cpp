@@ -19,7 +19,7 @@ const char *menu_items[NUM_MENU_ITEMS] = {
     MENU_LABEL_SUBGHZ,
     MENU_LABEL_SETTING,
     MENU_LABEL_RFID,
-    MENU_LABEL_JAMDETECT,
+    MENU_LABEL_JAMMING,
     MENU_LABEL_SIGINT,
     MENU_LABEL_COUNTER,
     MENU_LABEL_TOOLS
@@ -100,24 +100,19 @@ const char *nrf_submenu_items[nrf_NUM_SUBMENU_ITEMS] = {
     "Scanner",
     "Spectrum Analyzer",
     "NRF Sniffer",
-    "MouseJack",
-    "WLAN Jammer",
-    "Proto Kill"
+    "MouseJack"
 };
 
 const unsigned char *nrf_submenu_icons[nrf_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_scanner,
     bitmap_icon_analyzer,
     bitmap_icon_eye,            // NRF Sniffer - eye icon
-    bitmap_icon_nuke,           // MouseJack - nuke icon
-    bitmap_icon_wifi_jammer,
-    bitmap_icon_skull_jammer    // Proto Kill - skull jammer icon
+    bitmap_icon_nuke            // MouseJack - nuke icon
 };
 
 const char *subghz_submenu_items[subghz_NUM_SUBMENU_ITEMS] = {
     "Replay Attack",
     "Brute Force",
-    "SubGHz Jammer",
     "Spectrum Analyzer",
     "Saved Profile"
 };
@@ -125,7 +120,6 @@ const char *subghz_submenu_items[subghz_NUM_SUBMENU_ITEMS] = {
 const unsigned char *subghz_submenu_icons[subghz_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_antenna,
     bitmap_icon_skull_subghz,
-    bitmap_icon_no_signal,
     bitmap_icon_analyzer,
     bitmap_icon_list
 };
@@ -146,14 +140,48 @@ const unsigned char *rfid_submenu_icons[rfid_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_rfid
 };
 
-const char *jamdetect_submenu_items[jamdetect_NUM_SUBMENU_ITEMS] = {
+const char *jamming_submenu_items[jamming_NUM_SUBMENU_ITEMS] = {
+    "Attack",
+    "Detect"
+};
+
+const unsigned char *jamming_submenu_icons[jamming_NUM_SUBMENU_ITEMS] = {
+    bitmap_icon_skull_jammer,    // Attack
+    bitmap_icon_analyzer         // Detect
+};
+
+const char *jamming_attack_submenu_items[jamming_attack_NUM_SUBMENU_ITEMS] = {
+    "WLAN Jammer",
+    "SubGHz Jammer",
+    "Wifi Jammer",
+    "Bluetooth Jammer",
+    "Video TX Jammer",
+    "RC Jammer",
+    "USB Jammer",
+    "Zigbee Jammer",
+    "NRF24"
+};
+
+const unsigned char *jamming_attack_submenu_icons[jamming_attack_NUM_SUBMENU_ITEMS] = {
+    bitmap_icon_wifi_jammer,
+    bitmap_icon_no_signal,
+    bitmap_icon_skull_wifi,
+    bitmap_icon_skull_bluetooth,
+    bitmap_icon_skull_ir,
+    bitmap_icon_signal,
+    bitmap_icon_skull_jammer,
+    bitmap_icon_jammer,
+    bitmap_icon_antenna
+};
+
+const char *jamming_detect_submenu_items[jamming_detect_NUM_SUBMENU_ITEMS] = {
     "WiFi Guardian",
     "SubGHz Sentinel",
     "2.4GHz Watchdog",
     "Full Spectrum"
 };
 
-const unsigned char *jamdetect_submenu_icons[jamdetect_NUM_SUBMENU_ITEMS] = {
+const unsigned char *jamming_detect_submenu_icons[jamming_detect_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_skull_wifi,      // WiFi Guardian
     bitmap_icon_skull_subghz,    // SubGHz Sentinel
     bitmap_icon_skull_jammer,    // 2.4GHz Watchdog
@@ -201,7 +229,8 @@ const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
     "Set PIN",
     "CC1101 Module",
     "About",
-    "Battery Divider"
+    "Battery Divider",
+    "Enable Jamming"
 };
 
 const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
@@ -215,7 +244,8 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_eye2,
     bitmap_icon_antenna,
     bitmap_icon_skull_about,    // About - same icon the main menu used
-    bitmap_icon_led
+    bitmap_icon_led,
+    bitmap_icon_jammer          // Enable Jamming
 };
 
 const char *counter_submenu_items[counter_NUM_SUBMENU_ITEMS] = {
@@ -287,10 +317,10 @@ void updateActiveSubmenu() {
             active_submenu_size = rfid_NUM_SUBMENU_ITEMS;
             active_submenu_icons = rfid_submenu_icons;
             break;
-        case 6: // Jam Detect
-            active_submenu_items = jamdetect_submenu_items;
-            active_submenu_size = jamdetect_NUM_SUBMENU_ITEMS;
-            active_submenu_icons = jamdetect_submenu_icons;
+        case 6: // Jamming
+            active_submenu_items = jamming_submenu_items;
+            active_submenu_size = jamming_NUM_SUBMENU_ITEMS;
+            active_submenu_icons = jamming_submenu_icons;
             break;
         case 7: // SIGINT
             active_submenu_items = sigint_submenu_items;
@@ -466,7 +496,7 @@ void displayMenu() {
         tft.fillScreen(TFT_BLACK);
 
         // Flaming skulls watermark - pushed down behind menu
-        tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x2945);  // Dark cyan watermark
+        tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK);  // Dark cyan watermark
 
         // Draw menu buttons — left column (0-4): 5 items, right column (5-9): 5 items
         for (int i = 0; i < NUM_MENU_ITEMS; i++) {

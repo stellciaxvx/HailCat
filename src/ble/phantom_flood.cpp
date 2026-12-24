@@ -80,7 +80,7 @@ static uint16_t pfGradientColor(float ratio) {
 
 static void pfDrawIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     // Back icon
     tft.drawBitmap(10, ICON_BAR_Y, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
     // Toggle icon
@@ -114,7 +114,7 @@ static void pfDrawHeader() {
 
     // FindMy protocol label in double-border frame
     tft.drawRoundRect(5, SCALE_Y(74), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
     tft.setCursor(10, SCALE_Y(78));
     tft.print(" FindMy OF Flood");
@@ -176,7 +176,7 @@ static void pfDrawStaticInfo() {
     }
 
     // EQ bar frame (static)
-    tft.drawRect(11, PF_BAR_Y - 1, PF_BAR_TOTAL_W + 2, 20, HALEHOUND_GUNMETAL);
+    tft.drawRect(11, PF_BAR_Y - 1, PF_BAR_TOTAL_W + 2, 20, HALEHOUND_PANEL);
 
     pfStaticDrawn = true;
     pfLastFloodState = flooding;
@@ -236,7 +236,7 @@ static void pfDrawActivity() {
         for (int i = 0; i < PF_NUM_BARS; i++) {
             int x = 12 + (i * barW);
             int barH = 3 + (i % 3);
-            tft.fillRect(x + 1, PF_BAR_Y + 18 - barH, barW - 2, barH, HALEHOUND_GUNMETAL);
+            tft.fillRect(x + 1, PF_BAR_Y + 18 - barH, barW - 2, barH, HALEHOUND_PANEL);
         }
     }
 }
@@ -282,7 +282,7 @@ static void pfDrawSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
 
         const unsigned char* icon = (const unsigned char*)pgm_read_ptr(&pfSkulls[i]);

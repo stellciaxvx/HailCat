@@ -945,7 +945,7 @@ void runTouchCalibration() {
 #else
     // 4-corner calibration — captures raw values, computes mapping, saves to EEPROM
     tft.fillScreen(TFT_BLACK);
-    tft.setTextColor(0xF81F);  // HALEHOUND_PINK
+    tft.setTextColor(HALEHOUND_HOTPINK);  // HALEHOUND_PINK
     tft.setTextSize(2);
     tft.setCursor(15, 80);
     tft.println("TOUCH CALIBRATION");
@@ -963,7 +963,7 @@ void runTouchCalibration() {
 
     // On-screen SKIP button — use defaults (no BOOT button needed)
     int skipX = 70, skipY = 230, skipW = 100, skipH = 40;
-    tft.fillRoundRect(skipX, skipY, skipW, skipH, 6, 0xF81F);
+    tft.fillRoundRect(skipX, skipY, skipW, skipH, 6, HALEHOUND_HOTPINK);
     tft.setTextColor(TFT_BLACK);
     tft.setTextSize(2);
     tft.setCursor(skipX + 18, skipY + 12);
@@ -1026,9 +1026,9 @@ void runTouchCalibration() {
         tft.fillScreen(TFT_BLACK);
 
         // Draw crosshair at target position
-        tft.drawLine(crossX[i] - 15, crossY[i], crossX[i] + 15, crossY[i], 0xF81F);
-        tft.drawLine(crossX[i], crossY[i] - 15, crossX[i], crossY[i] + 15, 0xF81F);
-        tft.drawCircle(crossX[i], crossY[i], 10, 0xF81F);
+        tft.drawLine(crossX[i] - 15, crossY[i], crossX[i] + 15, crossY[i], HALEHOUND_HOTPINK);
+        tft.drawLine(crossX[i], crossY[i] - 15, crossX[i], crossY[i] + 15, HALEHOUND_HOTPINK);
+        tft.drawCircle(crossX[i], crossY[i], 10, HALEHOUND_HOTPINK);
 
         // Label
         tft.setTextColor(TFT_WHITE);
@@ -1206,7 +1206,7 @@ void runTouchCalibration() {
             if (p.z > 100) {
                 int sx = touchMapX(p);
                 int sy = touchMapY(p);
-                tft.fillCircle(sx, sy, 4, 0xF81F);
+                tft.fillCircle(sx, sy, 4, HALEHOUND_HOTPINK);
 
                 tft.fillRect(20, 180, SCREEN_WIDTH - 40, 20, TFT_BLACK);
                 tft.setTextColor(TFT_CYAN);

@@ -66,14 +66,14 @@ static unsigned long lastRainUpdate = 0;
 
 // Color palette for trail fade - BLOOD RAIN (pure red gradient)
 static const uint16_t trailColors[] = {
-    0xF800,           // 0: Bright red (head)
+    HALEHOUND_RED,           // 0: Bright red (head)
     0xE000,           // 1:
     0xC800,           // 2:
     0xB000,           // 3:
     0x9800,           // 4:
     0x8000,           // 5:
     0x6800,           // 6:
-    0x5000,           // 7:
+    HALEHOUND_RED_DARK,           // 7:
     0x3800,           // 8:
     0x2000,           // 9:
     0x1000,           // 10:
@@ -669,7 +669,7 @@ void nukeMode() {
     // Mushroom cloud watermark — dark red, 200x200 fills the screen
     int nukeX = (SCREEN_WIDTH - NUKE_CLOUD_XL_WIDTH) / 2;
     int nukeY = (SCREEN_HEIGHT - NUKE_CLOUD_XL_HEIGHT) / 2 - 10;
-    tft.drawBitmap(nukeX, nukeY, bitmap_nuke_cloud_xl, NUKE_CLOUD_XL_WIDTH, NUKE_CLOUD_XL_HEIGHT, 0x5000);
+    tft.drawBitmap(nukeX, nukeY, bitmap_nuke_cloud_xl, NUKE_CLOUD_XL_WIDTH, NUKE_CLOUD_XL_HEIGHT, HALEHOUND_RED_DARK);
 
     // NUKE MODE title with flashing effect
     tft.setTextSize(2);
@@ -723,7 +723,7 @@ void nukeMode() {
 
         // Redraw mushroom cloud every 500ms
         if (millis() - lastCloudRedraw > 500) {
-            tft.drawBitmap(nukeX, nukeY, bitmap_nuke_cloud_xl, NUKE_CLOUD_XL_WIDTH, NUKE_CLOUD_XL_HEIGHT, 0x5000);
+            tft.drawBitmap(nukeX, nukeY, bitmap_nuke_cloud_xl, NUKE_CLOUD_XL_WIDTH, NUKE_CLOUD_XL_HEIGHT, HALEHOUND_RED_DARK);
             lastCloudRedraw = millis();
         }
 
@@ -731,7 +731,7 @@ void nukeMode() {
         if (millis() - lastFlash > 200) {
             flashState = !flashState;
             tft.setTextSize(2);
-            tft.setTextColor(flashState ? HALEHOUND_HOTPINK : 0x041F);
+            tft.setTextColor(flashState ? HALEHOUND_HOTPINK : HALEHOUND_MAGENTA);
             tft.setCursor(SCALE_X(30), SCALE_Y(25));
             tft.print("!! NUKE MODE !!");
 

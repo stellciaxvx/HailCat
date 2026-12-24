@@ -180,7 +180,7 @@ static void drawWDScreen() {
 
     // Main stats frame
     tft.drawRoundRect(WD_FRAME_X, WD_FRAME_Y, WD_FRAME_W, WD_FRAME_H, 6, HALEHOUND_VIOLET);
-    tft.drawRoundRect(WD_FRAME_X + 1, WD_FRAME_Y + 1, WD_FRAME_W - 2, WD_FRAME_H - 2, 5, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(WD_FRAME_X + 1, WD_FRAME_Y + 1, WD_FRAME_W - 2, WD_FRAME_H - 2, 5, HALEHOUND_PANEL);
 
     // Row 1: NETWORKS / OPEN
     tft.setTextSize(1);
@@ -306,7 +306,7 @@ static void updateWDValues() {
     tft.setCursor(WD_COL_L_VAL3, WD_STATS_Y + SCALE_H(20));
     if (wdLastScanErr != ESP_OK) {
         // Show error in red — clear after one successful scan so it doesn't stick
-        tft.setTextColor(0xF800);
+        tft.setTextColor(HALEHOUND_RED);
         tft.print("ERR");
     } else {
         tft.setTextColor(stats.active ? HALEHOUND_MAGENTA : HALEHOUND_GUNMETAL);
@@ -325,7 +325,7 @@ static void updateWDValues() {
         } else {
             tft.setTextColor(HALEHOUND_GUNMETAL);
             tft.print(isBle ? "BLE" : "WIFI");
-            tft.fillCircle(SCALE_X(205), WD_STATS_Y + SCALE_H(24), 3, HALEHOUND_GUNMETAL);
+            tft.fillCircle(SCALE_X(205), WD_STATS_Y + SCALE_H(24), 3, HALEHOUND_PANEL);
         }
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL);

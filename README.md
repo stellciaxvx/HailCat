@@ -106,14 +106,11 @@ HailCat v0.1.0
 │   ├── Scanner ................ Channel activity scanner
 │   ├── Spectrum Analyzer ...... Visual RF spectrum display
 │   ├── NRF Sniffer ............ Promiscuous 2.4GHz packet capture
-│   ├── MouseJack .............. Wireless keyboard injection
-│   ├── WLAN Jammer ............ 2.4GHz broadband disruption
-│   └── Proto Kill ............. Multi-protocol attack suite
+│   └── MouseJack .............. Wireless keyboard injection
 │
 ├── SubGHz (CC1101) ──────────────────────────────────────
 │   ├── Replay Attack .......... Record and replay RF signals
 │   ├── Brute Force ............ Automated code generation
-│   ├── SubGHz Jammer .......... Wideband SubGHz disruption
 │   ├── Spectrum Analyzer ...... SubGHz RF spectrum display
 │   └── Saved Profile .......... Load saved signal profiles
 │
@@ -128,7 +125,8 @@ HailCat v0.1.0
 │   ├── Set PIN ................ 4-digit lock PIN (optional)
 │   ├── CC1101 Module .......... Standard / E07 PA module toggle
 │   ├── About .................. Full-screen about page with armed module list
-│   └── Battery Divider ........ ADC ratio for the battery sense (presets)
+│   ├── Battery Divider ........ ADC ratio for the battery sense (presets)
+│   └── Enable Jamming ......... Allow Jamming Attack modules (default off)
 │
 ├── RFID (PN532) ──────────────────────────────────────────
 │   ├── NFC Scanner ............ Detect & identify cards in range
@@ -137,10 +135,22 @@ HailCat v0.1.0
 │   ├── Brute Force ............ MIFARE key bruteforce (A/B)
 │   └── Card Emulator .......... Emulate captured card UID
 │
-├── Jam Detect ────────────────────────────────────────────
-│   ├── WiFi Guardian .......... Detect 802.11 deauth floods
-│   ├── BLE Watchdog ........... Detect BLE advertisement floods
-│   └── SubGHz Sentinel ........ Detect SubGHz carrier jamming
+├── Jamming ───────────────────────────────────────────────
+│   ├── Attack ────────────────────────────────────────────
+│   │   ├── WLAN Jammer ........ 2.4GHz broadband disruption
+│   │   ├── SubGHz Jammer ...... Wideband SubGHz disruption
+│   │   ├── Wifi Jammer ........ Proto Kill — WiFi mode
+│   │   ├── Bluetooth Jammer ... Proto Kill — Bluetooth mode
+│   │   ├── Video TX Jammer .... Proto Kill — video transmitter mode
+│   │   ├── RC Jammer .......... Proto Kill — RC mode
+│   │   ├── USB Jammer ......... Proto Kill — USB wireless mode
+│   │   ├── Zigbee Jammer ...... Proto Kill — Zigbee mode
+│   │   └── NRF24 .............. Proto Kill — NRF24 mode
+│   └── Detect ────────────────────────────────────────────
+│       ├── WiFi Guardian ...... Detect 802.11 deauth floods
+│       ├── SubGHz Sentinel .... Detect SubGHz carrier jamming
+│       ├── 2.4GHz Watchdog .... Detect elevated 2.4GHz noise floor
+│       └── Full Spectrum ...... Sweep all 85 NRF24 channels
 │
 ├── SIGINT ────────────────────────────────────────────────
 │   ├── Wardriving ............. GPS-tagged AP scanning
@@ -209,7 +219,8 @@ HailCat/
 ├── src/ ........................ Firmware sources (all .cpp/.h plus main.ino)
 │   ├── main.ino .................... Main firmware, setup/loop
 │   ├── cyd_config.h ................ Master pin configuration
-│   ├── shared.h .................... Color palette, state variables
+│   ├── shared.h .................... Shared state variables (includes theme.h)
+│   ├── theme.h / theme.cpp ......... Colour palette and colour modes
 │   │
 │   ├── ui/ ......................... UI layer extracted from main.ino:
 │   │                                ui_state, menu, touch_routing,
@@ -329,17 +340,20 @@ HailCat/
 #### 2.4GHz NRF24 Attacks:
 |         Module            |    Description           |
 |---------------------------|--------------------------|
-| WLAN Jammer         | Broadband 2.4GHz disruption. The NRF24+PA+LNA rapidly cycles through channels transmitting noise.|
 | Mouse Jack          | Keystroke injection into Logitech Unifying, Dell, and Microsoft wireless keyboards via NRF24.|
-| Proto Kill          | Multi-protocol attack suite that combines channel hopping with protocol-specific disruption patterns. Targets specific 2.4GHz protocols with optimized jamming patterns.|
 
 #### SubGHz CC1101 Attacks:
 |         Module            |    Description           |
 |---------------------------|--------------------------|
 | Replay Attack       | Record a SubGHz signal, then replay it on demand. Works with garage doors, car key fobs (fixed code), gate openers, and other devices operating in the 300-928 MHz range.|
 | Brute Force         | Automated code generation for fixed-code systems. Iterates through possible code combinations and transmits each one.|
-| SubGHz Jammer       | Wideband jamming on configurable SubGHz frequencies.|
 
+#### Jamming Attacks:
+|         Module            |    Description           |
+|---------------------------|--------------------------|
+| WLAN Jammer         | Broadband 2.4GHz disruption. The NRF24+PA+LNA rapidly cycles through channels transmitting noise.|
+| SubGHz Jammer       | Wideband jamming on configurable SubGHz frequencies.|
+| Proto Kill          | Multi-protocol attack suite that combines channel hopping with protocol-specific disruption patterns. Targets specific 2.4GHz protocols with optimized jamming patterns. Attack modes: Wifi, Bluetooth, Video TX, RC, USB, Zigbee, NRF24 (BLE mode stays in the Bluetooth submenu).|
 #### RFID/NFC:
 |         Module            |    Description           |
 |---------------------------|--------------------------|
@@ -381,7 +395,7 @@ HailCat/
 |---------------------------|--------------------------|
 | Spectrum Analyzer   | Real-time SubGHz 300-928MHz spectrum display.|
 
-#### Jam Detect:
+#### Jamming — Detect:
 |         Module            |    Description           |
 |---------------------------|--------------------------|
 | WiFi Guardian       | Monitors 802.11 traffic in promiscuous mode and counts deauth, disassoc, and beacon frames per second. Alerts when counts exceed thresholds. Flags hidden SSIDs, duplicate networks, and unusual channels. |
@@ -464,6 +478,10 @@ Standard HW-863 ⇄ E07 PA module
 <details>
 <summary><strong>Battery Divider</strong></summary>
 ADC ratio for the on-board battery sense (E32R28T / E32R35T). Presets: 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 10.0. Default 2.0:1, the measured value for the E32R28T. If the status bar shows `bat: ?`, cycle the presets until the voltage matches a multimeter reading at the battery terminals. Saved to EEPROM as ratio × 10.
+</details>
+<details>
+<summary><strong>Enable Jamming</strong></summary>
+Master switch for the Jamming Attack submenu. Default off. When off, every Attack module refuses to open and shows "Jamming Disabled, You can change this in settings". Detect modules remain available. Saved to EEPROM.
 </details>
 
 ---

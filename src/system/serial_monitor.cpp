@@ -24,7 +24,6 @@ extern TFT_eSPI tft;
 #define LINE_BUF_SIZE     128       // Incoming line accumulator
 #define TERM_Y_START       40       // First terminal row Y position
 #define TERM_ROW_HEIGHT     8       // Font size 1 = 8px per row
-#define TERM_TEXT_COLOR  0x07FF     // Real cyan for terminal readability
 #define STATUS_Y          (SCREEN_HEIGHT - 18)  // Status line Y position
 #define ICON_SIZE          16       // Icon bitmap size
 
@@ -87,7 +86,7 @@ static const char* ringGetLine(int visibleRow) {
 static void redrawTerminal() {
     int totalVisible = (ringCount < TERM_ROWS) ? ringCount : TERM_ROWS;
     tft.setTextSize(1);
-    tft.setTextColor(TERM_TEXT_COLOR, TFT_BLACK);
+    tft.setTextColor(HALEHOUND_CYAN_BRIGHT, TFT_BLACK);
 
     // Draw visible lines with padding to clear old text
     for (int row = 0; row < totalVisible; row++) {
@@ -119,7 +118,7 @@ static void scrollAndDrawLine(const char* text) {
         // Screen not full yet - just draw the new line at bottom
         int row = ringCount - 1;
         tft.setTextSize(1);
-        tft.setTextColor(TERM_TEXT_COLOR, TFT_BLACK);
+        tft.setTextColor(HALEHOUND_CYAN_BRIGHT, TFT_BLACK);
         tft.setCursor(0, TERM_Y_START + row * TERM_ROW_HEIGHT);
         tft.print(text);
     } else {
@@ -247,7 +246,7 @@ static void drawBaudSelector() {
     char buf[16];
     snprintf(buf, sizeof(buf), "%ld", baudRates[selectedBaudIndex]);
     tft.setTextSize(2);
-    tft.setTextColor(TERM_TEXT_COLOR, TFT_BLACK);
+    tft.setTextColor(HALEHOUND_CYAN_BRIGHT, TFT_BLACK);
     int textW = strlen(buf) * 12;  // Size 2 = 12px per char
     tft.setCursor((SCREEN_WIDTH - textW) / 2, baudY + 10);
     tft.print(buf);
@@ -272,7 +271,7 @@ static void drawPinSelector() {
         tft.fillRoundRect(12, pinY + 2, btnW, 30, 6, HALEHOUND_MAGENTA);
         tft.setTextColor(TFT_BLACK);
     } else {
-        tft.drawRoundRect(12, pinY + 2, btnW, 30, 6, HALEHOUND_GUNMETAL);
+        tft.drawRoundRect(12, pinY + 2, btnW, 30, 6, HALEHOUND_PANEL);
         tft.setTextColor(HALEHOUND_GUNMETAL);
     }
     tft.setTextSize(1);
@@ -285,7 +284,7 @@ static void drawPinSelector() {
         tft.fillRoundRect(spkX, pinY + 2, btnW, 30, 6, HALEHOUND_MAGENTA);
         tft.setTextColor(TFT_BLACK);
     } else {
-        tft.drawRoundRect(spkX, pinY + 2, btnW, 30, 6, HALEHOUND_GUNMETAL);
+        tft.drawRoundRect(spkX, pinY + 2, btnW, 30, 6, HALEHOUND_PANEL);
         tft.setTextColor(HALEHOUND_GUNMETAL);
     }
     tft.setTextSize(1);
@@ -503,7 +502,7 @@ void serialMonitorScreen() {
         ringBuffer = (char (*)[TERM_COLS + 1])calloc(RING_SIZE, TERM_COLS + 1);
         if (!ringBuffer) {
             tft.fillScreen(TFT_BLACK);
-            tft.setTextColor(0xF800);
+            tft.setTextColor(HALEHOUND_RED);
             tft.setCursor(10, 120);
             tft.print("ALLOC FAILED");
             delay(2000);

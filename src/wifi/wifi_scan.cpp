@@ -159,9 +159,9 @@ static void drawSignalBars(int x, int y, int rssi) {
 
     // Color: green=strong, yellow=medium, red=weak
     uint16_t color;
-    if (bars >= 3) color = 0x07E0;      // Green
-    else if (bars >= 2) color = 0xFFE0; // Yellow
-    else color = 0xF800;                 // Red
+    if (bars >= 3) color = HALEHOUND_GREEN_OK;      // Green
+    else if (bars >= 2) color = HALEHOUND_YELLOW; // Yellow
+    else color = HALEHOUND_RED;                 // Red
 
     // Draw bars (each bar is 3px wide, heights: 3,5,7,9)
     int barX = x;
@@ -171,7 +171,7 @@ static void drawSignalBars(int x, int y, int rssi) {
         if (i < bars) {
             tft.fillRect(barX, barY, 3, barH, color);
         } else {
-            tft.fillRect(barX, barY, 3, barH, HALEHOUND_GUNMETAL);
+            tft.fillRect(barX, barY, 3, barH, HALEHOUND_PANEL);
         }
         barX += 4;
     }
@@ -237,9 +237,9 @@ static void showAttackPopup(int index) {
 
     // DEAUTH button (skull icon + red)
     tft.fillRoundRect(btnStartX, btnY, btnW, btnH, 4, HALEHOUND_DARK);
-    tft.drawRoundRect(btnStartX, btnY, btnW, btnH, 4, 0xF800);
-    tft.drawBitmap(btnStartX + 5, btnY + 6, bitmap_icon_skull, 16, 16, 0xF800);
-    tft.setTextColor(0xF800);
+    tft.drawRoundRect(btnStartX, btnY, btnW, btnH, 4, HALEHOUND_RED);
+    tft.drawBitmap(btnStartX + 5, btnY + 6, bitmap_icon_skull, 16, 16, HALEHOUND_RED);
+    tft.setTextColor(HALEHOUND_RED);
     tft.setTextSize(1);
     tft.setCursor(btnStartX + 24, btnY + 10);
     tft.print("DEA");
@@ -255,7 +255,7 @@ static void showAttackPopup(int index) {
     // CANCEL button (gray)
     int cancelX = cloneX + btnW + btnSpacing;
     tft.fillRoundRect(cancelX, btnY, btnW, btnH, 4, HALEHOUND_DARK);
-    tft.drawRoundRect(cancelX, btnY, btnW, btnH, 4, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(cancelX, btnY, btnW, btnH, 4, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_GUNMETAL);
     tft.setCursor(cancelX + 12, btnY + 10);
     tft.print("BACK");
@@ -343,11 +343,11 @@ static void drawWifiScanUI() {
     tft.setCursor(SCALE_X(40), iconY + 4);
     switch (currentSort) {
         case SORT_RSSI:
-            tft.setTextColor(0x07E0, HALEHOUND_DARK);  // Green
+            tft.setTextColor(HALEHOUND_GREEN_OK, HALEHOUND_DARK);  // Green
             tft.print("SIG");
             break;
         case SORT_CHANNEL:
-            tft.setTextColor(0xFFE0, HALEHOUND_DARK);  // Yellow
+            tft.setTextColor(HALEHOUND_YELLOW, HALEHOUND_DARK);  // Yellow
             tft.print("CH");
             break;
         case SORT_ENC:
@@ -368,11 +368,11 @@ static void drawWifiScanUI() {
             tft.print("ALL");
             break;
         case FILT_OPEN:
-            tft.setTextColor(0x07E0, HALEHOUND_DARK);  // Green = OPEN (danger!)
+            tft.setTextColor(HALEHOUND_GREEN_OK, HALEHOUND_DARK);  // Green = OPEN (danger!)
             tft.print("OPN");
             break;
         case FILT_WEP:
-            tft.setTextColor(0xFD20, HALEHOUND_DARK);  // Orange
+            tft.setTextColor(HALEHOUND_ORANGE, HALEHOUND_DARK);  // Orange
             tft.print("WEP");
             break;
         case FILT_WPA:
@@ -484,10 +484,10 @@ static void drawList() {
         // Encryption badge (2 chars)
         tft.setCursor(3, y + 2);
         if (enc == WIFI_AUTH_OPEN) {
-            tft.setTextColor(0x07E0);  // Green = OPEN
+            tft.setTextColor(HALEHOUND_GREEN_OK);  // Green = OPEN
             tft.print("OP");
         } else if (enc == WIFI_AUTH_WEP) {
-            tft.setTextColor(0xFD20);  // Orange = WEP
+            tft.setTextColor(HALEHOUND_ORANGE);  // Orange = WEP
             tft.print("WE");
         } else {
             tft.setTextColor(dispIdx == currentIndex ? HALEHOUND_HOTPINK : HALEHOUND_MAGENTA);

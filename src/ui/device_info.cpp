@@ -158,7 +158,7 @@ void handleAboutPage() {
     tft.fillScreen(TFT_BLACK);
 
     // Skull watermark — dark cyan, same as my splash screen
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x2945);
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK);
 
     // My double border — HailCat signature
     tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_VIOLET);
@@ -236,7 +236,7 @@ void handleAboutPage() {
     my += 10;
 
     // Author — this is my firmware
-    drawCenteredText(my, "HailCat / HaleHound-CYD", HALEHOUND_MAGENTA, 1);
+    drawCenteredText(my, "HailCat", HALEHOUND_MAGENTA, 1);
     my += 14;
     drawCenteredText(my, "github.com/stellciaxvx", HALEHOUND_VIOLET, 1);
 

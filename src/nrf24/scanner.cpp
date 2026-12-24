@@ -317,7 +317,7 @@ static void drawBarGraph() {
             tft.drawBitmap(x, skullY, scannerSkulls[i], 16, 16, skullColor);
         } else {
             // Unlit skull - gray
-            tft.drawBitmap(x, skullY, scannerSkulls[i], 16, 16, HALEHOUND_GUNMETAL);
+            tft.drawBitmap(x, skullY, scannerSkulls[i], 16, 16, HALEHOUND_PANEL);
         }
     }
     scannerSkullFrame++;
@@ -413,7 +413,7 @@ void scannerSetup() {
     drawStatusBar();
 
     // Title
-    tft.fillRect(0, ICON_BAR_Y, SCALE_X(160), ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCALE_X(160), ICON_BAR_H, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA);
     tft.setTextSize(1);
     tft.setCursor(SCALE_X(35), ICON_BAR_Y + 4);

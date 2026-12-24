@@ -37,7 +37,7 @@ static const unsigned char* saIcons[SA_ICON_NUM] = {
 // Draw icon bar
 static void drawAnalyzerUI() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < SA_ICON_NUM; i++) {
         tft.drawBitmap(saIconX[i], ICON_BAR_Y, saIcons[i], SA_ICON_SIZE, SA_ICON_SIZE, HALEHOUND_MAGENTA);
     }
@@ -354,7 +354,7 @@ static void drawLineGraph() {
         int avgLevel = ((int)newLevels[x - 1] + (int)newLevels[x]) / 2;
         uint16_t color;
         if (avgLevel <= 0) {
-            color = HALEHOUND_GUNMETAL;  // Dim baseline when no signal
+            color = HALEHOUND_PANEL;  // Dim baseline when no signal
         } else {
             int palIdx = (avgLevel * 127) / 125;
             if (palIdx > 127) palIdx = 127;

@@ -178,7 +178,7 @@ static void tdDrawRssiBar(int x, int y, int rssi) {
     for (int i = 0; i < 5; i++) {
         int barH = 3 + i * 2;
         int barY = y + (12 - barH);
-        uint16_t color = (i < bars) ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL;
+        uint16_t color = (i < bars) ? HALEHOUND_HOTPINK : HALEHOUND_PANEL;
         tft.fillRect(x + i * 4, barY, 3, barH, color);
     }
 }
@@ -189,7 +189,7 @@ static void tdDrawRssiBar(int x, int y, int rssi) {
 
 static void tdDrawIconBar() {
     tft.drawLine(0, 19, SCREEN_WIDTH, 19, HALEHOUND_MAGENTA);
-    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_PANEL);
     tft.drawBitmap(10, 20, bitmap_icon_go_back, TD_ICON_SIZE, TD_ICON_SIZE, HALEHOUND_MAGENTA);
     tft.drawBitmap(210, 20, bitmap_icon_undo, TD_ICON_SIZE, TD_ICON_SIZE, HALEHOUND_MAGENTA);
     tft.drawLine(0, 36, SCREEN_WIDTH, 36, HALEHOUND_HOTPINK);
@@ -331,7 +331,7 @@ static void drawDeviceDetail() {
         // AirTag battery from status byte bits 6-7
         uint8_t bat = (d.statusByte >> 6) & 0x03;
         const char* batLabels[] = {"FULL", "MED", "LOW", "CRIT"};
-        uint16_t batColors[] = {HALEHOUND_GREEN, HALEHOUND_MAGENTA, HALEHOUND_HOTPINK, (uint16_t)0xF800};
+        uint16_t batColors[] = {HALEHOUND_GREEN, HALEHOUND_MAGENTA, HALEHOUND_HOTPINK, (uint16_t)HALEHOUND_RED};
         tft.setTextColor(batColors[bat]);
         tft.print(batLabels[bat]);
     } else {

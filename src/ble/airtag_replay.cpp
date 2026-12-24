@@ -117,7 +117,7 @@ static uint16_t arBatteryColor(uint8_t level) {
         case 0: return HALEHOUND_GREEN;
         case 1: return HALEHOUND_MAGENTA;
         case 2: return HALEHOUND_HOTPINK;
-        case 3: return 0xF800;  // Red
+        case 3: return HALEHOUND_RED;  // Red
         default: return HALEHOUND_GUNMETAL;
     }
 }
@@ -141,7 +141,7 @@ static void arDrawRssiBar(int x, int y, int rssi) {
     for (int i = 0; i < 5; i++) {
         int barH = 3 + i * 2;
         int barY = y + (12 - barH);
-        uint16_t color = (i < bars) ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL;
+        uint16_t color = (i < bars) ? HALEHOUND_HOTPINK : HALEHOUND_PANEL;
         tft.fillRect(x + i * 4, barY, 3, barH, color);
     }
 }
@@ -347,7 +347,7 @@ static void stopReplayTask() {
 
 static void arDrawIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     // Back
     tft.drawBitmap(10, ICON_BAR_Y, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
     // Scan
@@ -578,7 +578,7 @@ static void arDrawSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
 
         const unsigned char* icon = (const unsigned char*)pgm_read_ptr(&arSkulls[i]);

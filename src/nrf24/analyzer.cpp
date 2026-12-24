@@ -76,7 +76,7 @@ static const int numSkullTypes = 8;
 
 // Skull waterfall color - hot pink (strong) -> electric blue (weak) -> dark gray (none)
 static uint16_t getSkullColor(uint8_t level) {
-    if (level == 0) return HALEHOUND_GUNMETAL;  // No signal = dark gray
+    if (level == 0) return HALEHOUND_PANEL;  // No signal = dark gray
 
     // BOOST sensitivity - multiply level by 2 for subtle gradient
     int boosted = level * 2;
@@ -137,7 +137,7 @@ static void drawSkullWaterfall() {
 
             uint16_t color;
             if (level == 0) {
-                color = HALEHOUND_GUNMETAL;  // No signal = dark gray
+                color = HALEHOUND_PANEL;  // No signal = dark gray
             } else {
                 // Apply fade based on row (older = dimmer)
                 float rowFade = 1.0f - (row * 0.12f);
@@ -407,7 +407,7 @@ void analyzerSetup() {
     drawStatusBar();
 
     // Title
-    tft.fillRect(0, ICON_BAR_Y, SCALE_X(200), ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCALE_X(200), ICON_BAR_H, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA);
     tft.setTextSize(1);
     tft.setCursor(SCALE_X(25), ICON_BAR_Y + 4);

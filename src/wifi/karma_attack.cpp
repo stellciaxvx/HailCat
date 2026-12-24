@@ -298,7 +298,7 @@ static void drawCollectScreen() {
     tft.print("CNT");
     tft.setCursor(SCALE_X(205), SCALE_Y(80));
     tft.print("CLIENT");
-    tft.drawLine(5, SCALE_Y(90), GRAPH_PADDED_W, SCALE_Y(90), HALEHOUND_GUNMETAL);
+    tft.drawLine(5, SCALE_Y(90), GRAPH_PADDED_W, SCALE_Y(90), HALEHOUND_PANEL);
 
     // Footer
     tft.setTextColor(HALEHOUND_GUNMETAL);

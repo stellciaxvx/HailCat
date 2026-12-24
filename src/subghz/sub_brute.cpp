@@ -280,7 +280,7 @@ static void drawMainUI() {
 
     // Protocol frame with rounded corners
     tft.drawRoundRect(10, SCALE_Y(60), CONTENT_INNER_W, SCALE_Y(55), 8, HALEHOUND_VIOLET);
-    tft.drawRoundRect(11, SCALE_Y(61), CONTENT_INNER_W - 2, SCALE_Y(53), 7, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(11, SCALE_Y(61), CONTENT_INNER_W - 2, SCALE_Y(53), 7, HALEHOUND_PANEL);
 
     // Protocol name - big and centered
     tft.fillRect(15, SCALE_Y(65), CONTENT_INNER_W - 10, SCALE_Y(22), TFT_BLACK);

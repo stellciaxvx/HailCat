@@ -210,7 +210,7 @@ static void bcnDrawLog() {
 
 static void bcnDrawIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < BCN_ICON_NUM; i++) {
         uint16_t color = HALEHOUND_MAGENTA;
         if (i == 1 && beaconing) color = HALEHOUND_HOTPINK;
@@ -239,7 +239,7 @@ static void bcnDrawHeader() {
 
     // Mode in framed bar
     tft.drawRoundRect(5, SCALE_Y(82), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, SCALE_Y(83), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(6, SCALE_Y(83), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
     tft.setCursor(10, SCALE_Y(86));
     tft.printf(" %s", BCN_MODE_NAMES[currentMode]);
@@ -379,7 +379,7 @@ static void bcnDrawSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
 
         tft.drawBitmap(x, skullY, bcnSkulls[i], 16, 16, color);

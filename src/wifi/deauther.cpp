@@ -260,7 +260,7 @@ static int compareAp(const void* a, const void* b) {
 
 // Draw button - HAILCAT THEME (cyan text on dark bg)
 static void drawButton(int x, int y, int w, int h, const char* label, bool highlight, bool disabled) {
-    uint16_t bgColor = disabled ? HALEHOUND_GUNMETAL : HALEHOUND_DARK;
+    uint16_t bgColor = disabled ? HALEHOUND_PANEL : HALEHOUND_DARK;
     uint16_t borderColor = highlight ? HALEHOUND_HOTPINK : HALEHOUND_MAGENTA;
     uint16_t textColor = highlight ? HALEHOUND_HOTPINK : HALEHOUND_MAGENTA;
 
@@ -280,7 +280,7 @@ static void drawButton(int x, int y, int w, int h, const char* label, bool highl
 static void drawTabBar(const char* leftButton, bool leftDisabled, const char* prevButton, bool prevDisabled, const char* nextButton, bool nextDisabled) {
     const int tabY = SCREEN_HEIGHT - 16;
     const int tabBtnW = SCALE_W(57);
-    tft.fillRect(0, tabY, SCREEN_WIDTH, 16, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, tabY, SCREEN_WIDTH, 16, HALEHOUND_PANEL);
 
     if (leftButton[0]) {
         drawButton(0, tabY, tabBtnW, 16, leftButton, false, leftDisabled);
@@ -371,7 +371,7 @@ static void drawScanScreen() {
         } else if (apList[i].authmode == WIFI_AUTH_OPEN) {
             tft.setTextColor(HALEHOUND_HOTPINK);
         } else {
-            tft.setTextColor(0x07FF);  // Bright cyan
+            tft.setTextColor(HALEHOUND_CYAN_BRIGHT);  // Bright cyan
         }
 
         // Network number
@@ -442,7 +442,7 @@ static void drawSkullSpinner() {
         for (int i = 0; i < numSkulls; i++) {
             int x = startX + (i * spacing);
             tft.fillRect(x, skullY, 16, 16, HALEHOUND_BLACK);
-            tft.drawBitmap(x, skullY, skullIcons[i], 16, 16, HALEHOUND_GUNMETAL);
+            tft.drawBitmap(x, skullY, skullIcons[i], 16, 16, HALEHOUND_PANEL);
         }
     }
 }
@@ -554,7 +554,7 @@ static void drawAttackScreen() {
     tft.print("Burst: ");
 
     // Draw [-] button
-    tft.fillRect(SCALE_X(70), burstY, SCALE_W(30), 20, HALEHOUND_GUNMETAL);
+    tft.fillRect(SCALE_X(70), burstY, SCALE_W(30), 20, HALEHOUND_PANEL);
     tft.drawRect(SCALE_X(70), burstY, SCALE_W(30), 20, HALEHOUND_MAGENTA);
     tft.setCursor(SCALE_X(82), burstY + 5);
     tft.setTextColor(HALEHOUND_BRIGHT);
@@ -568,7 +568,7 @@ static void drawAttackScreen() {
     tft.print(buf);
 
     // Draw [+] button
-    tft.fillRect(SCALE_X(150), burstY, SCALE_W(30), 20, HALEHOUND_GUNMETAL);
+    tft.fillRect(SCALE_X(150), burstY, SCALE_W(30), 20, HALEHOUND_PANEL);
     tft.drawRect(SCALE_X(150), burstY, SCALE_W(30), 20, HALEHOUND_MAGENTA);
     tft.setCursor(SCALE_X(162), burstY + 5);
     tft.setTextColor(HALEHOUND_BRIGHT);

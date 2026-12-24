@@ -71,7 +71,7 @@ uint16_t rfidGradientColor(float ratio) {
 void drawGradientBar(int x, int y, int w, int h, int fillW) {
     // Double border: violet outer, gunmetal inner
     tft.drawRoundRect(x - 2, y - 2, w + 4, h + 4, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(x - 1, y - 1, w + 2, h + 2, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(x - 1, y - 1, w + 2, h + 2, 2, HALEHOUND_PANEL);
     // Dark purple unfilled background
     tft.fillRect(x, y, w, h, tft.color565(12, 4, 18));
     // Per-column gradient fill
@@ -89,10 +89,10 @@ void drawGradientBar(int x, int y, int w, int h, int fillW) {
 
 void drawRFIDIconBar(const char* title) {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     tft.drawBitmap(10, ICON_BAR_Y, bitmap_icon_go_back, 16, 16, HALEHOUND_MAGENTA);
     tft.setTextSize(TEXT_SIZE_BODY);
-    tft.setTextColor(HALEHOUND_MAGENTA, HALEHOUND_GUNMETAL);
+    tft.setTextColor(HALEHOUND_MAGENTA, HALEHOUND_PANEL);
     tft.setCursor(30, ICON_BAR_Y + 2);
     tft.print(title);
     tft.drawLine(0, ICON_BAR_BOTTOM, SCREEN_WIDTH, ICON_BAR_BOTTOM, HALEHOUND_HOTPINK);

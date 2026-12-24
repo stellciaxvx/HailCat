@@ -13,18 +13,6 @@
 #include <SPI.h>
 
 // ═══════════════════════════════════════════════════════════════════════════
-// THEME COLOR DEFINITIONS — default palette (Jesse's pink/purple theme)
-// These are the actual storage for the extern declarations in shared.h
-// ═══════════════════════════════════════════════════════════════════════════
-
-uint16_t HALEHOUND_MAGENTA = 0x041F;  // Electric Blue - Primary (selected items)
-uint16_t HALEHOUND_HOTPINK = 0xF81F;  // Hot Pink - Accents
-uint16_t HALEHOUND_BRIGHT  = 0xF81F;  // Hot Pink - Highlights
-uint16_t HALEHOUND_VIOLET  = 0x780F;  // Purple - Accent color
-uint16_t HALEHOUND_CYAN    = 0xF81F;  // Hot Pink for text (was cyan/blue)
-uint16_t HALEHOUND_GREEN   = 0x780F;  // Purple (was neon green)
-
-// ═══════════════════════════════════════════════════════════════════════════
 // BUTTON INPUT FUNCTIONS
 // These replace the PCF8574 I2C expander from ESP32-DIV
 // ═══════════════════════════════════════════════════════════════════════════
@@ -262,7 +250,7 @@ void drawGPSIndicator(int x, int y) {
             text = "GPS:2D";
             break;
         case GPS_FIX_3D:
-            color = 0x07E0;  // Green
+            color = HALEHOUND_GREEN_OK;  // Green
             text = "GPS:3D";
             break;
         default:
@@ -399,6 +387,7 @@ struct Settings {
     uint8_t blueTeamMode;       // unused, kept so the EEPROM layout stays put
     uint8_t cc1101PaModule;    // 0 = standard HW-863, 1 = E07-433M20S PA module
     uint16_t batteryDividerX10;  // Battery divider ratio × 10 (e.g. 20 = 2.0:1)
+    uint8_t jammingEnabled;    // 0 = off, 1 = Jamming attacks enabled
 };
 
 static Settings settings;
@@ -429,6 +418,7 @@ void saveSettings() {
     settings.devicePin = device_pin;
     settings.cc1101PaModule = cc1101_pa_module ? 1 : 0;
     settings.batteryDividerX10 = batteryDividerX10;
+    settings.jammingEnabled = jamming_enabled ? 1 : 0;
 
     EEPROM.begin(EEPROM_SIZE);
     EEPROM.put(0, settings);
@@ -467,6 +457,7 @@ void loadSettings() {
         settings.devicePin = 0;        // No PIN set
         settings.cc1101PaModule = 0;   // Standard CC1101 (no PA control)
         settings.batteryDividerX10 = 20; // 2.0:1 — measured E32R28T divider
+        settings.jammingEnabled = 0;   // Jamming attacks disabled by default
 
         // Apply defaults to globals so they're not left uninitialized
         brightness_level = settings.brightness;
@@ -475,6 +466,7 @@ void loadSettings() {
         device_pin = 0;
         cc1101_pa_module = false;
         batteryDividerX10 = 20;
+        jamming_enabled = false;
 
         // Write defaults to EEPROM immediately — prevents re-triggering on every boot
         EEPROM.begin(EEPROM_SIZE);
@@ -495,6 +487,7 @@ void loadSettings() {
         pin_enabled = (settings.pinEnabled == 1);
         device_pin = (settings.devicePin <= 9999) ? settings.devicePin : 0;
         cc1101_pa_module = (settings.cc1101PaModule == 1);
+        jamming_enabled = (settings.jammingEnabled == 1);
         // Validate divider — allow 1.0 .. 10.0 (stored ×10), fallback to the E32R28T default
         batteryDividerX10 = (settings.batteryDividerX10 >= 10 && settings.batteryDividerX10 <= 100)
                             ? settings.batteryDividerX10 : 20;
@@ -557,43 +550,6 @@ void applyColorOrder() {
     #if CYD_DEBUG
     Serial.printf("[UTILS] Color order: %s, rotation=%d (MADCTL=0x%02X)\n",
                   color_order_rgb ? "RGB" : "BGR", rot, madctl);
-    #endif
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// COLOR MODE — 3 palette presets for colorblind accessibility
-// ═══════════════════════════════════════════════════════════════════════════
-
-void applyColorMode(uint8_t mode) {
-    switch (mode) {
-        case 1: // Deuteranopia — blue + yellow (red-green colorblind safe)
-            HALEHOUND_MAGENTA = 0x067F;  // Bright Blue — primary selection
-            HALEHOUND_HOTPINK = 0xFFE0;  // Yellow — accents
-            HALEHOUND_BRIGHT  = 0xFFE0;  // Yellow — highlights
-            HALEHOUND_VIOLET  = 0x067F;  // Bright Blue — accent
-            HALEHOUND_CYAN    = 0xFFE0;  // Yellow — text
-            HALEHOUND_GREEN   = 0x067F;  // Bright Blue — secondary
-            break;
-        case 2: // High Contrast — white + cyan (maximum visibility)
-            HALEHOUND_MAGENTA = 0x07FF;  // Bright Cyan — primary selection
-            HALEHOUND_HOTPINK = 0xFFFF;  // White — accents
-            HALEHOUND_BRIGHT  = 0xFFFF;  // White — highlights
-            HALEHOUND_VIOLET  = 0x07FF;  // Bright Cyan — accent
-            HALEHOUND_CYAN    = 0xFFFF;  // White — text
-            HALEHOUND_GREEN   = 0x07E0;  // True Green — secondary
-            break;
-        default: // Mode 0 — Default (Jesse's pink/purple theme)
-            HALEHOUND_MAGENTA = 0x041F;  // Electric Blue
-            HALEHOUND_HOTPINK = 0xF81F;  // Hot Pink
-            HALEHOUND_BRIGHT  = 0xF81F;  // Hot Pink
-            HALEHOUND_VIOLET  = 0x780F;  // Purple
-            HALEHOUND_CYAN    = 0xF81F;  // Hot Pink
-            HALEHOUND_GREEN   = 0x780F;  // Purple
-            break;
-    }
-
-    #if CYD_DEBUG
-    Serial.printf("[UTILS] Color mode applied: %d\n", mode);
     #endif
 }
 

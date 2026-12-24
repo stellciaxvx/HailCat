@@ -316,7 +316,7 @@ static void drawIconBar() {
     tft.print(currentChannel);
 
     // Scan indicator (power icon)
-    uint16_t pwrColor = scanning ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL;
+    uint16_t pwrColor = scanning ? HALEHOUND_HOTPINK : HALEHOUND_PANEL;
     tft.drawBitmap(SCALE_X(220), ICON_BAR_Y, bitmap_icon_led, 16, 16, pwrColor);
 
     // Separator
@@ -555,7 +555,7 @@ static void drawButtonBar() {
 
     // Button bar
     int barY = SCALE_Y(283);
-    tft.fillRect(0, barY, SCREEN_WIDTH, SCALE_H(37), HALEHOUND_GUNMETAL);
+    tft.fillRect(0, barY, SCREEN_WIDTH, SCALE_H(37), HALEHOUND_PANEL);
 
     // Calculate pagination
     int totalPages = (stationCount + MAX_VISIBLE - 1) / MAX_VISIBLE;

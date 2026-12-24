@@ -635,10 +635,10 @@ static void drawDetailView() {
     tft.setCursor(16, y);
     tft.print("Key: ");
     if (pLoot->acctKeyWritten) {
-        tft.setTextColor(0x07E0);  // Green
+        tft.setTextColor(HALEHOUND_GREEN_OK);  // Green
         tft.print("INJECTED");
     } else if (pLoot->acctKey[0]) {
-        tft.setTextColor(0xFFE0);  // Yellow
+        tft.setTextColor(HALEHOUND_YELLOW);  // Yellow
         tft.print("NOT WRITTEN");
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL);
@@ -792,9 +792,9 @@ static void drawViewPage1() {
     for (int i = 0; i < pLoot->strategyCount; i++) {
         // Color by result
         if (strstr(pLoot->strategies[i], "HIT")) {
-            tft.setTextColor(0x07E0);  // Green for HIT
+            tft.setTextColor(HALEHOUND_GREEN_OK);  // Green for HIT
         } else if (strstr(pLoot->strategies[i], "MISS")) {
-            tft.setTextColor(0xF800);  // Red for MISS
+            tft.setTextColor(HALEHOUND_RED);  // Red for MISS
         } else {
             tft.setTextColor(HALEHOUND_GUNMETAL);  // Gray for N/A
         }
@@ -900,10 +900,10 @@ static void drawViewPage2() {
     tft.setCursor(10, y);
     tft.print("Status: ");
     if (pLoot->acctKeyWritten) {
-        tft.setTextColor(0x07E0);  // Green
+        tft.setTextColor(HALEHOUND_GREEN_OK);  // Green
         tft.print("INJECTED");
     } else {
-        tft.setTextColor(0xF800);  // Red
+        tft.setTextColor(HALEHOUND_RED);  // Red
         tft.print(pLoot->acctStatus);
     }
     y += 20;
@@ -923,7 +923,7 @@ static void drawViewPage2() {
     tft.setCursor(10, y);
     tft.print("Passkey: ");
     if (strcmp(pLoot->passkey, "Found") == 0) {
-        tft.setTextColor(0x07E0);
+        tft.setTextColor(HALEHOUND_GREEN_OK);
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL);
     }
@@ -935,7 +935,7 @@ static void drawViewPage2() {
     tft.setCursor(10, y);
     tft.print("AddlData: ");
     if (strcmp(pLoot->additional, "Found") == 0) {
-        tft.setTextColor(0x07E0);
+        tft.setTextColor(HALEHOUND_GREEN_OK);
     } else {
         tft.setTextColor(HALEHOUND_GUNMETAL);
     }

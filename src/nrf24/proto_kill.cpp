@@ -18,17 +18,6 @@
 
 namespace ProtoKill {
 
-enum OperationMode {
-    BLE_MODULE,
-    Bluetooth_MODULE,
-    WiFi_MODULE,
-    VIDEO_TX_MODULE,
-    RC_MODULE,
-    USB_WIRELESS_MODULE,
-    ZIGBEE_MODULE,
-    NRF24_MODULE
-};
-
 static OperationMode currentMode = WiFi_MODULE;
 static volatile bool jammerActive = false;
 static bool exitRequested = false;
@@ -197,7 +186,7 @@ static unsigned long pkLastAnim = 0;
 
 static void drawPkIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < PK_ICON_NUM; i++) {
         if (pkIcons[i] != NULL) {
             tft.drawBitmap(pkIconX[i], ICON_BAR_Y, pkIcons[i], 16, 16, HALEHOUND_MAGENTA);
@@ -408,8 +397,8 @@ static void drawPkEqualizer() {
                 int x = PK_GRAPH_X + (i * PK_GRAPH_WIDTH / PK_NUM_BARS);
                 int barH = 6 + (i % 4) * 2;
                 int barY = PK_GRAPH_Y + PK_GRAPH_HEIGHT - barH - 12;
-                tft.drawFastVLine(x, barY, barH, HALEHOUND_GUNMETAL);
-                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_GUNMETAL);
+                tft.drawFastVLine(x, barY, barH, HALEHOUND_PANEL);
+                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_PANEL);
             }
 
             // Standby text
@@ -499,7 +488,7 @@ static void drawPkMainUI() {
 
     // Rounded frame for main content
     tft.drawRoundRect(10, SCALE_Y(60), CONTENT_INNER_W, SCALE_Y(70), 8, HALEHOUND_VIOLET);
-    tft.drawRoundRect(11, SCALE_Y(61), CONTENT_INNER_W - 2, SCALE_Y(68), 7, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(11, SCALE_Y(61), CONTENT_INNER_W - 2, SCALE_Y(68), 7, HALEHOUND_PANEL);
 
     // Protocol Name - StellaMystica 18pt with glitch effect
     tft.fillRect(15, SCALE_Y(65), CONTENT_INNER_W - 10, SCALE_Y(30), TFT_BLACK);
@@ -564,9 +553,13 @@ static void updatePkStatus() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 void prokillSetup() {
+    prokillSetup(WiFi_MODULE);
+}
+
+void prokillSetup(OperationMode mode) {
     exitRequested = false;
     jammerActive = false;
-    currentMode = WiFi_MODULE;
+    currentMode = mode;
     pkHitCount = 0;
     pkCurrentChannel = 0;
 

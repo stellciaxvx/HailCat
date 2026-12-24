@@ -126,7 +126,7 @@ static const uint16_t gradientColors[] = {
     0xC000,  // Medium-bright red
     0xD800,  // Bright red
     0xE800,  // Very bright red
-    0xF800,  // Full red
+    HALEHOUND_RED,  // Full red
     0xF8A0   // Hot red (slight orange glow)
 };
 #define GRADIENT_COUNT 10
@@ -936,8 +936,8 @@ static void drawCaptureScreen() {
     tft.print("DEAUTH");
 
     // Save button (dimmed until we have something) — SD card icon + text
-    tft.drawRoundRect(EC_SAVE_X, EC_SAVE_Y, EC_SAVE_W, EC_SAVE_H, 6, HALEHOUND_GUNMETAL);
-    tft.drawBitmap(EC_SAVE_X + 8, EC_SAVE_Y + 8, bitmap_icon_sdcard, 16, 16, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(EC_SAVE_X, EC_SAVE_Y, EC_SAVE_W, EC_SAVE_H, 6, HALEHOUND_PANEL);
+    tft.drawBitmap(EC_SAVE_X + 8, EC_SAVE_Y + 8, bitmap_icon_sdcard, 16, 16, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_GUNMETAL);
     tft.setCursor(EC_SAVE_X + 30, EC_SAVE_Y + 12);
     tft.print("SAVE");
@@ -1066,7 +1066,7 @@ static void updateCaptureDisplay() {
         // Progress dots in gradient
         int dotX = 10;
         for (int d = 0; d < GRADIENT_COUNT; d++) {
-            uint16_t dc = (d <= deauthAnimFrame % GRADIENT_COUNT) ? gradientColors[d] : HALEHOUND_GUNMETAL;
+            uint16_t dc = (d <= deauthAnimFrame % GRADIENT_COUNT) ? gradientColors[d] : HALEHOUND_PANEL;
             tft.fillCircle(dotX + (d * SCALE_X(12)), SCALE_Y(244), 3, dc);
         }
         deauthAnimFrame++;

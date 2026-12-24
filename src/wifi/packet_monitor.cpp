@@ -474,7 +474,7 @@ static void drawUI() {
     // Skull is 211x280, center it horizontally, position below separator
     // ═══════════════════════════════════════════════════════════════════════
     // Skull splatter watermark - full screen
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);  // Dark cyan watermark
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);  // Dark cyan watermark
 }
 
 // Glitch title splash - shown on entry, FFT overwrites it during operation

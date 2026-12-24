@@ -195,7 +195,7 @@ static void drawFileList() {
         if (isSelected) {
             tft.fillRoundRect(4, y, listItemW, FW_ITEM_HEIGHT - 2, 4, HALEHOUND_MAGENTA);
         } else {
-            tft.drawRoundRect(4, y, listItemW, FW_ITEM_HEIGHT - 2, 4, HALEHOUND_GUNMETAL);
+            tft.drawRoundRect(4, y, listItemW, FW_ITEM_HEIGHT - 2, 4, HALEHOUND_PANEL);
         }
 
         // File name

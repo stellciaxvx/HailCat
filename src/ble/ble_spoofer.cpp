@@ -665,7 +665,7 @@ static uint16_t spGradientColor(float ratio) {
 
 static void drawIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < SP_ICON_NUM; i++) {
         uint16_t color = HALEHOUND_MAGENTA;
         if (i == 1 && spamming) color = HALEHOUND_HOTPINK;  // Toggle icon hot when active
@@ -699,7 +699,7 @@ static void drawHeader() {
 
     // Mode — in rounded double-border frame
     tft.drawRoundRect(5, SCALE_Y(74), GRAPH_PADDED_W, 16, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(6, SCALE_Y(75), GRAPH_PADDED_W - 2, 14, 2, HALEHOUND_PANEL);
     tft.setTextColor(HALEHOUND_MAGENTA, TFT_BLACK);
     tft.setCursor(10, SCALE_Y(78));
     tft.printf(" %s", MODE_NAMES[currentMode]);
@@ -794,7 +794,7 @@ static void drawEqualizer() {
     tft.fillRect(SP_EQ_X - 1, SP_EQ_Y, SP_EQ_WIDTH + 2, SP_EQ_HEIGHT, TFT_BLACK);
 
     // Frame around EQ
-    tft.drawRect(SP_EQ_X - 2, SP_EQ_Y - 1, SP_EQ_WIDTH + 4, SP_EQ_HEIGHT + 2, HALEHOUND_GUNMETAL);
+    tft.drawRect(SP_EQ_X - 2, SP_EQ_Y - 1, SP_EQ_WIDTH + 4, SP_EQ_HEIGHT + 2, HALEHOUND_PANEL);
 
     bool hasHeat = false;
     for (int i = 0; i < SP_EQ_BARS; i++) {
@@ -807,7 +807,7 @@ static void drawEqualizer() {
             int x = SP_EQ_X + (i * barWidth);
             int barH = 3 + (i % 3);
             int barY = SP_EQ_Y + SP_EQ_HEIGHT - barH - 2;
-            tft.fillRect(x + 1, barY, barWidth - 2, barH, HALEHOUND_GUNMETAL);
+            tft.fillRect(x + 1, barY, barWidth - 2, barH, HALEHOUND_PANEL);
         }
         return;
     }
@@ -887,7 +887,7 @@ static void drawSkulls() {
                     }
                 }
             } else {
-                color = HALEHOUND_GUNMETAL;  // Gray when inactive
+                color = HALEHOUND_PANEL;  // Gray when inactive
             }
 
             tft.drawBitmap(x, rowY, spSkulls[i], 16, 16, color);

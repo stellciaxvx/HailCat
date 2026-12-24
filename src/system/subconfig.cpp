@@ -19,7 +19,7 @@
 // Draw icon bar with back icon - MATCHES ORIGINAL HALEHOUND
 static void drawSubconfigUI() {
     tft.drawLine(0, 19, SCREEN_WIDTH, 19, HALEHOUND_MAGENTA);
-    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_PANEL);
     tft.drawBitmap(10, 20, bitmap_icon_go_back, SC_ICON_SIZE, SC_ICON_SIZE, HALEHOUND_MAGENTA);
     tft.drawLine(0, 36, SCREEN_WIDTH, 36, HALEHOUND_HOTPINK);
 }

@@ -72,6 +72,9 @@ bool feature_exit_requested = false;
 // CC1101 PA Module — E07-433M20S support (TX_EN/RX_EN control)
 bool cc1101_pa_module = false;      // E07 PA module active (persisted in EEPROM)
 
+// Jamming attacks master switch (persisted in EEPROM)
+bool jamming_enabled = false;
+
 // ═══════════════════════════════════════════════════════════════════════════
 // PIN LOCK SCREEN - Blocks until correct PIN entered
 // ═══════════════════════════════════════════════════════════════════════════
@@ -125,7 +128,7 @@ void showPinLockScreen() {
         tft.fillScreen(TFT_BLACK);
 
         // Skull watermark — very dark, subtle
-        tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x1841);
+        tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DEEP);
 
         // Double border — HailCat signature
         tft.drawRect(2, 2, SCREEN_WIDTH - 4, SCREEN_HEIGHT - 4, HALEHOUND_VIOLET);
@@ -597,7 +600,7 @@ void handleButtons() {
             case 3: handleSubGHzSubmenuTouch(); break;
             case 4: handleSettingsSubmenuTouch(); break;
             case 5: handleRFIDSubmenuTouch(); break;
-            case 6: handleJamDetectSubmenuTouch(); break;
+            case 6: handleJammingSubmenuTouch(); break;
             case 7: handleSIGINTSubmenuTouch(); break;
             case 8: handleCounterSurveillanceTouch(); break;
             case 9: handleToolsSubmenuTouch(); break;
@@ -656,7 +659,7 @@ void showSplash() {
     tft.drawRect(4, 4, SCREEN_WIDTH - 8, SCREEN_HEIGHT - 8, HALEHOUND_MAGENTA);
 
     // Skull splatter watermark - full screen
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x2945);  // Dark cyan watermark (brightened for all panel variants)
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK);  // Dark cyan watermark (brightened for all panel variants)
 
 #ifdef CYD_35
     // Title — glitch effect (scaled for 480px height)

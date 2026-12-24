@@ -512,7 +512,7 @@ static const unsigned char* raIcons[RA_ICON_NUM] = {
 // Draw icon bar - MATCHES ORIGINAL HALEHOUND
 static void drawReplayUI() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < RA_ICON_NUM; i++) {
         tft.drawBitmap(raIconX[i], ICON_BAR_Y, raIcons[i], RA_ICON_SIZE, RA_ICON_SIZE, HALEHOUND_MAGENTA);
     }
@@ -524,7 +524,7 @@ static void drawUI() {
     tft.drawLine(0, CONTENT_Y_START + 15, SCREEN_WIDTH, CONTENT_Y_START + 15, HALEHOUND_HOTPINK);
 
     // Skull splatter watermark - full screen
-    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, 0x0041);  // Dark cyan watermark
+    tft.drawBitmap(0, 0, skull_bg_bitmap, SKULL_BG_WIDTH, SKULL_BG_HEIGHT, HALEHOUND_WATERMARK_DIM);  // Dark cyan watermark
 }
 
 static void drawSignalCaptured() {

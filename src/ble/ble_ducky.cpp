@@ -93,7 +93,7 @@ static const unsigned char* const bdIcons[BD_ICON_NUM] = {
 
 static void drawBdIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < BD_ICON_NUM; i++) {
         tft.drawBitmap(bdIconX[i], ICON_BAR_Y, bdIcons[i], 16, 16, HALEHOUND_MAGENTA);
     }

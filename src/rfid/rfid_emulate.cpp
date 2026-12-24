@@ -59,7 +59,7 @@ static void drawUidDisplay() {
 
     // UID display in rounded frame
     tft.drawRoundRect(8, y - 4, SCREEN_WIDTH - 16, 22, 3, HALEHOUND_VIOLET);
-    tft.drawRoundRect(9, y - 3, SCREEN_WIDTH - 18, 20, 2, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(9, y - 3, SCREEN_WIDTH - 18, 20, 2, HALEHOUND_PANEL);
 
     tft.setTextSize(TEXT_SIZE_BODY);
     tft.setTextColor(HALEHOUND_GUNMETAL, TFT_BLACK);

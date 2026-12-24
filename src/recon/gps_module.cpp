@@ -93,7 +93,7 @@ static void drawCrosshairs() {
     const int x1 = SCALE_X(10), y1 = SCALE_Y(66);      // top-left interior
     const int x2 = SCALE_X(230), y2 = SCALE_Y(110);     // bottom-right interior
     const int len = SCALE_X(15);                          // bracket arm length
-    uint16_t color = HALEHOUND_GUNMETAL;
+    uint16_t color = HALEHOUND_PANEL;
 
     // Top-left bracket
     tft.drawLine(x1, y1, x1 + len, y1, color);
@@ -132,18 +132,18 @@ static void drawCompass(float heading, bool valid) {
     // Clear compass area
     tft.fillRect(SCALE_X(4), SCALE_Y(118), SCALE_W(74), SCALE_H(64), TFT_BLACK);
 
-    uint16_t rimColor = valid ? HALEHOUND_VIOLET : HALEHOUND_GUNMETAL;
-    uint16_t needleColor = valid ? HALEHOUND_MAGENTA : HALEHOUND_GUNMETAL;
+    uint16_t rimColor = valid ? HALEHOUND_VIOLET : HALEHOUND_PANEL;
+    uint16_t needleColor = valid ? HALEHOUND_MAGENTA : HALEHOUND_PANEL;
 
     // Double rim
     tft.drawCircle(cx, cy, r, rimColor);
-    tft.drawCircle(cx, cy, r + 1, HALEHOUND_GUNMETAL);
+    tft.drawCircle(cx, cy, r + 1, HALEHOUND_PANEL);
 
     // 8 tick marks at compass points (N=0, NE=45, E=90, etc.)
     for (int i = 0; i < 8; i++) {
         float a = i * 45.0f * DEG_TO_RAD;
         int tickLen = (i % 2 == 0) ? SCALE_X(5) : SCALE_X(3);
-        uint16_t tickColor = (i == 0) ? HALEHOUND_HOTPINK : HALEHOUND_GUNMETAL;
+        uint16_t tickColor = (i == 0) ? HALEHOUND_HOTPINK : HALEHOUND_PANEL;
 
         int ox = cx + (int)(sin(a) * (float)r);
         int oy = cy - (int)(cos(a) * (float)r);
@@ -171,7 +171,7 @@ static void drawCompass(float heading, bool valid) {
     // Tail (shorter, opposite direction)
     int tailX = cx - (int)(sin(rad) * (float)(r / 3));
     int tailY = cy + (int)(cos(rad) * (float)(r / 3));
-    tft.drawLine(cx, cy, tailX, tailY, HALEHOUND_GUNMETAL);
+    tft.drawLine(cx, cy, tailX, tailY, HALEHOUND_PANEL);
 
     // Center dot (ring style)
     tft.fillCircle(cx, cy, 3, HALEHOUND_HOTPINK);
@@ -231,7 +231,7 @@ static void drawSpeedArc(float speed, bool valid) {
             float frac = (float)step / (float)totalSweep;
             if (frac < 0.5f)       color = HALEHOUND_MAGENTA;
             else if (frac < 0.75f) color = HALEHOUND_HOTPINK;
-            else                   color = 0xF800;
+            else                   color = HALEHOUND_RED;
         } else {
             color = HALEHOUND_DARK;
         }
@@ -321,7 +321,7 @@ static void drawSatBars(int satellites) {
                 tft.fillRect(x, y + row, barW, 1, color);
             }
         } else {
-            tft.drawRect(x, y, barW, h, HALEHOUND_GUNMETAL);
+            tft.drawRect(x, y, barW, h, HALEHOUND_PANEL);
         }
     }
 
@@ -353,7 +353,7 @@ static void drawSkullIndicator(bool hasFix, bool hasData) {
     tft.fillRect(sx - 1, sy - 1, 18, 18, HALEHOUND_DARK);
 
     if (!hasData) {
-        tft.drawBitmap(sx, sy, bitmap_icon_skull_tools, 16, 16, HALEHOUND_GUNMETAL);
+        tft.drawBitmap(sx, sy, bitmap_icon_skull_tools, 16, 16, HALEHOUND_PANEL);
         return;
     }
 
@@ -383,7 +383,7 @@ static void drawGPSScreen() {
     // Coordinate frame (double border)
     int frmW = SCREEN_WIDTH - SCALE_X(10);
     tft.drawRoundRect(SCALE_X(5), SCALE_Y(62), frmW, SCALE_H(52), 6, HALEHOUND_VIOLET);
-    tft.drawRoundRect(SCALE_X(5) + 1, SCALE_Y(62) + 1, frmW - 2, SCALE_H(52) - 2, 5, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(SCALE_X(5) + 1, SCALE_Y(62) + 1, frmW - 2, SCALE_H(52) - 2, 5, HALEHOUND_PANEL);
 
     // ALT + ACC labels
     tft.setTextSize(1);
@@ -480,7 +480,7 @@ static void updateGPSValues() {
         uint16_t accColor;
         if (accFeet < 16.0f)       accColor = HALEHOUND_BRIGHT;
         else if (accFeet < 33.0f)  accColor = HALEHOUND_HOTPINK;
-        else                       accColor = 0xF800;
+        else                       accColor = HALEHOUND_RED;
         tft.setTextColor(accColor);
         if (accFeet < 100.0f)
             snprintf(buf, sizeof(buf), "~%.0fft", accFeet);
@@ -524,7 +524,7 @@ static void updateGPSValues() {
     tft.setTextSize(1);
 
     if (chars == 0) {
-        drawCenteredText(SCALE_Y(230), "NO DATA - Check wiring", 0xF800, 1);
+        drawCenteredText(SCALE_Y(230), "NO DATA - Check wiring", HALEHOUND_RED, 1);
     } else if (!currentData.valid) {
         if (currentData.satellites > 0) {
             snprintf(buf, sizeof(buf), "SEARCHING  %d sats", currentData.satellites);
@@ -535,7 +535,7 @@ static void updateGPSValues() {
     } else {
         if (currentData.satellites >= 4) {
             snprintf(buf, sizeof(buf), "3D FIX  %d sats  LOCKED", currentData.satellites);
-            drawCenteredText(SCALE_Y(230), buf, 0x07E0, 1);
+            drawCenteredText(SCALE_Y(230), buf, HALEHOUND_GREEN_OK, 1);
         } else {
             snprintf(buf, sizeof(buf), "2D FIX  %d sats", currentData.satellites);
             drawCenteredText(SCALE_Y(230), buf, HALEHOUND_BRIGHT, 1);
@@ -651,7 +651,7 @@ void gpsSetup() {
         // Show result for this attempt
         tft.setCursor(SCALE_X(10), SCALE_Y(150));
         if (chars > 10) {
-            tft.setTextColor(0x07E0);
+            tft.setTextColor(HALEHOUND_GREEN_OK);
             tft.printf("FOUND! %lu chars", (unsigned long)chars);
 
             gpsActivePin = scans[i].pin;
@@ -670,9 +670,9 @@ void gpsSetup() {
     if (gpsActivePin >= 0) {
         char resultBuf[40];
         snprintf(resultBuf, sizeof(resultBuf), "LOCKED: GPIO%d @ %d", gpsActivePin, gpsActiveBaud);
-        drawCenteredText(SCALE_Y(180), resultBuf, 0x07E0, 1);
+        drawCenteredText(SCALE_Y(180), resultBuf, HALEHOUND_GREEN_OK, 1);
     } else {
-        drawCenteredText(SCALE_Y(175), "NO GPS FOUND", 0xF800, 2);
+        drawCenteredText(SCALE_Y(175), "NO GPS FOUND", HALEHOUND_RED, 2);
         drawCenteredText(SCALE_Y(200), "Check wiring & power", HALEHOUND_GUNMETAL, 1);
         // Default to GPS_RX_PIN so screen still shows diagnostics
         gpsSerial.end();

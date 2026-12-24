@@ -530,7 +530,7 @@ static const unsigned char* const mjIcons[MJ_ICON_NUM] = {
 
 static void drawMjIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < MJ_ICON_NUM; i++) {
         tft.drawBitmap(mjIconX[i], ICON_BAR_Y, mjIcons[i], 16, 16, HALEHOUND_MAGENTA);
     }
@@ -618,7 +618,7 @@ static void drawMjSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;
+            color = HALEHOUND_PANEL;
         }
         tft.drawBitmap(x, MJ_SKULL_Y, mjSkulls[i], 16, 16, color);
     }
@@ -670,7 +670,7 @@ static void drawMjTargetFrame() {
 
     // Borders
     tft.drawRoundRect(10, frameY, CONTENT_INNER_W, frameH, 6, HALEHOUND_VIOLET);
-    tft.drawRoundRect(11, frameY + 1, CONTENT_INNER_W - 2, frameH - 2, 5, HALEHOUND_GUNMETAL);
+    tft.drawRoundRect(11, frameY + 1, CONTENT_INNER_W - 2, frameH - 2, 5, HALEHOUND_PANEL);
 
     if (mj->hasTarget) {
         // Device type with flanking skulls — size 2, centered
@@ -742,11 +742,11 @@ static void drawMjActionBtn() {
         btnText = "STOP INJECT";
         showSkulls = true;
     } else if (mj->scanning) {
-        btnBorder = HALEHOUND_GUNMETAL;
+        btnBorder = HALEHOUND_PANEL;
         btnTextCol = HALEHOUND_GUNMETAL;
         btnText = "SCANNING...";
     } else if (!mj->hasTarget) {
-        btnBorder = HALEHOUND_GUNMETAL;
+        btnBorder = HALEHOUND_PANEL;
         btnTextCol = HALEHOUND_GUNMETAL;
         btnText = "NO TARGET";
     } else {

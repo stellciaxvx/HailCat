@@ -356,27 +356,27 @@ static void scanCompleteCallback(BLEScanResults results) {
 
 static void drawIconBar() {
     tft.drawLine(0, 19, SCREEN_WIDTH, 19, HALEHOUND_MAGENTA);
-    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, 20, SCREEN_WIDTH, 16, HALEHOUND_PANEL);
     for (int i = 0; i < BSNIFF_ICON_NUM; i++) {
         uint16_t color = HALEHOUND_MAGENTA;
         // Use HALEHOUND_MAGENTA (Electric Blue 0x041F) for active — CYAN and HOTPINK are same color (0xF81F)
         if (i == 1 && scanning) color = HALEHOUND_MAGENTA;    // Scan toggle ELECTRIC BLUE when active
-        if (i == 1 && !scanning) color = HALEHOUND_GUNMETAL;  // Scan toggle dim when stopped
+        if (i == 1 && !scanning) color = HALEHOUND_PANEL;  // Scan toggle dim when stopped
         if (i == 5 && scanning) color = HALEHOUND_MAGENTA;    // BLE pulse ELECTRIC BLUE when active
-        if (i == 5 && !scanning) color = HALEHOUND_GUNMETAL;  // BLE pulse dim when stopped
+        if (i == 5 && !scanning) color = HALEHOUND_PANEL;  // BLE pulse dim when stopped
         tft.drawBitmap(bsniffIconX[i], 20, bsniffIcons[i], BSNIFF_ICON_SIZE, BSNIFF_ICON_SIZE, color);
     }
     tft.drawLine(0, 36, SCREEN_WIDTH, 36, HALEHOUND_HOTPINK);
 
     // Scan status text next to play icon
     tft.setTextSize(1);
-    tft.fillRect(35, 22, 18, 10, HALEHOUND_GUNMETAL);
+    tft.fillRect(35, 22, 18, 10, HALEHOUND_PANEL);
     if (scanning) {
-        tft.setTextColor(HALEHOUND_MAGENTA, HALEHOUND_GUNMETAL);
+        tft.setTextColor(HALEHOUND_MAGENTA, HALEHOUND_PANEL);
         tft.setCursor(35, 23);
         tft.print("ON");
     } else {
-        tft.setTextColor(HALEHOUND_GUNMETAL, HALEHOUND_GUNMETAL);
+        tft.setTextColor(HALEHOUND_GUNMETAL, HALEHOUND_PANEL);
     }
 }
 
@@ -523,7 +523,7 @@ static void drawStatsLine() {
 }
 
 static void drawButtonBar() {
-    tft.fillRect(0, 283, SCREEN_WIDTH, 37, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, 283, SCREEN_WIDTH, 37, HALEHOUND_PANEL);
 
     // BACK button (x=5-42)
     tft.fillRect(5, 288, 37, 25, HALEHOUND_DARK);

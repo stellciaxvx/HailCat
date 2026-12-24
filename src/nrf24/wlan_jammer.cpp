@@ -155,7 +155,7 @@ static unsigned long jamLastAnim = 0;
 
 static void drawJamIconBar() {
     tft.drawLine(0, ICON_BAR_TOP, SCREEN_WIDTH, ICON_BAR_TOP, HALEHOUND_MAGENTA);
-    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_GUNMETAL);
+    tft.fillRect(0, ICON_BAR_Y, SCREEN_WIDTH, ICON_BAR_H, HALEHOUND_PANEL);
     for (int i = 0; i < JAM_ICON_NUM; i++) {
         if (jamIcons[i] != NULL) {
             tft.drawBitmap(jamIconX[i], ICON_BAR_Y, jamIcons[i], 16, 16, HALEHOUND_MAGENTA);
@@ -341,8 +341,8 @@ static void drawJammerDisplay() {
                 int x = JAM_GRAPH_X + (i * JAM_GRAPH_WIDTH / JAM_NUM_BARS);
                 int barH = 8 + (i % 5) * 2;  // Slight variation
                 int barY = JAM_GRAPH_Y + JAM_GRAPH_HEIGHT - barH - 10;
-                tft.drawFastVLine(x, barY, barH, HALEHOUND_GUNMETAL);
-                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_GUNMETAL);
+                tft.drawFastVLine(x, barY, barH, HALEHOUND_PANEL);
+                tft.drawFastVLine(x + 1, barY, barH, HALEHOUND_PANEL);
             }
 
             // Standby text
@@ -457,7 +457,7 @@ static void drawJammerSkulls() {
                 color = tft.color565(r, g, b);
             }
         } else {
-            color = HALEHOUND_GUNMETAL;  // Gray when inactive
+            color = HALEHOUND_PANEL;  // Gray when inactive
         }
 
         tft.drawBitmap(x, JAM_SKULL_Y, jamSkulls[i], 16, 16, color);
