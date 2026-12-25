@@ -60,6 +60,19 @@ struct GPSData {
 // Initialize GPS module - call once at startup
 void gpsSetup();
 
+// Auto-scan state (visible to the Radio Test tool)
+extern bool gpsInitialized;
+extern int gpsActivePin;
+extern int gpsActiveBaud;
+
+typedef void (*GpsScanProgressFn)(int index, int total, const char* label, uint32_t chars);
+typedef void (*GpsScanBeforeFn)(int index, int total, const char* label);
+
+// Runs the pin/baud auto-scan. before() fires before each attempt, progress() after.
+// Locks pin/baud and sets gpsInitialized on the first hit. On failure it keeps the
+// previous lock and reopens its UART when one existed.
+bool gpsScanAndLock(GpsScanProgressFn progress, GpsScanBeforeFn before = nullptr);
+
 // ═══════════════════════════════════════════════════════════════════════════
 // GPS SCREEN FUNCTIONS
 // ═══════════════════════════════════════════════════════════════════════════

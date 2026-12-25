@@ -25,6 +25,7 @@
 #include "loot_manager.h"
 #include "rfid_attacks.h"
 #include "jam_detect.h"
+#include "file_server.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // HailCat submenu touch routing - moved verbatim from main.ino (Stage 2)
@@ -1126,9 +1127,16 @@ void handleToolsSubmenuTouch() {
                 break;
             }
 
-            // Radio Test - SPI radio hardware verification
+            // Radio Test - NRF24 / CC1101 / GPS / PN532 verification
             if (current_submenu_index == 4) {
                 radioTestScreen();
+                returnToSubmenu();
+                break;
+            }
+
+            // File Server - web file manager over WiFi
+            if (current_submenu_index == 5) {
+                fileServerScreen();
                 returnToSubmenu();
                 break;
             }
@@ -1210,6 +1218,9 @@ void handleSettingsSubmenuTouch() {
                     break;
                 case 11: // Enable Jamming
                     jammingEnableLoop();
+                    break;
+                case 12: // Web Password
+                    webPasswordLoop();
                     break;
             }
 

@@ -3,7 +3,7 @@
 
 // ═══════════════════════════════════════════════════════════════════════════
 // HailCat Radio Test Tool
-// Interactive SPI radio hardware verification (NRF24L01+ and CC1101)
+// Interactive hardware verification (NRF24, CC1101, GPS, PN532)
 // Created: 2026-02-19
 // ═══════════════════════════════════════════════════════════════════════════
 

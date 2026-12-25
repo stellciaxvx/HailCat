@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // HailCat Radio Test Tool
-// Interactive SPI radio hardware verification (NRF24L01+ and CC1101)
-// Tap a radio name to run its test. Results show inline as PASS/FAIL.
+// Interactive hardware verification (NRF24, CC1101, GPS, PN532)
+// Tap a module name to run its test. Results show inline as PASS/FAIL.
 // Includes wiring reference diagrams.
 // Created: 2026-02-19
 // ═══════════════════════════════════════════════════════════════════════════
@@ -12,6 +12,8 @@
 #include "utils.h"
 #include "touch_buttons.h"
 #include "icon.h"
+#include "gps_module.h"
+#include "rfid/rfid_common.h"
 #include <SPI.h>
 #include <TFT_eSPI.h>
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
@@ -26,25 +28,37 @@ extern void drawInoIconBar();
 // SCREEN LAYOUT CONSTANTS
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Title at Y=60 (drawGlitchTitle)
-// NRF24 button:   Y=85..108
-// NRF24 status:   Y=110 (two lines: result + troubleshoot hint)
-// CC1101 button:  Y=140..163
-// CC1101 status:  Y=165 (two lines)
-// Wiring button:  Y=200..223
-// Hint:           Y=230
+// Title at Y=60 (drawGlitchTitle ink is about 32..68)
+// NRF24 button:   Y=74..93
+// NRF24 status:   Y=96 (result + troubleshoot hint at 108)
+// CC1101 button:  Y=120..139
+// CC1101 status:  Y=142 (hint 154)
+// GPS button:     Y=166..185
+// GPS status:     Y=188 (hint 200)
+// PN532 button:   Y=212..231
+// PN532 status:   Y=234 (hint 246)
+// Wiring button:  Y=264..283
+// Hint:           Y=290
 
-#define RT_NRF_BTN_Y     SCALE_Y(85)
-#define RT_NRF_BTN_H     SCALE_H(23)
-#define RT_NRF_STATUS_Y  SCALE_Y(110)
-#define RT_NRF_HINT_Y    SCALE_Y(122)
-#define RT_CC_BTN_Y      SCALE_Y(140)
-#define RT_CC_BTN_H      SCALE_H(23)
-#define RT_CC_STATUS_Y   SCALE_Y(165)
-#define RT_CC_HINT_Y     SCALE_Y(177)
-#define RT_WIRE_BTN_Y    SCALE_Y(200)
-#define RT_WIRE_BTN_H    SCALE_H(23)
-#define RT_HINT_Y        SCALE_Y(230)
+#define RT_NRF_BTN_Y     SCALE_Y(74)
+#define RT_NRF_BTN_H     SCALE_H(20)
+#define RT_NRF_STATUS_Y  SCALE_Y(96)
+#define RT_NRF_HINT_Y    SCALE_Y(108)
+#define RT_CC_BTN_Y      SCALE_Y(120)
+#define RT_CC_BTN_H      SCALE_H(20)
+#define RT_CC_STATUS_Y   SCALE_Y(142)
+#define RT_CC_HINT_Y     SCALE_Y(154)
+#define RT_GPS_BTN_Y     SCALE_Y(166)
+#define RT_GPS_BTN_H     SCALE_H(20)
+#define RT_GPS_STATUS_Y  SCALE_Y(188)
+#define RT_GPS_HINT_Y    SCALE_Y(200)
+#define RT_PN532_BTN_Y   SCALE_Y(212)
+#define RT_PN532_BTN_H   SCALE_H(20)
+#define RT_PN532_STATUS_Y SCALE_Y(234)
+#define RT_PN532_HINT_Y  SCALE_Y(246)
+#define RT_WIRE_BTN_Y    SCALE_Y(264)
+#define RT_WIRE_BTN_H    SCALE_H(20)
+#define RT_HINT_Y        SCALE_Y(290)
 #define RT_BTN_X          10
 #define RT_BTN_W         (SCREEN_WIDTH - 20)
 
@@ -92,6 +106,9 @@ static void deselectAllCS() {
     pinMode(CC1101_CS, OUTPUT);   digitalWrite(CC1101_CS, HIGH);
     pinMode(NRF24_CSN, OUTPUT);   digitalWrite(NRF24_CSN, HIGH);
     pinMode(NRF24_CE, OUTPUT);    digitalWrite(NRF24_CE, LOW);
+#if CYD_HAS_PN532
+    pinMode(PN532_CS, OUTPUT);    digitalWrite(PN532_CS, HIGH);
+#endif
 }
 
 static void spiReset4MHz() {
@@ -242,6 +259,74 @@ static void runCC1101Test(int statusY, int hintY) {
         drawStatusLine(statusY, msg, TFT_RED);
         drawStatusLine(hintY, "Check MISO (GPIO 19) solder joint", TFT_YELLOW);
     }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// GPS TEST - same auto-scan as gpsSetup(), re-runnable
+// ═══════════════════════════════════════════════════════════════════════════
+
+static void rtGpsScanBefore(int index, int total, const char* label) {
+    char msg[64];
+    snprintf(msg, sizeof(msg), "Try %d/%d: %s", index + 1, total, label);
+    drawStatusLine(RT_GPS_STATUS_Y, msg, HALEHOUND_MAGENTA);
+}
+
+static void rtGpsScanProgress(int index, int total, const char* label, uint32_t chars) {
+    (void)index;
+    (void)total;
+    (void)label;
+    char msg[32];
+    if (chars > 10) {
+        snprintf(msg, sizeof(msg), "FOUND! %lu chars", (unsigned long)chars);
+        drawStatusLine(RT_GPS_HINT_Y, msg, HALEHOUND_GREEN_OK);
+    } else {
+        snprintf(msg, sizeof(msg), "No data (%lu chars)", (unsigned long)chars);
+        drawStatusLine(RT_GPS_HINT_Y, msg, HALEHOUND_GUNMETAL);
+    }
+}
+
+static void runGpsTest(int statusY, int hintY) {
+    drawTestingIndicator(statusY);
+    Serial.end();
+    delay(50);
+
+    bool locked = gpsScanAndLock(rtGpsScanProgress, rtGpsScanBefore);
+
+    if (locked) {
+        char msg[48];
+        snprintf(msg, sizeof(msg), "PASS  LOCKED GPIO%d @ %d", gpsActivePin, gpsActiveBaud);
+        drawStatusLine(statusY, msg, HALEHOUND_GREEN_OK);
+    } else {
+        drawStatusLine(statusY, "FAIL  No GPS data", HALEHOUND_RED);
+        drawStatusLine(hintY, "Check GPS wiring & power", HALEHOUND_YELLOW);
+    }
+    // Leave Serial ended — GPIO1 (UART0 TX) is wired to GPS RX
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PN532 TEST - software SPI RFID reader
+// ═══════════════════════════════════════════════════════════════════════════
+
+static void runPn532Test(int statusY, int hintY) {
+    drawTestingIndicator(statusY);
+    deselectAllCS();
+
+#if CYD_HAS_PN532
+    if (pn532Init()) {
+        char msg[48];
+        snprintf(msg, sizeof(msg), "PASS  PN532 FW %d.%d", pn532_fw_major, pn532_fw_minor);
+        drawStatusLine(statusY, msg, TFT_GREEN);
+        tft.fillRect(0, hintY, SCREEN_WIDTH, 12, TFT_BLACK);
+    } else {
+        drawStatusLine(statusY, "FAIL  No PN532 detected", TFT_RED);
+        char hint[48];
+        snprintf(hint, sizeof(hint), "Check CS GPIO%d | DIP CH1=OFF CH2=ON", PN532_CS);
+        drawStatusLine(hintY, hint, TFT_YELLOW);
+    }
+    pn532Cleanup();
+#else
+    drawStatusLine(statusY, "FAIL  PN532 not built", TFT_RED);
+#endif
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -743,11 +828,19 @@ static void drawMainScreen() {
     drawRadioButton(RT_CC_BTN_Y, RT_CC_BTN_H, "[ CC1101 ]", HALEHOUND_MAGENTA);
     drawStatusLine(RT_CC_STATUS_Y, "Status: --", HALEHOUND_GUNMETAL);
 
+    // GPS button and status
+    drawRadioButton(RT_GPS_BTN_Y, RT_GPS_BTN_H, "[ GPS ]", HALEHOUND_MAGENTA);
+    drawStatusLine(RT_GPS_STATUS_Y, "Status: --", HALEHOUND_GUNMETAL);
+
+    // PN532 button and status
+    drawRadioButton(RT_PN532_BTN_Y, RT_PN532_BTN_H, "[ PN532 ]", HALEHOUND_MAGENTA);
+    drawStatusLine(RT_PN532_STATUS_Y, "Status: --", HALEHOUND_GUNMETAL);
+
     // Wiring reference button
     drawRadioButton(RT_WIRE_BTN_Y, RT_WIRE_BTN_H, "[ WIRING ]", HALEHOUND_HOTPINK);
 
     // Hint
-    drawCenteredText(RT_HINT_Y, "Tap radio to test", HALEHOUND_HOTPINK, 1);
+    drawCenteredText(RT_HINT_Y, "Tap module to test", HALEHOUND_HOTPINK, 1);
 }
 
 void radioTestScreen() {
@@ -785,6 +878,34 @@ void radioTestScreen() {
             drawRadioButton(RT_CC_BTN_Y, RT_CC_BTN_H, "[ CC1101 ]", HALEHOUND_MAGENTA);
 
             runCC1101Test(RT_CC_STATUS_Y, RT_CC_HINT_Y);
+
+            tft.fillRect(0, RT_HINT_Y, SCREEN_WIDTH, 14, TFT_BLACK);
+            drawCenteredText(RT_HINT_Y, "Tap again to re-test", HALEHOUND_GUNMETAL, 1);
+
+            delay(300);  // Debounce
+        }
+
+        // Check GPS button tap
+        if (isTouchInArea(RT_BTN_X, RT_GPS_BTN_Y, RT_BTN_W, RT_GPS_BTN_H)) {
+            drawRadioButton(RT_GPS_BTN_Y, RT_GPS_BTN_H, "[ GPS ]", TFT_WHITE);
+            delay(100);
+            drawRadioButton(RT_GPS_BTN_Y, RT_GPS_BTN_H, "[ GPS ]", HALEHOUND_MAGENTA);
+
+            runGpsTest(RT_GPS_STATUS_Y, RT_GPS_HINT_Y);
+
+            tft.fillRect(0, RT_HINT_Y, SCREEN_WIDTH, 14, TFT_BLACK);
+            drawCenteredText(RT_HINT_Y, "Tap again to re-test", HALEHOUND_GUNMETAL, 1);
+
+            delay(300);  // Debounce
+        }
+
+        // Check PN532 button tap
+        if (isTouchInArea(RT_BTN_X, RT_PN532_BTN_Y, RT_BTN_W, RT_PN532_BTN_H)) {
+            drawRadioButton(RT_PN532_BTN_Y, RT_PN532_BTN_H, "[ PN532 ]", TFT_WHITE);
+            delay(100);
+            drawRadioButton(RT_PN532_BTN_Y, RT_PN532_BTN_H, "[ PN532 ]", HALEHOUND_MAGENTA);
+
+            runPn532Test(RT_PN532_STATUS_Y, RT_PN532_HINT_Y);
 
             tft.fillRect(0, RT_HINT_Y, SCREEN_WIDTH, 14, TFT_BLACK);
             drawCenteredText(RT_HINT_Y, "Tap again to re-test", HALEHOUND_GUNMETAL, 1);

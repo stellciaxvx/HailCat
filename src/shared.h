@@ -33,6 +33,9 @@ extern bool cc1101_pa_module;       // E07-433M20S PA module active (persisted i
 // JAMMING ATTACKS MASTER SWITCH
 extern bool jamming_enabled;        // Jamming Attack submenu enabled (persisted in EEPROM)
 
+// WEB FILE SERVER PASSWORD
+extern char web_password[33];       // AP WPA2 passphrase / web password (persisted in EEPROM)
+
 // BATTERY SENSE STATE
 extern uint16_t batteryDividerX10;  // Battery divider ratio × 10 (20 = 2.0:1)
 

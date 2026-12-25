@@ -126,7 +126,8 @@ HailCat v0.1.0
 │   ├── CC1101 Module .......... Standard / E07 PA module toggle
 │   ├── About .................. Full-screen about page with armed module list
 │   ├── Battery Divider ........ ADC ratio for the battery sense (presets)
-│   └── Enable Jamming ......... Allow Jamming Attack modules (default off)
+│   ├── Enable Jamming ......... Allow Jamming Attack modules (default off)
+│   └── Web Password ........... AP WPA2 / web server password (default hailcatfs)
 │
 ├── RFID (PN532) ──────────────────────────────────────────
 │   ├── NFC Scanner ............ Detect & identify cards in range
@@ -167,7 +168,8 @@ HailCat v0.1.0
     ├── Update Firmware ........ Flash .bin from SD card
     ├── Touch Calibrate ........ Touchscreen recalibration
     ├── GPS .................... Live satellite view & NMEA data
-    └── Radio Test ............. SPI radio hardware verification
+    ├── Radio Test ............. NRF24 / CC1101 / GPS / PN532 verification
+    └── File Server ............ Web file manager over WiFi (AP or STA)
 ```
 
 **Pagination:** submenus show 10 items per page. The fixed `Back to Main Menu` row at the
@@ -421,7 +423,13 @@ HailCat/
 | Update Firmware    | Flash a new firmware `.bin` file directly from the SD card without a computer.|
 | Touch Calibrate    | Interactive 4-corner touchscreen calibration tool.|
 | GPS                | Live GPS satellite view with NMEA data parsing via TinyGPSPlus.|
-| Radio Test         | Interactive SPI hardware verification tool for NRF24L01+ and CC1101 radios.|
+| Radio Test         | Interactive hardware verification tool for NRF24L01+, CC1101, GPS, and PN532 modules.|
+| File Server        | Web file manager over WiFi. Creates the `HailCat-FS` access point (WPA2, default password `hailcatfs`) or joins an existing network, then serves the SD card in a browser.|
+
+##### Web File Server:
+Select **Tools > File Server** on the device. Choose **START ACCESS POINT** (SSID `HailCat-FS`, WPA2 with the Web Password, IP `192.168.4.1`) or **CONNECT TO WiFi** (scan, pick a network, enter its password, then use the DHCP address).
+
+While the server runs the device screen shows the mode, URL, password (AP mode only), joined SSID (STA mode only), connected clients and requests served. Open the URL in a browser on a phone or computer on the same network to browse the SD card: expandable file tree, text preview, file details, download, upload (drag and drop), rename, copy, cut, paste, delete and new folder. The page takes its colours from the active Color Mode. Back on the device stops the server.
 
 </details>
 
@@ -483,12 +491,18 @@ ADC ratio for the on-board battery sense (E32R28T / E32R35T). Presets: 1.0, 1.5,
 <summary><strong>Enable Jamming</strong></summary>
 Master switch for the Jamming Attack submenu. Default off. When off, every Attack module refuses to open and shows "Jamming Disabled, You can change this in settings". Detect modules remain available. Saved to EEPROM.
 </details>
+<details>
+<summary><strong>Web Password</strong></summary>
+Passphrase used for the web file server and its `HailCat-FS` WPA2 access point. Default `hailcatfs`. Minimum 8 characters, maximum 32 printable characters. Saved to EEPROM; tap CHANGE to enter a new one with the on-screen keyboard.
+</details>
 
 ---
 
 <h2 align="center">--- Navigation ---</h2>
 
 The CYD has no physical buttons except BOOT (GPIO 0). All navigation is touchscreen-based.
+
+> [!NOTE] all art used in this project is *hand drawn* by me or my gf btw B))
 
 ### Main Menu
 

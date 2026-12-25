@@ -4,6 +4,7 @@
 
 #local files (notes, mockups etc)
 Local/
+docs/.obsidian/
 
 # Backup files
 *.bak

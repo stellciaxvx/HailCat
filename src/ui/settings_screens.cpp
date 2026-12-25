@@ -3,6 +3,7 @@
 #include "utils.h"
 #include "touch_buttons.h"
 #include "icon.h"
+#include "text_input.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // HailCat settings screens - moved verbatim from main.ino (Stage 2)
@@ -647,6 +648,96 @@ void jammingEnableLoop() {
             saveSettings();
             displayJammingEnable();
             delay(300);
+        }
+
+        delay(50);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// WEB PASSWORD (AP WPA2 passphrase / web server password)
+// ═══════════════════════════════════════════════════════════════════════════
+
+static const int WP_BOX_X = SCALE_X(20);
+static const int WP_BOX_Y = SCALE_Y(115);
+static const int WP_BOX_W = SCREEN_WIDTH - 2 * SCALE_X(20);
+static const int WP_BOX_H = SCALE_H(45);
+static const int WP_BTN_X = SCALE_X(50);
+static const int WP_BTN_Y = SCALE_Y(225);
+static const int WP_BTN_W = SCALE_W(140);
+static const int WP_BTN_H = SCALE_H(45);
+
+void displayWebPassword() {
+    tft.fillScreen(HALEHOUND_BLACK);
+    drawStatusBar();
+    drawInoIconBar();
+
+    drawGlitchTitle(SCALE_Y(55), "PASSWORD");
+    drawGlitchStatus(SCALE_Y(88), "WEB FILE SERVER", HALEHOUND_HOTPINK);
+
+    tft.drawRoundRect(WP_BOX_X, WP_BOX_Y, WP_BOX_W, WP_BOX_H, 6, HALEHOUND_MAGENTA);
+    tft.setTextSize(1);
+    tft.setTextColor(HALEHOUND_HOTPINK, HALEHOUND_BLACK);
+    int tw = strlen(web_password) * 6;
+    tft.setCursor(WP_BOX_X + (WP_BOX_W - tw) / 2, WP_BOX_Y + (WP_BOX_H - 8) / 2);
+    tft.print(web_password);
+
+    tft.setTextColor(HALEHOUND_GUNMETAL);
+    tft.setCursor(SCALE_X(20), SCALE_Y(172));
+    tft.print("AP WPA2 passphrase.");
+    tft.setCursor(SCALE_X(20), SCALE_Y(184));
+    tft.print("8-32 printable chars.");
+
+    tft.fillRoundRect(WP_BTN_X, WP_BTN_Y, WP_BTN_W, WP_BTN_H, 6, HALEHOUND_DARK);
+    tft.drawRoundRect(WP_BTN_X, WP_BTN_Y, WP_BTN_W, WP_BTN_H, 6, HALEHOUND_MAGENTA);
+    tft.setTextSize(2);
+    tft.setTextColor(HALEHOUND_MAGENTA);
+    const char* label = "CHANGE";
+    int lw = strlen(label) * 12;
+    tft.setCursor(WP_BTN_X + (WP_BTN_W - lw) / 2, WP_BTN_Y + (WP_BTN_H - 16) / 2);
+    tft.print(label);
+}
+
+void webPasswordLoop() {
+    displayWebPassword();
+
+    while (!feature_exit_requested) {
+        touchButtonsUpdate();
+
+        if (isInoBackTapped() || buttonPressed(BTN_BACK) || buttonPressed(BTN_BOOT)) {
+            feature_exit_requested = true;
+            saveSettings();
+            break;
+        }
+
+        if (isTouchInArea(WP_BTN_X, WP_BTN_Y, WP_BTN_W, WP_BTN_H)) {
+            delay(200);
+            char buf[33];
+            strncpy(buf, web_password, 32);
+            buf[32] = '\0';
+            if (textInputScreen("New Web Password", buf, 32, false)) {
+                size_t len = strlen(buf);
+                bool valid = (len >= 8 && len <= 32);
+                for (size_t i = 0; valid && i < len; i++) {
+                    unsigned char c = (unsigned char)buf[i];
+                    if (c < 0x20 || c > 0x7E) valid = false;
+                }
+                if (valid) {
+                    strncpy(web_password, buf, 32);
+                    web_password[32] = '\0';
+                    saveSettings();
+                    displayWebPassword();
+                } else {
+                    displayWebPassword();
+                    drawCenteredText(SCALE_Y(205), "MIN 8 CHARS, MAX 32", HALEHOUND_HOTPINK, 1);
+                    delay(1400);
+                    displayWebPassword();
+                }
+            } else {
+                displayWebPassword();
+            }
+            delay(150);
+            waitForTouchRelease();
         }
 
         delay(50);

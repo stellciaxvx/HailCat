@@ -30,11 +30,11 @@ extern TFT_eSPI tft;
 static TinyGPSPlus gps;
 static HardwareSerial gpsSerial(2);     // UART2 — pin determined by auto-scan
 static GPSData currentData;
-static bool gpsInitialized = false;
+bool gpsInitialized = false;
 static unsigned long lastUpdateTime = 0;
 static unsigned long lastDisplayUpdate = 0;
 static unsigned long lastPulseUpdate = 0;
-static int gpsActivePin = -1;           // Which GPIO ended up working
+int gpsActivePin = -1;           // Which GPIO ended up working
 
 // Raw data capture — last 32 chars from UART2 for diagnostics
 static char gpsRawBuf[33];             // circular capture buffer + null
@@ -42,7 +42,8 @@ static int gpsRawIdx = 0;
 static uint32_t gpsDollarCount = 0;    // '$' chars seen (NMEA sentence starts)
 static uint32_t gpsPassedCount = 0;    // valid checksum sentences
 static uint32_t gpsSatUpdates = 0;     // how many times gps.satellites.isUpdated() fired
-static int gpsActiveBaud = 9600;        // Which baud rate worked
+int gpsActiveBaud = 9600;        // Which baud rate worked
+
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ICON BAR
@@ -605,6 +606,78 @@ static uint32_t tryGPSPin(int pin, int baud, int timeoutMs) {
     return gps.charsProcessed() - charsBefore;
 }
 
+// Pin/baud combos to try — GPIO3 (P1 connector) first
+struct GpsScanEntry { int pin; int baud; const char* label; };
+static const GpsScanEntry GPS_SCAN_ENTRIES[] = {
+    { 3,  9600,  "P1 RX (GPIO3) @ 9600"   },
+    { 3,  38400, "P1 RX (GPIO3) @ 38400"  },
+    { 26, 9600,  "GPIO26 (spk) @ 9600"    },
+    { 26, 38400, "GPIO26 (spk) @ 38400"   },
+    { 1,  9600,  "P1 TX (GPIO1) @ 9600"   },
+};
+static const int GPS_SCAN_COUNT = sizeof(GPS_SCAN_ENTRIES) / sizeof(GPS_SCAN_ENTRIES[0]);
+
+bool gpsScanAndLock(GpsScanProgressFn progress, GpsScanBeforeFn before) {
+    int oldPin = gpsActivePin;
+    int oldBaud = gpsActiveBaud;
+    bool oldInitialized = gpsInitialized;
+
+    for (int i = 0; i < GPS_SCAN_COUNT; i++) {
+        const GpsScanEntry& e = GPS_SCAN_ENTRIES[i];
+        if (before) before(i, GPS_SCAN_COUNT, e.label);
+        uint32_t chars = tryGPSPin(e.pin, e.baud, 2500);
+        if (progress) progress(i, GPS_SCAN_COUNT, e.label, chars);
+        if (chars > 10) {
+            gpsActivePin = e.pin;
+            gpsActiveBaud = e.baud;
+            gpsInitialized = true;
+            return true;
+        }
+    }
+
+    if (oldInitialized && oldPin >= 0) {
+        gpsSerial.end();
+        delay(50);
+        gpsSerial.begin(oldBaud, SERIAL_8N1, oldPin, -1);
+        delay(50);
+        while (gpsSerial.available()) gpsSerial.read();
+    } else {
+        gpsSerial.end();
+        delay(50);
+    }
+    return false;
+}
+
+static void gpsSetupScanBefore(int index, int total, const char* label) {
+    // Show current attempt
+    tft.fillRect(0, SCALE_Y(110), SCREEN_WIDTH, SCALE_H(60), TFT_BLACK);
+    tft.setTextSize(1);
+    tft.setTextColor(HALEHOUND_MAGENTA);
+    tft.setCursor(SCALE_X(10), SCALE_Y(115));
+    tft.printf("Try %d/%d: %s", index + 1, total, label);
+
+    // Progress bar
+    int barW = (SCREEN_WIDTH - SCALE_X(20)) * (index + 1) / total;
+    tft.fillRect(SCALE_X(10), SCALE_Y(135), SCREEN_WIDTH - SCALE_X(20), SCALE_H(8), HALEHOUND_DARK);
+    tft.fillRect(SCALE_X(10), SCALE_Y(135), barW, SCALE_H(8), HALEHOUND_HOTPINK);
+}
+
+static void gpsSetupScanProgress(int index, int total, const char* label, uint32_t chars) {
+    (void)index;
+    (void)total;
+    (void)label;
+    // Show result for this attempt
+    tft.setCursor(SCALE_X(10), SCALE_Y(150));
+    if (chars > 10) {
+        tft.setTextColor(HALEHOUND_GREEN_OK);
+        tft.printf("FOUND! %lu chars", (unsigned long)chars);
+        delay(1000);
+    } else {
+        tft.setTextColor(HALEHOUND_GUNMETAL);
+        tft.printf("No data (%lu chars)", (unsigned long)chars);
+    }
+}
+
 void gpsSetup() {
     if (gpsInitialized) return;
 
@@ -619,55 +692,14 @@ void gpsSetup() {
 
     drawCenteredText(SCALE_Y(80), "SCANNING GPS...", HALEHOUND_HOTPINK, 2);
 
-    // Pin/baud combos to try — GPIO3 (P1 connector) first
-    struct ScanEntry { int pin; int baud; const char* label; };
-    ScanEntry scans[] = {
-        { 3,  9600,  "P1 RX (GPIO3) @ 9600"   },
-        { 3,  38400, "P1 RX (GPIO3) @ 38400"  },
-        { 26, 9600,  "GPIO26 (spk) @ 9600"    },
-        { 26, 38400, "GPIO26 (spk) @ 38400"   },
-        { 1,  9600,  "P1 TX (GPIO1) @ 9600"   },
-    };
-    int numScans = 5;
-
     gpsActivePin = -1;
     gpsActiveBaud = 9600;
 
-    for (int i = 0; i < numScans; i++) {
-        // Show current attempt
-        tft.fillRect(0, SCALE_Y(110), SCREEN_WIDTH, SCALE_H(60), TFT_BLACK);
-        tft.setTextSize(1);
-        tft.setTextColor(HALEHOUND_MAGENTA);
-        tft.setCursor(SCALE_X(10), SCALE_Y(115));
-        tft.printf("Try %d/%d: %s", i + 1, numScans, scans[i].label);
-
-        // Progress bar
-        int barW = (SCREEN_WIDTH - SCALE_X(20)) * (i + 1) / numScans;
-        tft.fillRect(SCALE_X(10), SCALE_Y(135), SCREEN_WIDTH - SCALE_X(20), SCALE_H(8), HALEHOUND_DARK);
-        tft.fillRect(SCALE_X(10), SCALE_Y(135), barW, SCALE_H(8), HALEHOUND_HOTPINK);
-
-        uint32_t chars = tryGPSPin(scans[i].pin, scans[i].baud, 2500);
-
-        // Show result for this attempt
-        tft.setCursor(SCALE_X(10), SCALE_Y(150));
-        if (chars > 10) {
-            tft.setTextColor(HALEHOUND_GREEN_OK);
-            tft.printf("FOUND! %lu chars", (unsigned long)chars);
-
-            gpsActivePin = scans[i].pin;
-            gpsActiveBaud = scans[i].baud;
-
-            delay(1000);
-            break;
-        } else {
-            tft.setTextColor(HALEHOUND_GUNMETAL);
-            tft.printf("No data (%lu chars)", (unsigned long)chars);
-        }
-    }
+    bool locked = gpsScanAndLock(gpsSetupScanProgress, gpsSetupScanBefore);
 
     // Show final result
     tft.fillRect(0, SCALE_Y(170), SCREEN_WIDTH, SCALE_H(40), TFT_BLACK);
-    if (gpsActivePin >= 0) {
+    if (locked) {
         char resultBuf[40];
         snprintf(resultBuf, sizeof(resultBuf), "LOCKED: GPIO%d @ %d", gpsActivePin, gpsActiveBaud);
         drawCenteredText(SCALE_Y(180), resultBuf, HALEHOUND_GREEN_OK, 1);

@@ -75,6 +75,9 @@ bool cc1101_pa_module = false;      // E07 PA module active (persisted in EEPROM
 // Jamming attacks master switch (persisted in EEPROM)
 bool jamming_enabled = false;
 
+// Web file server password (persisted in EEPROM)
+char web_password[33] = "hailcatfs";
+
 // ═══════════════════════════════════════════════════════════════════════════
 // PIN LOCK SCREEN - Blocks until correct PIN entered
 // ═══════════════════════════════════════════════════════════════════════════

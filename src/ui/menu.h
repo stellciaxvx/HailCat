@@ -53,10 +53,10 @@ const int jamming_attack_NUM_SUBMENU_ITEMS = 9;
 const int jamming_detect_NUM_SUBMENU_ITEMS = 4;
 // SIGINT Submenu - 4 items
 const int sigint_NUM_SUBMENU_ITEMS = 4;
-// Tools Submenu - 5 items
-const int tools_NUM_SUBMENU_ITEMS = 5;
-// Settings Submenu - 12 items
-const int settings_NUM_SUBMENU_ITEMS = 12;
+// Tools Submenu - 6 items
+const int tools_NUM_SUBMENU_ITEMS = 6;
+// Settings Submenu - 13 items
+const int settings_NUM_SUBMENU_ITEMS = 13;
 // Counter Surveillance Submenu - 2 items
 const int counter_NUM_SUBMENU_ITEMS = 2;
 

@@ -388,7 +388,11 @@ struct Settings {
     uint8_t cc1101PaModule;    // 0 = standard HW-863, 1 = E07-433M20S PA module
     uint16_t batteryDividerX10;  // Battery divider ratio × 10 (e.g. 20 = 2.0:1)
     uint8_t jammingEnabled;    // 0 = off, 1 = Jamming attacks enabled
+    char webPassword[33];      // Web server / AP WPA2 passphrase (32 chars + NUL)
 };
+
+static_assert(sizeof(Settings) <= 100,
+              "Settings must stay under EEPROM_PROFILE_START (100)");
 
 static Settings settings;
 
@@ -419,6 +423,8 @@ void saveSettings() {
     settings.cc1101PaModule = cc1101_pa_module ? 1 : 0;
     settings.batteryDividerX10 = batteryDividerX10;
     settings.jammingEnabled = jamming_enabled ? 1 : 0;
+    strncpy(settings.webPassword, web_password, 32);
+    settings.webPassword[32] = 0;
 
     EEPROM.begin(EEPROM_SIZE);
     EEPROM.put(0, settings);
@@ -458,6 +464,7 @@ void loadSettings() {
         settings.cc1101PaModule = 0;   // Standard CC1101 (no PA control)
         settings.batteryDividerX10 = 20; // 2.0:1 — measured E32R28T divider
         settings.jammingEnabled = 0;   // Jamming attacks disabled by default
+        strcpy(settings.webPassword, "hailcatfs");
 
         // Apply defaults to globals so they're not left uninitialized
         brightness_level = settings.brightness;
@@ -467,6 +474,7 @@ void loadSettings() {
         cc1101_pa_module = false;
         batteryDividerX10 = 20;
         jamming_enabled = false;
+        strcpy(web_password, "hailcatfs");
 
         // Write defaults to EEPROM immediately — prevents re-triggering on every boot
         EEPROM.begin(EEPROM_SIZE);
@@ -488,6 +496,22 @@ void loadSettings() {
         device_pin = (settings.devicePin <= 9999) ? settings.devicePin : 0;
         cc1101_pa_module = (settings.cc1101PaModule == 1);
         jamming_enabled = (settings.jammingEnabled == 1);
+
+        // Older EEPROMs have garbage after jammingEnabled; validate before use
+        bool pwOk = false;
+        if (memchr(settings.webPassword, '\0', sizeof(settings.webPassword)) != NULL) {
+            size_t len = strlen(settings.webPassword);
+            if (len >= 8 && len <= 32) {
+                pwOk = true;
+                for (size_t i = 0; i < len; i++) {
+                    unsigned char c = (unsigned char)settings.webPassword[i];
+                    if (c < 0x20 || c > 0x7E) { pwOk = false; break; }
+                }
+            }
+        }
+        if (!pwOk) strcpy(settings.webPassword, "hailcatfs");
+        strcpy(web_password, settings.webPassword);
+
         // Validate divider — allow 1.0 .. 10.0 (stored ×10), fallback to the E32R28T default
         batteryDividerX10 = (settings.batteryDividerX10 >= 10 && settings.batteryDividerX10 <= 100)
                             ? settings.batteryDividerX10 : 20;

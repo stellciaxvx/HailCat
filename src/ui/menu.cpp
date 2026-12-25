@@ -207,7 +207,8 @@ const char *tools_submenu_items[tools_NUM_SUBMENU_ITEMS] = {
     "Update Firmware",
     "Touch Calibrate",
     "GPS",
-    "Radio Test"
+    "Radio Test",
+    "File Server"
 };
 
 const unsigned char *tools_submenu_icons[tools_NUM_SUBMENU_ITEMS] = {
@@ -215,7 +216,8 @@ const unsigned char *tools_submenu_icons[tools_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_follow,
     bitmap_icon_stat,
     bitmap_icon_antenna,
-    bitmap_icon_signal
+    bitmap_icon_signal,
+    bitmap_icon_sdcard
 };
 
 const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
@@ -230,7 +232,8 @@ const char *settings_submenu_items[settings_NUM_SUBMENU_ITEMS] = {
     "CC1101 Module",
     "About",
     "Battery Divider",
-    "Enable Jamming"
+    "Enable Jamming",
+    "Web Password"
 };
 
 const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
@@ -245,7 +248,8 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_antenna,
     bitmap_icon_skull_about,    // About - same icon the main menu used
     bitmap_icon_led,
-    bitmap_icon_jammer          // Enable Jamming
+    bitmap_icon_jammer,         // Enable Jamming
+    bitmap_icon_key             // Web Password
 };
 
 const char *counter_submenu_items[counter_NUM_SUBMENU_ITEMS] = {

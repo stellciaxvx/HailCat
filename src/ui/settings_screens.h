@@ -22,6 +22,7 @@ void colorModeScreen();
 void displayRotationScreen();
 void displayBatteryDivider();
 void displayJammingEnable();
+void displayWebPassword();
 
 // ── Per-screen input loops ──
 void brightnessControlLoop();
@@ -32,6 +33,7 @@ void colorModeLoop();
 void rotationControlLoop();
 void batteryDividerLoop();
 void jammingEnableLoop();
+void webPasswordLoop();
 
 // ── Helpers ──
 int getTimeoutOptionIndex();
