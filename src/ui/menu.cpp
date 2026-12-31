@@ -254,12 +254,14 @@ const unsigned char *settings_submenu_icons[settings_NUM_SUBMENU_ITEMS] = {
 
 const char *counter_submenu_items[counter_NUM_SUBMENU_ITEMS] = {
     "AirTag Detect",
-    "Lunatic Fringe"
+    "Lunatic Fringe",
+    "Axon Detector"
 };
 
 const unsigned char *counter_submenu_icons[counter_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_scanner,        // same icon AirTag Detect used in the hub
-    bitmap_icon_eye             // Lunatic Fringe - distinct from AirTag Detect
+    bitmap_icon_eye,            // Lunatic Fringe - distinct from AirTag Detect
+    bitmap_icon_badge           // Axon Detector
 };
 
 // Draw simple icon bar with back icon - MATCHES ORIGINAL HALEHOUND

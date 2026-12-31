@@ -69,6 +69,8 @@ extern const unsigned char bitmap_icon_ble_jammer[];
 extern const unsigned char bitmap_icon_scanner[];
 // 'snowflake', 16x16px
 extern const unsigned char bitmap_icon_snowflake[];
+// 'badge', 16x16px
+extern const unsigned char bitmap_icon_badge[];
 // 'character', 16x16px
 extern const unsigned char bitmap_icon_character[];
 // 'apple', 16x16px

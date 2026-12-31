@@ -221,6 +221,19 @@ void cleanup();
 }  // namespace LunaticFringe
 
 // ═══════════════════════════════════════════════════════════════════════════
+// AXON DETECT - Police Body-Camera Detection
+// Passive BLE + WiFi scan for Axon / TASER body cameras and other
+// police body-camera brands, graded HIGH / MED / LOW
+// ═══════════════════════════════════════════════════════════════════════════
+
+namespace AxonDetect {
+    void setup();
+    void loop();
+    bool isExitRequested();
+    void cleanup();
+}  // namespace AxonDetect
+
+// ═══════════════════════════════════════════════════════════════════════════
 // PHANTOM FLOOD - Apple FindMy Offline Finding BLE Flood
 // Broadcasts fake FindMy OF advertisements with random 28-byte public keys
 // Each key appears as a unique tracker — floods locationd on nearby iPhones

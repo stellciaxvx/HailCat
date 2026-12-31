@@ -57,8 +57,8 @@ const int sigint_NUM_SUBMENU_ITEMS = 4;
 const int tools_NUM_SUBMENU_ITEMS = 6;
 // Settings Submenu - 13 items
 const int settings_NUM_SUBMENU_ITEMS = 13;
-// Counter Surveillance Submenu - 2 items
-const int counter_NUM_SUBMENU_ITEMS = 2;
+// Counter Surveillance Submenu - 3 items
+const int counter_NUM_SUBMENU_ITEMS = 3;
 
 // ── Layout limit ──
 // displaySubmenu() pages the item list: SUBMENU_ITEMS_PER_PAGE items per page plus a

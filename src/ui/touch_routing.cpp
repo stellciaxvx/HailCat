@@ -1278,6 +1278,16 @@ void handleCounterSurveillanceTouch() {
                     }
                     LunaticFringe::cleanup();
                     break;
+                case 2: // Axon Detector
+                    AxonDetect::setup();
+                    while (!feature_exit_requested) {
+                        AxonDetect::loop();
+                        if (AxonDetect::isExitRequested()) feature_exit_requested = true;
+                        touchButtonsUpdate();
+                        if (IS_BOOT_PRESSED()) feature_exit_requested = true;
+                    }
+                    AxonDetect::cleanup();
+                    break;
             }
 
             returnToSubmenu();
